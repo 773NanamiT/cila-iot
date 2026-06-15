@@ -12,6 +12,30 @@
 
 - `judge_config.yaml`: 評価タスク定義（rubric/出力列/モデル設定）
 - `run_llm_judge.py`: 実行スクリプト
+- `adjustment_program_eval.py`: 調整要求の hard/soft を外部ツールで決定的に再評価するモジュール
+
+## 2.1 調整要求の品質保証（adjustment_request_review・ハイブリッド）
+
+調整要求が「制約を解消し / 新たな違反を出さず / 意図を保持」しているかを次の3軸で採点します。
+
+- `axis_violations_resolved` (0/1): violations_to_resolve の全違反を解消したか
+- `axis_no_new_violations` (0/1): 新たな違反を生んでいないか
+- `axis_intent_preserved` (0/2): ユーザの主目的を保持しているか
+
+判定はハイブリッドです。
+
+- **hard / soft**: `adjustment_program_eval` が「調整後操作」を本体と同じ外部ツール
+  (`evaluate_hard_constraints` / `evaluate_soft_rule`) で**決定的に再評価**し、executable な
+  操作で違反が再発/新規発生する場合は LLM スコアを**厳しい方向にのみ上書き**します
+  (`program_overrides` 列に記録)。
+- **soft の許容判断・整合性・意図**: プログラム判定不可のため LLM が採点
+  (`llm_soft_acceptable` 等)。
+- 機器操作に正規化できない自然文のみの提案は `prog_normalization_failures` に記録し、
+  `sub_error=I2`（実行不能）として厳しめに採点します。
+
+context / rules は本体と同じ `evaluation/evaluation_scenarios/auto_scenarios_sets/<case_id>`
+から読み込みます（log にある調整後操作 + scenario set のルール、の組み合わせ）。
+パイプライン本体・比較実験・他タスクには影響しません。
 
 ## 3. 実行例
 

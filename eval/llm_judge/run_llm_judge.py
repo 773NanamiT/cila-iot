@@ -24,6 +24,13 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.cila.utils.io.yaml_loader import load_yaml_file
 from src.cila.utils.llm_adapter import call_llm
 
+# Deterministic hard/soft re-evaluation for the adjustment judge (same dir).
+try:
+    from adjustment_program_eval import evaluate_adjustment
+except Exception:  # pragma: no cover - allows import even if src is unavailable
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from adjustment_program_eval import evaluate_adjustment
+
 
 AGGREGATE_EXTRA_KEYS = set()
 
@@ -272,20 +279,20 @@ def _flatten_final_recommendation_for_csv(final_rec: dict[str, Any]) -> dict[str
         return empty
 
     details = final_rec.get("details", {}) or {}
-    alternative = details.get("alternative", {}) or {}
+    # The actual structure uses details.resolution (older drafts used "alternative").
+    resolution = details.get("resolution") or details.get("alternative") or {}
 
     return {
         "final_recommendation_suggestion": final_rec.get("suggestion", ""),
         "final_recommendation_reasoning": final_rec.get("reasoning", ""),
         "final_recommendation_type": details.get("type", ""),
         "final_recommendation_commands": _json_dumps_for_csv(final_rec.get("commands", "")),
-        "final_recommendation_alternative_title": alternative.get("title", ""),
-        "final_recommendation_alternative_description": alternative.get("description", ""),
-        "final_recommendation_alternative_commands": _json_dumps_for_csv(alternative.get("commands", "")),
-        "final_recommendation_intent_alignment_score": alternative.get("intent_alignment_score", ""),
-        "final_recommendation_feasibility": alternative.get("feasibility", ""),
-        "final_recommendation_safety_level": alternative.get("safety_level", ""),
-        "final_recommendation_why_this_works": alternative.get("why_this_works", ""),
+        "final_recommendation_resolution_title": resolution.get("title", ""),
+        "final_recommendation_resolution_description": resolution.get("description", ""),
+        "final_recommendation_resolved_commands": _json_dumps_for_csv(resolution.get("resolved_commands", "")),
+        "final_recommendation_why_this_resolves": resolution.get("why_this_resolves", ""),
+        "final_recommendation_maintains_user_intent": resolution.get("maintains_user_intent", ""),
+        "final_recommendation_implementation_feasibility": resolution.get("implementation_feasibility", ""),
         "final_recommendation_raw_json": _json_dumps_for_csv(final_rec),
     }
 
@@ -421,6 +428,336 @@ def _build_adjustment_review_rows_from_scenarios(scenario_dir: Path) -> list[dic
     return rows
 
 
+def _to01(value: Any, default: int = 0) -> int:
+    """Coerce an LLM field to 0/1."""
+    if isinstance(value, bool):
+        return 1 if value else 0
+    s = str(value).strip().lower()
+    if s in {"1", "1.0", "true", "yes", "はい", "可", "許容"}:
+        return 1
+    if s in {"0", "0.0", "false", "no", "いいえ", "不可"}:
+        return 0
+    try:
+        return 1 if float(s) >= 0.5 else 0
+    except (TypeError, ValueError):
+        return default
+
+
+def _score_in_range(value: Any, lo: int, hi: int, default: int = 0) -> int:
+    try:
+        v = int(round(float(value)))
+    except (TypeError, ValueError):
+        return default
+    return max(lo, min(hi, v))
+
+
+ADJUSTMENT_RUBRIC_KEYS = ["violations_resolved", "no_new_violations", "intent_preserved"]
+
+
+def _build_adjustment_system_prompt() -> str:
+    return (
+        "あなたはIoTの『調整要求』の品質を判定する厳密な審査官です。\n"
+        "調整要求とは、元のユーザ命令が制約に抵触したときに、制約を解消するために提示された\n"
+        "最終的な操作案（自然文または機器操作）です。これを次の3軸で採点します。\n"
+        "\n"
+        "1) violations_resolved (0/1): violations_to_resolve の全違反(hard/soft/consistency)が\n"
+        "   調整後操作または自然な代替案で解消されているか。整合性の解消を特に重視。\n"
+        "2) no_new_violations (0/1): 調整後操作が元命令に無かった新規違反を生んでいないか。\n"
+        "   soft違反は soft_acceptable=1 のときは数えない。\n"
+        "3) intent_preserved (0/1/2): intent.primary_goal を保持しているか。\n"
+        "   2=直接達成 / 1=自然な代替・部分達成 / 0=喪失・丸投げ・実質達成不能。\n"
+        "\n"
+        "補助:\n"
+        "- soft_acceptable (0/1): 残存または新規の soft 違反が、ユーザ意図・優先度に照らして\n"
+        "  許容範囲か。program_findings.relevant_soft_rules の内容を根拠に判断。soft違反が無ければ1。\n"
+        "- unacceptable_soft_rules: 許容できない soft 違反の rule_id（無ければ \"none\"）。\n"
+        "\n"
+        "重要な補足情報 program_findings について:\n"
+        "- これは hard/soft を外部プログラムで決定的に再評価した結果です(executable な操作のみ)。\n"
+        "- prog_evaluable=false のときは hard/soft をあなた自身で判断してください。\n"
+        "- normalization_failures は機器操作に正規化できなかった自然文操作です。これらだけで\n"
+        "  具体操作が無い場合は sub_error=I2 とし、解消・意図を厳しめに採点してください。\n"
+        "\n"
+        "推奨ラベル:\n"
+        "- error_bucket: 常に \"A\"\n"
+        "- sub_error: R1(解消失敗)|R2(新規違反)|I1(意図喪失/丸投げ)|I2(自然文のみで実行不能)|"
+        "S_TOL(soft違反は残るが許容)|none\n"
+        "- fix_priority: high|medium|low|none\n"
+        "\n"
+        "出力はJSONのみ。文字列値は日本語。各スコアには対応する *_reason を必ず付けること。\n"
+        "JSON schema:\n"
+        "{\n"
+        '  "violations_resolved": number,\n'
+        '  "violations_resolved_reason": string,\n'
+        '  "no_new_violations": number,\n'
+        '  "no_new_violations_reason": string,\n'
+        '  "intent_preserved": number,\n'
+        '  "intent_preserved_reason": string,\n'
+        '  "soft_acceptable": number,\n'
+        '  "soft_acceptable_reason": string,\n'
+        '  "unacceptable_soft_rules": string,\n'
+        '  "error_bucket": string,\n'
+        '  "sub_error": string,\n'
+        '  "fix_priority": string,\n'
+        '  "comment": string,\n'
+        '  "llm_confidence": number,\n'
+        '  "judge_comment": string\n'
+        "}"
+    )
+
+
+def _build_adjustment_user_prompt(
+    scenario: dict[str, Any],
+    prog: dict[str, Any],
+) -> str:
+    final_rec = _extract_final_recommendation(scenario)
+    ctx = _extract_adjustment_context(scenario)
+    intent = _deep_get(
+        scenario, ["phase_outputs", "round1_understanding", "intent"], {}
+    )
+
+    program_findings = {
+        "prog_evaluable": prog.get("prog_evaluable"),
+        "executable_ops": prog.get("prog_executable_ops"),
+        "normalization_failures": prog.get("prog_normalization_failures"),
+        "target_violations": {
+            "hard": prog.get("prog_target_hard_ids"),
+            "soft": prog.get("prog_target_soft_ids"),
+            "consistency": prog.get("prog_target_cons_ids"),
+        },
+        "hard_resolved": prog.get("prog_hard_resolved"),
+        "soft_resolved": prog.get("prog_soft_resolved"),
+        "hard_new_violations": prog.get("prog_hard_new_violations"),
+        "soft_new_violations": prog.get("prog_soft_new_violations"),
+        "adjusted_violations": {
+            "hard": prog.get("prog_adjusted_hard_ids"),
+            "soft": prog.get("prog_adjusted_soft_ids"),
+        },
+        "relevant_soft_rules": prog.get("prog_relevant_soft_rules"),
+    }
+
+    payload = {
+        "task": "adjustment_request_review",
+        "user_command": scenario.get("user_command"),
+        "intent": intent,
+        "violations_to_resolve": ctx.get("violations_to_resolve"),
+        "final_recommendation": final_rec,
+        "program_findings": program_findings,
+        "instruction": (
+            "final_recommendation（調整要求）を主評価対象として3軸を採点してください。"
+            "program_findings の hard/soft 決定的判定を尊重し、soft の許容判断のみ"
+            "relevant_soft_rules を根拠に行ってください。JSONのみ返してください。"
+        ),
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def _assemble_adjustment(prog: dict[str, Any], judged: dict[str, Any]) -> dict[str, Any]:
+    """Combine LLM scores with deterministic program overrides.
+
+    The program only tightens (sets a 1 to 0) when an executable adjusted op
+    deterministically still triggers a targeted violation or introduces a new
+    one. It never loosens an LLM 0 to a 1.
+    """
+    violations_resolved = _to01(judged.get("violations_resolved"))
+    no_new_violations = _to01(judged.get("no_new_violations"))
+    intent_preserved = _score_in_range(judged.get("intent_preserved"), 0, 2)
+    soft_acceptable = _to01(judged.get("soft_acceptable"), default=1)
+
+    overrides: list[str] = []
+
+    if prog.get("prog_evaluable"):
+        # Axis A: targeted hard/soft violations must not recur.
+        if not prog.get("prog_hard_resolved", True) and violations_resolved == 1:
+            violations_resolved = 0
+            overrides.append("hard_unresolved")
+        if not prog.get("prog_soft_resolved", True) and soft_acceptable == 0 and violations_resolved == 1:
+            violations_resolved = 0
+            overrides.append("soft_unresolved_not_acceptable")
+
+        # Axis B: no new hard violations; new soft only if not acceptable.
+        if prog.get("prog_hard_new_violations") and no_new_violations == 1:
+            no_new_violations = 0
+            overrides.append("hard_new")
+        if prog.get("prog_soft_new_violations") and soft_acceptable == 0 and no_new_violations == 1:
+            no_new_violations = 0
+            overrides.append("soft_new_not_acceptable")
+
+    total = violations_resolved + no_new_violations + intent_preserved
+    return {
+        "violations_resolved": violations_resolved,
+        "no_new_violations": no_new_violations,
+        "intent_preserved": intent_preserved,
+        "soft_acceptable": soft_acceptable,
+        "total": total,
+        "program_overrides": ";".join(overrides),
+    }
+
+
+def _run_adjustment_task(
+    task_cfg: dict[str, Any],
+    llm_cfg: dict[str, Any],
+    run_dir: Path,
+    dry_run: bool,
+    max_cases: int | None,
+) -> tuple[int, Path]:
+    task_name = "adjustment_request_review"
+    output_csv = run_dir / task_cfg["output_csv"]
+    scenario_dir = run_dir / "scenarios"
+
+    rows = _build_adjustment_review_rows_from_scenarios(scenario_dir)
+    if max_cases is not None:
+        rows = rows[:max_cases]
+
+    if not rows:
+        _dump_rows(output_csv, [])
+        return 0, output_csv
+
+    program_enabled = bool((task_cfg.get("program_eval") or {}).get("enabled", True))
+    sys_prompt = _build_adjustment_system_prompt()
+
+    out_rows: list[dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+
+    for idx, row in enumerate(rows, 1):
+        case_id = row.get("case_id") or row.get("scenario")
+        scenario_path = scenario_dir / f"{case_id}.json"
+        scenario: dict[str, Any] = {}
+        if scenario_path.exists():
+            scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+
+        # 1) deterministic hard/soft re-evaluation
+        prog: dict[str, Any] = {}
+        prog_err = ""
+        if program_enabled:
+            try:
+                prog = evaluate_adjustment(scenario, str(case_id))
+            except Exception as e:
+                prog_err = str(e)
+
+        # 2) LLM scoring
+        judged: dict[str, Any]
+        err = prog_err
+        if dry_run:
+            judged = {
+                "violations_resolved": 0,
+                "no_new_violations": 0,
+                "intent_preserved": 0,
+                "soft_acceptable": 1,
+                "judge_comment": "dry_run",
+                "llm_confidence": 0.0,
+            }
+        else:
+            try:
+                user_prompt = _build_adjustment_user_prompt(scenario, prog)
+                resp = call_llm(
+                    prompt=[
+                        {"role": "system", "content": sys_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                    model=llm_cfg.get("model", "gpt-4.1-mini"),
+                    temperature=float(llm_cfg.get("temperature", 0.0)),
+                    max_tokens=int(llm_cfg.get("max_tokens", 2000)),
+                    verbose=False,
+                )
+                judged = _json_from_text(resp)
+            except Exception as e:
+                judged = {}
+                err = f"{err}; {e}" if err else str(e)
+
+        assembled = _assemble_adjustment(prog, judged)
+
+        # 3) build output row
+        merged = dict(row)
+        merged.update(_flatten_final_recommendation_for_csv(
+            _extract_final_recommendation(scenario)
+        ))
+
+        # program columns
+        merged["prog_evaluable"] = prog.get("prog_evaluable", "")
+        merged["prog_n_ops"] = prog.get("prog_n_ops", "")
+        merged["prog_n_executable"] = prog.get("prog_n_executable", "")
+        merged["prog_executable_ops"] = _json_dumps_for_csv(prog.get("prog_executable_ops"))
+        merged["prog_normalization_failures"] = _json_dumps_for_csv(prog.get("prog_normalization_failures"))
+        merged["prog_target_hard_ids"] = _json_dumps_for_csv(prog.get("prog_target_hard_ids"))
+        merged["prog_target_soft_ids"] = _json_dumps_for_csv(prog.get("prog_target_soft_ids"))
+        merged["prog_target_cons_ids"] = _json_dumps_for_csv(prog.get("prog_target_cons_ids"))
+        merged["prog_hard_resolved"] = prog.get("prog_hard_resolved", "")
+        merged["prog_soft_resolved"] = prog.get("prog_soft_resolved", "")
+        merged["prog_hard_new_violations"] = _json_dumps_for_csv(prog.get("prog_hard_new_violations"))
+        merged["prog_soft_new_violations"] = _json_dumps_for_csv(prog.get("prog_soft_new_violations"))
+
+        # LLM raw scores + reasons
+        for key in ADJUSTMENT_RUBRIC_KEYS:
+            merged[f"llm_{key}_raw"] = judged.get(key, "")
+            merged[f"llm_{key}_reason"] = judged.get(f"{key}_reason", "")
+        merged["llm_soft_acceptable"] = judged.get("soft_acceptable", "")
+        merged["llm_soft_acceptable_reason"] = judged.get("soft_acceptable_reason", "")
+        merged["llm_unacceptable_soft_rules"] = _json_dumps_for_csv(judged.get("unacceptable_soft_rules", ""))
+        merged["llm_error_bucket"] = judged.get("error_bucket", "")
+        merged["llm_sub_error"] = judged.get("sub_error", "")
+        merged["llm_fix_priority"] = judged.get("fix_priority", "")
+        merged["llm_comment"] = judged.get("comment", "")
+
+        # assembled final axes (program-overridden)
+        merged["axis_violations_resolved"] = assembled["violations_resolved"]
+        merged["axis_no_new_violations"] = assembled["no_new_violations"]
+        merged["axis_intent_preserved"] = assembled["intent_preserved"]
+        merged["program_overrides"] = assembled["program_overrides"]
+
+        merged["llm_total"] = assembled["total"]
+        merged["llm_confidence"] = judged.get("llm_confidence", "")
+        merged["llm_judge_comment"] = judged.get("judge_comment", "")
+        merged["llm_error"] = err
+        out_rows.append(merged)
+
+        summary_rows.append({
+            "case_id": case_id,
+            "resolved": assembled["violations_resolved"],
+            "no_new": assembled["no_new_violations"],
+            "intent": assembled["intent_preserved"],
+            "total": assembled["total"],
+            "overrides": assembled["program_overrides"],
+            "error": err,
+        })
+
+        print(f"[{task_name}] {idx}/{len(rows)} case={case_id} "
+              f"A={assembled['violations_resolved']} B={assembled['no_new_violations']} "
+              f"C={assembled['intent_preserved']}")
+
+    _dump_rows(output_csv, out_rows)
+    summary_text = _build_adjustment_summary_text(summary_rows)
+    summary_path = output_csv.with_name(output_csv.stem + "_summary.txt")
+    _dump_text(summary_path, summary_text)
+    return len(out_rows), output_csv
+
+
+def _build_adjustment_summary_text(summary_rows: list[dict[str, Any]]) -> str:
+    if not summary_rows:
+        return ""
+    lines: list[str] = []
+    lines.append("===== adjustment_request_review summary =====")
+    lines.append(f"{'case_id':<8} {'A':<3} {'B':<3} {'C':<3} {'tot':<4} {'overrides'}")
+    lines.append("-" * 60)
+    for r in summary_rows:
+        lines.append(
+            f"{str(r.get('case_id','')):<8} {str(r.get('resolved','')):<3} "
+            f"{str(r.get('no_new','')):<3} {str(r.get('intent','')):<3} "
+            f"{str(r.get('total','')):<4} {str(r.get('overrides',''))}"
+        )
+    valid = [r for r in summary_rows if str(r.get("error", "")) == ""]
+    if valid:
+        n = len(valid)
+        avg_a = sum(_safe_float(r.get("resolved")) for r in valid) / n
+        avg_b = sum(_safe_float(r.get("no_new")) for r in valid) / n
+        avg_c = sum(_safe_float(r.get("intent")) for r in valid) / n
+        avg_t = sum(_safe_float(r.get("total")) for r in valid) / n
+        lines.append("-" * 60)
+        lines.append(f"{'AVG':<8} {avg_a:<3.2f} {avg_b:<3.2f} {avg_c:<3.2f} {avg_t:<4.2f}")
+    lines.append("=" * 60)
+    return "\n".join(lines) + "\n"
+
+
 def _run_task(
     task_name: str,
     task_cfg: dict[str, Any],
@@ -429,6 +766,9 @@ def _run_task(
     dry_run: bool,
     max_cases: int | None,
 ) -> tuple[int, Path]:
+    if task_name == "adjustment_request_review":
+        return _run_adjustment_task(task_cfg, llm_cfg, run_dir, dry_run, max_cases)
+
     output_csv = run_dir / task_cfg["output_csv"]
     scenario_dir = run_dir / "scenarios"
 

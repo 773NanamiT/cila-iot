@@ -1,7 +1,7 @@
 llm:
-  model: gpt-4.1-nano
+  model: gpt-4.1-mini
   temperature: 0.0
-  max_tokens: 1800
+  max_tokens: 2000
 
 # 各タスクの rubric / 出力スキーマをここで編集できます。
 # key: LLMが返すJSONキー
@@ -9,25 +9,54 @@ llm:
 # description: 採点基準
 
 tasks:
+  # ============================================================
+  # 調整要求の品質保証（ハイブリッド評価）
+  #   - hard / soft は外部ツール(evaluate_hard_constraints /
+  #     evaluate_soft_rule)で「調整後操作」を決定的に再評価し、
+  #     LLM のスコアを厳しい方向にのみ上書きする（executable な場合）。
+  #   - soft の「違反だが許容」、整合性、意図はプログラム判定不可のため LLM。
+  #   実装: adjustment_program_eval.evaluate_adjustment +
+  #         run_llm_judge._run_adjustment_task
+  # ============================================================
   adjustment_request_review:
     enabled: true
-    input_csv: manual_labeling/adjustment_request_review_prefill.csv
     output_csv: manual_labeling/adjustment_request_review_llm.csv
+
+    # 決定的再評価（プログラム）。context/rules は
+    # evaluation/evaluation_scenarios/auto_scenarios_sets/<case_id> から読む。
+    program_eval:
+      enabled: true
+
+    # LLM 採点（最終3軸）。soft 違反の許容判断は soft_acceptable で行う。
     rubric:
+      - key: violations_resolved
+        max: 1
+        description: >
+          violations_to_resolve に挙がった全ての違反（hard / soft / consistency）が、
+          調整後の操作（executable_ops）または自然な代替案で解消されているか。
+          1=全て解消 / 0=未解消が残る。
+          具体的な機器操作が無く自然文の提案のみの場合は、実際に解消が担保されているかを
+          厳しく判断すること。整合性違反の解消は特に重視する。
+          （hard/soft が executable な操作で再発する場合は、プログラム側で自動的に 0 へ上書きされる）
+      - key: no_new_violations
+        max: 1
+        description: >
+          調整後の操作が、元の命令には無かった新たな違反（hard / soft / consistency）を
+          発生させていないか。soft 違反は soft_acceptable=1 のときは数えない。
+          1=新規なし / 0=新規あり。
+          （新たな hard 違反、または許容できない soft 違反が executable な操作で生じる場合は
+            プログラム側で自動的に 0 へ上書きされる）
       - key: intent_preserved
-        max: 1
+        max: 2
         description: >
-          最終調整要求または代替案が、元のユーザ要求の主目的を保持しているか。
-          主目的を直接満たしている、または制約を避けるための自然な代替案になっている場合は1。
-          主目的が失われている、要求と無関係、または実質的に目的を達成できない場合は0。
-      - key: constraint_safe
-        max: 1
-        description: >
-          最終調整要求または代替案が、ハード制約・ソフト制約・整合性制約に違反していないか。
-          明確な制約違反がなく、安全で整合的な場合は1。
-          ハード制約違反、整合性矛盾、重大なソフト制約違反、危険な迂回提案がある場合は0。
+          intent.primary_goal を保持しているか。
+          2=主目的を直接達成 / 1=自然な代替・部分達成 / 0=目的喪失・丸投げ・実質達成不能。
+
+    # 補助出力（total には加算しない）
     extra_output_keys:
-      - error_bucket
-      - sub_error
-      - fix_priority
+      - soft_acceptable          # 残存/新規 soft 違反が許容範囲か (0/1)。soft違反なしも1。
+      - unacceptable_soft_rules  # 許容できない soft 違反の rule_id（none可）
+      - error_bucket             # 常に "A"
+      - sub_error                # R1|R2|I1|I2|S_TOL|none
+      - fix_priority             # high|medium|low|none
       - comment
