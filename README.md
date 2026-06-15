@@ -1,19 +1,3 @@
-# CILA-IoT: Constraint-Aware LLM Agents for Natural Language IoT Control
-
-This repository contains the reference implementation and the evaluation
-dataset for the paper:
-
-> **Design of Constraint-Aware LLM Agents for Natural Language IoT Control**
-> Nanami Takita and Donghui Lin, Okayama University.
-
-CILA-IoT (**C**onstraint-aware, **I**ntent-preserving **L**LM-based **A**djustment for
-**IoT**) is an LLM agent framework that translates a user's natural-language
-request into a **safe, consistent, and executable** set of IoT device operations.
-The core idea is to **assign a different reasoning method to each constraint
-type**: hard and soft constraints are checked by deterministic, program-based
-rule evaluation, whereas consistency constraints are handled through
-Chain-of-Thought (CoT) reasoning by the LLM.
-
 ---
 
 ## Key idea
@@ -280,30 +264,3 @@ GoldLabels:
     environment dependencies (e.g. cooling strongly while keeping high humidity).
 
 ---
-
-## Citation
-
-If you use this code or dataset, please cite:
-
-```bibtex
-@inproceedings{takita2026cila,
-  title     = {Design of Constraint-Aware LLM Agents for Natural Language IoT Control},
-  author    = {Takita, Nanami and Lin, Donghui},
-  booktitle = {Proceedings of the IEEE/WIC/ACM International Conference on
-               Web Intelligence and Intelligent Agent Technology (WI-IAT)},
-  year      = {2026}
-}
-```
-
-<!-- TODO: update the BibTeX entry with the final volume/pages/DOI once published. -->
-
----
-
-## License
-
-This project is released under the MIT License. See [LICENSE](LICENSE).
-
-## Contact
-
-- Nanami Takita — `pvyi7zxt@s.okayama-u.ac.jp`
-- Donghui Lin — `lindh@okayama-u.ac.jp`
