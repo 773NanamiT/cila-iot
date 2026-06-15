@@ -1,5 +1,3 @@
----
-
 ## Key idea
 
 In a smart-home environment, controlling multiple heterogeneous devices from a
