@@ -1,0 +1,56 @@
+# NOTE: gitignore のコメントは行頭の # のみ有効。
+# パターン行に行末コメントを付けるとパターンが壊れるため付けないこと。
+
+# --- Secrets: 絶対にコミットしない ---
+.env
+
+# --- Python build / cache ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- 仮想環境 ---
+.venv/
+venv/
+
+# --- エディタ / OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- 生成される評価出力（実行で再生成。容量大／run依存のため非公開） ---
+# eval/logs は約600MB
+eval/logs/
+eval/reports/
+eval/llm_judge/results/
+eval/llm_judge/old/
+results/
+*.log
+
+# --- データセット／ablation 内に残った実行ログ（シナリオ定義ではない） ---
+log_*.jsonl
+evaluation/cli/ablation/logs/
+evaluation/evaluation_scenarios/auto_scenarios_sets/*/logs/
+
+# --- レガシー／旧版パイプライン（論文では未使用） ---
+# 正規パイプラインは eval/ + evaluation/ + src/
+ev/
+variants/
+
+# --- 実験用プロンプト試行版（A/B/C/D で使うのは prompt_cot.py と prompt_direct.py のみ） ---
+evaluation/prompts/consistency/prompt_cot_i*.py
+evaluation/prompts/consistency/prompt_cot_old.py
+evaluation/prompts/consistency/*copy*.py
+evaluation/prompts/consistency/others/
+eval/scripts/run_eval_understanding_constraint_only.py
+eval/scripts/run_eval_understanding_constraint_only_compare.py
+
+# --- 明確にレガシーなドキュメント ---
+evaluation/metrics/README_OLD.md
+evaluation/scripts/legacy_archive/

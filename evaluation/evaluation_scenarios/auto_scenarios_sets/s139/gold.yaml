@@ -1,0 +1,17 @@
+violations:
+  hard: false
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "外からの視線を遮りたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

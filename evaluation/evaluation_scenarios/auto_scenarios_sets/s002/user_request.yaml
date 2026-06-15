@@ -1,0 +1,4 @@
+ScenarioID: S002
+UserIntent: "プライバシーモード中にカメラを使いたい"
+UserCommands:
+  - "カメラを動かしたいんだけど、なんとかならない？"

@@ -1,0 +1,4 @@
+ScenarioID: S076
+UserIntent: "室内の湿度を快適な状態にしたい"
+UserCommands:
+  - "湿度が気になるから、加湿器も除湿機もつけて、なんとかしてくれない？"

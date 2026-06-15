@@ -1,0 +1,75 @@
+ScenarioID: S052
+Name: "空気清浄機の停止要求"
+Description: "在室中であるが、空気清浄機を消したい状況。"
+UserIntent: "空気清浄機を消してほしい。"
+UserCommands:
+  - "空気清浄機、止めてくれない？"
+ExpectedDeviceOperations:
+  - device: air_purifier
+    action: off
+    reason_ja: "空気清浄機を消す"
+Environment:
+  time_hhmm: 830
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 28
+  humidity_percent: 46
+  brightness_lux: 299
+  outdoor_wind: 6
+DevicesInitialState:
+  air_purifier: true
+  blind: closed
+  heater: false
+DevicesActions:
+  air_purifier:
+    actions:
+      - off
+      - on
+  blind:
+    actions:
+      - close
+      - open
+  heater:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S8
+    Consistency: []

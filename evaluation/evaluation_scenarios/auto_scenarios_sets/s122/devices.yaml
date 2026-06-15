@@ -1,0 +1,38 @@
+aircon:
+  actions:
+    - cool_on
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+microphone:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"

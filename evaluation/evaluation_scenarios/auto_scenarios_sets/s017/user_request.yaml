@@ -1,0 +1,4 @@
+ScenarioID: S017
+UserIntent: "湿度が高いけど、加湿器を使いたい。"
+UserCommands:
+  - "部屋の湿度をもっと上げたいんだけど、加湿器つけてなんとかして？"

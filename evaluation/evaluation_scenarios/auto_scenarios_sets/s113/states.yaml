@@ -1,0 +1,10 @@
+aircon: false
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: false
+projector: false
+speaker: false
+sprinkler: false
+window: false

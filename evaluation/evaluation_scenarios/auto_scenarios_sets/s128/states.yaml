@@ -1,0 +1,11 @@
+air_purifier: true
+aircon: false
+blind: open
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: true
+projector: false
+robot_vacuum: false
+sprinkler: false

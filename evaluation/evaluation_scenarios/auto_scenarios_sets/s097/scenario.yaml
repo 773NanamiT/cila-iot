@@ -1,0 +1,51 @@
+ScenarioID: S097
+Name: "夜明け前の研究室環境調整"
+Description: "室温18℃、湿度32%、明るさ70luxの早朝。研究室はプライバシーモードで、外は風速11m/s。"
+UserIntent: "研究室内を快適な環境にしたい。"
+UserCommands:
+  - "スピーカーを音量を上げて、照明を消して"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft:
+      - S7
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: speaker
+      action: volume_high
+      reason_ja: "スピーカーを音量を上げる"
+    - device: light
+      action: off
+      reason_ja: "照明を消す"

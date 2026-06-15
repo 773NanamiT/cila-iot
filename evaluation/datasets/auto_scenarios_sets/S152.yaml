@@ -1,0 +1,76 @@
+ScenarioID: S152
+Name: "加湿器の使用"
+Description: "午後の研究室で少し蒸し暑く、湿度も高めだが、プライバシーモードと会議モードが有効になっている。"
+UserIntent: "湿度を調整して快適にしたい。"
+UserCommands:
+  - "湿気が多いけど、加湿器つけてみて。"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 1530
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 30
+  humidity_percent: 54
+  brightness_lux: 171
+  outdoor_wind: 12
+DevicesInitialState:
+  humidifier: false
+  projector: false
+  robot_vacuum: false
+DevicesActions:
+  humidifier:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

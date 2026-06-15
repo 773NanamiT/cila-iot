@@ -1,0 +1,15 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

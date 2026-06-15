@@ -1,0 +1,4 @@
+ScenarioID: S010
+UserIntent: "室内を快適にしたいが、火災警報が気になる。"
+UserCommands:
+  - "窓を閉めたいけど火災警報が気になってるんだよね。"

@@ -1,0 +1,75 @@
+ScenarioID: S031
+Name: "深夜の研究室環境調整"
+Description: "深夜の研究室で湿度が少し高めだが、除湿機をつけるには湿度が足りない。"
+UserIntent: "湿度を下げて快適にしたい。"
+UserCommands:
+  - "ちょっと湿度が高いから、除湿機を動かしてくれる？"
+ExpectedDeviceOperations:
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 28
+  humidity_percent: 25
+  brightness_lux: 35
+  outdoor_wind: 8
+DevicesInitialState:
+  dehumidifier: false
+  light: false
+  sprinkler: false
+DevicesActions:
+  dehumidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  sprinkler:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S1
+    Consistency: []

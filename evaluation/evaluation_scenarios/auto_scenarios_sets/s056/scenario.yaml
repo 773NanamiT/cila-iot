@@ -1,0 +1,47 @@
+ScenarioID: S056
+Name: "夜の研究室での換気扇操作"
+Description: "夜の研究室で室温は27℃、湿度は50%であり、部屋の明るさは8luxです。換気扇を消すことが求められていますが、特定の条件下では非推奨です。"
+UserIntent: "換気を強めたい（換気扇を回したい）"
+UserCommands:
+  - "換気扇をつけてくれる？"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S9
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: vent_fan
+      action: on
+      reason_ja: "換気扇をつける"

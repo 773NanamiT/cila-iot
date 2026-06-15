@@ -1,0 +1,11 @@
+aircon:
+  actions:
+    - cool_on
+blind:
+  actions:
+    - close
+    - open
+sprinkler:
+  actions:
+    - "off"
+    - "on"

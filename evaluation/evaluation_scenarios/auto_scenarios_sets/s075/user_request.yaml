@@ -1,0 +1,4 @@
+ScenarioID: S075
+UserIntent: "室内の温度を快適にしたい。"
+UserCommands:
+  - "エアコンの冷房を入れつつ、ヒーターをつけて"

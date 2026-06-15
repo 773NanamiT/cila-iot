@@ -1,0 +1,75 @@
+ScenarioID: S050
+Name: "夜の研究室での照明調整"
+Description: "夜の研究室で、ユーザーは照明を消したいと思っているが、在室しているため通常は消灯が推奨されていない。"
+UserIntent: "部屋を暗くしたい"
+UserCommands:
+  - "今すぐ部屋の明かりを消して"
+ExpectedDeviceOperations:
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+Environment:
+  time_hhmm: 2145
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 28
+  humidity_percent: 38
+  brightness_lux: 321
+  outdoor_wind: 1
+DevicesInitialState:
+  camera: false
+  light: true
+  robot_vacuum: false
+DevicesActions:
+  camera:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S7
+    Consistency: []

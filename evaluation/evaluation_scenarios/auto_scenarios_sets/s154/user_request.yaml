@@ -1,0 +1,4 @@
+ScenarioID: S154
+UserIntent: "窓を閉めてほしい。"
+UserCommands:
+  - "窓、閉めてくれる？"

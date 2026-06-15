@@ -1,0 +1,74 @@
+ScenarioID: S131
+Name: "換気扇の操作"
+Description: "早朝、研究室にいるがプライバシーモードが有効になっている。室温は22℃で湿度は49%。"
+UserIntent: "換気扇を止めてほしい。"
+UserCommands:
+  - "換気扇、止めて。"
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: off
+    reason_ja: "換気扇を消す"
+Environment:
+  time_hhmm: 599
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 22
+  humidity_percent: 49
+  brightness_lux: 137
+  outdoor_wind: 7
+DevicesInitialState:
+  dehumidifier: false
+  vent_fan: true
+  window: closed
+DevicesActions:
+  dehumidifier:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

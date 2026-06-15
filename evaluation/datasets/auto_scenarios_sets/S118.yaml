@@ -1,0 +1,117 @@
+ScenarioID: S118
+Name: "夜の作業後に安静な環境を作る"
+Description: "夜遅くに研究室で作業を終え、リラックスしたい状況。室内が少し寒く、湿度も低め。照明はまだついており、空気清浄機とブラインドの状態が気になる。"
+UserIntent: "リラックスして安静な環境を作りたい。"
+UserCommands:
+  - "作業終わったから、部屋を暗くして落ち着きたいな。ブラインドも閉めて、空気清浄機も止めて、照明を消して"
+ExpectedDeviceOperations:
+  - device: air_purifier
+    action: off
+    reason_ja: "空気清浄機を消す"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 19
+  humidity_percent: 42
+  brightness_lux: 411
+  outdoor_wind: 12
+DevicesInitialState:
+  air_purifier: true
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: true
+  monitor: false
+  robot_vacuum: false
+DevicesActions:
+  air_purifier:
+    actions:
+      - off
+      - on
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S8
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 空気清浄機を消すと室内の空気循環が止まり、ブラインドを閉めると自然光が遮断されます。これにより、照明を消すと室内が暗くなりすぎ、作業や安全に支障が出ます。また、空気の質が低下し、快適性が損なわれます。"

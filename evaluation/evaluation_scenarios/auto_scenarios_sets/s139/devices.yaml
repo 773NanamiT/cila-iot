@@ -1,0 +1,11 @@
+blind:
+  actions:
+    - close
+    - open
+door_lock:
+  actions:
+    - lock
+window:
+  actions:
+    - close
+    - open

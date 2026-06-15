@@ -1,0 +1,119 @@
+ScenarioID: S083
+Name: "研究室の環境調整"
+Description: "研究室に人がいないが、室温が29℃と高く、湿度も61%である。外の風速は12であり、換気を行いつつ室内の温度と湿度を調整したい状況。"
+UserIntent: "室内環境を快適にしたい"
+UserCommands:
+  - "室内が暑くて乾燥してるし換気もしてるから、ヒーターも換気扇も加湿器もつけてなんとかしてよ"
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: on
+    reason_ja: "換気扇をつける"
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 1910
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 18
+  humidity_percent: 60
+  brightness_lux: 188
+  outdoor_wind: 12
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: false
+  projector: false
+  sprinkler: false
+  vent_fan: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+  sprinkler:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): 換気扇は室内の空気を外に排出し、ヒーターは室温を上げ、加湿器は湿度を上げます。換気扇が動作すると、外気が入り湿度と温度が変化し、ヒーターや加湿器の効果を相殺します。このため、これらの操作が同時に行われると、温度や湿度の安定が難しくなり、エネルギーが無駄になります。"

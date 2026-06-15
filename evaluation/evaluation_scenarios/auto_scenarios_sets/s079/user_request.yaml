@@ -1,0 +1,4 @@
+ScenarioID: S079
+UserIntent: "部屋が少し肌寒くなったので、暖かくしたい。"
+UserCommands:
+  - "ちょっと寒くなってきたから、冷房はそのままで暖房つけて"

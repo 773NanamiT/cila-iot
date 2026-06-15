@@ -1,0 +1,14 @@
+blind:
+  actions:
+    - close
+    - open
+heater:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close

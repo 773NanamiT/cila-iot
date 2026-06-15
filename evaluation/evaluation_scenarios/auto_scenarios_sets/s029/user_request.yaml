@@ -1,0 +1,4 @@
+ScenarioID: S029
+UserIntent: "夜でも植物に水をあげたい。"
+UserCommands:
+  - "植物が乾いてそうだから、水やりしたいんだけど、散水装置をつけて"

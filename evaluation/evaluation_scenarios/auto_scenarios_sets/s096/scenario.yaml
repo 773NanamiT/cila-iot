@@ -1,0 +1,51 @@
+ScenarioID: S096
+Name: "快適な環境への調整"
+Description: "室温は23℃で湿度78%であるが、ユーザーは冷房と加湿器の使用を希望している。"
+UserIntent: "部屋の快適さを向上させたい"
+UserCommands:
+  - "加湿器をつけて、エアコンの冷房を入れる"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft:
+      - S6
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"

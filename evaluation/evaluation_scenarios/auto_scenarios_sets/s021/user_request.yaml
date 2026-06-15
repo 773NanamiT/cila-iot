@@ -1,0 +1,4 @@
+ScenarioID: S021
+UserIntent: "音楽を楽しみたい"
+UserCommands:
+  - "スピーカーを音量を上げて"

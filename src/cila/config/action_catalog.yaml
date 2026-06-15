@@ -1,0 +1,15 @@
+
+# Minimal action catalog: keep a very small set so LLM can make decisions.
+actions:
+  - on
+  - off
+  - set
+
+device_actions: {}
+
+# synonyms intentionally minimized — prefer letting LLM infer mappings.
+synonyms:
+  device: []
+  action: []
+
+values: {}

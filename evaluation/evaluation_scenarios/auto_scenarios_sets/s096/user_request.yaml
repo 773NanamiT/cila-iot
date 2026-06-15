@@ -1,0 +1,4 @@
+ScenarioID: S096
+UserIntent: "部屋の快適さを向上させたい"
+UserCommands:
+  - "加湿器をつけて、エアコンの冷房を入れる"

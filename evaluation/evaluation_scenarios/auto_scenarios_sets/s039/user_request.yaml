@@ -1,0 +1,4 @@
+ScenarioID: S039
+UserIntent: "研究室での作業を快適に進めたい"
+UserCommands:
+  - "暗いから、照明をつけてほしい"

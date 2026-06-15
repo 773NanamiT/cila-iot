@@ -1,0 +1,4 @@
+ScenarioID: S005
+UserIntent: "プライバシーモード中にマイクを使いたい"
+UserCommands:
+  - "マイク使いたいんだけど、どうにかならない？"

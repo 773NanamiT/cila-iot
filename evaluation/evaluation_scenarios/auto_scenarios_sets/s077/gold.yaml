@@ -1,0 +1,21 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "湿度を快適にしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"

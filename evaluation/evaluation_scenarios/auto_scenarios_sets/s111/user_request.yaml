@@ -1,0 +1,4 @@
+ScenarioID: S111
+UserIntent: "湿度を下げて、セキュリティとプライバシーを確保したい。"
+UserCommands:
+  - "蒸し暑いから除湿機をつけて加湿器機もつけて"

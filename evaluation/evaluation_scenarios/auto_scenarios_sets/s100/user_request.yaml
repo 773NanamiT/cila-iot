@@ -1,0 +1,4 @@
+ScenarioID: S100
+UserIntent: "オフィスの環境を整えたい。"
+UserCommands:
+  - "ブラインド閉めて、あと散水装置をつけて庭の水やりもお願い"

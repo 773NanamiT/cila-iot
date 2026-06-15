@@ -1,0 +1,450 @@
+# CILA-IoT 評価結果反映版パッケージ
+
+## 1. 本版の位置づけ
+
+本書は、**既に完了した評価結果**を前提として、CILA-IoT の次段階の分析・改善・論文記述にそのまま使える形へ再構成した評価パッケージである。
+
+今回の評価では、160件のシナリオデータセットを用い、
+
+* 制約種類別評価（Hard / Soft / Consistency）
+* シナリオ種類別評価（単一制約違反 / 複数制約違反 / 違反なし / 全体）
+* アブレーション分析（条件A〜D）
+  を実施している。fileciteturn6file0
+
+そのため、本版では「これから評価するための設計」ではなく、**評価結果を受けて何を追加で分析し、どの rubric を導入し、どう改善につなげるか**を中心に整理する。
+
+---
+
+## 2. 既存評価の要約
+
+### 2.1 データセット
+
+評価データセットは 160 件で構成され、各シナリオはユーザ要求、環境設定、デバイス状態、制約ルール群、正解ラベルを含む。内訳として、各制約タイプに違反するシナリオはそれぞれ 60 件、違反なしは 30 件である。なお、複数制約違反シナリオは重複して数えられる。fileciteturn6file0
+
+### 2.2 既存評価指標
+
+すでに以下の二系統の指標が導入済みである。fileciteturn6file0
+
+1. **シナリオ種類別平均得点**
+   各シナリオについて Hard / Soft / Consistency の各判定が正解と一致すれば 1 点、最大 3 点。
+2. **制約種類別 Precision / Recall / F1**
+   Hard / Soft / Consistency ごとに TP, FP, FN, TN を定義し、P/R/F1 を算出。
+
+### 2.3 アブレーション条件
+
+* **条件A**: Hard/Soft = LLM zero-shot, Consistency = LLM zero-shot
+* **条件B**: Hard/Soft = LLM zero-shot, Consistency = LLM CoT
+* **条件C**: Hard/Soft = プログラムベース, Consistency = LLM zero-shot
+* **条件D**: Hard/Soft = プログラムベース, Consistency = LLM CoT（提案手法）fileciteturn6file0
+
+### 2.4 現時点の主要結果
+
+提案手法（条件D）では、
+
+* Hard: P=94.74, R=60.00, F1=73.47
+* Soft: P=85.71, R=60.00, F1=70.59
+* Consistency: P=46.08, R=78.33, F1=58.02
+  であった。Hard / Soft は高適合率だが再現率が 60% に留まり、Consistency は高再現率だが FP が多く適合率が低い。fileciteturn6file0
+
+また、シナリオ種類別では、単一制約違反・違反なし・全体平均では条件Cが僅差で高い一方、**複数制約違反シナリオでは条件Dが最良**であり、複雑な制約干渉下での頑健性は条件Dにあると解釈できる。fileciteturn6file0
+
+---
+
+## 3. 評価結果から見えた課題
+
+既存評価結果から、次の 3 点が主課題である。
+
+### 課題1. Hard / Soft の再現率不足
+
+Hard / Soft はいずれも高い Precision を持つ一方、Recall が 60% に留まっている。既存考察では、その要因として第一フェーズの自然言語理解の誤認識や、環境設定・デバイス状態の不完全な把握が挙げられている。fileciteturn6file0
+
+### 課題2. Consistency の誤検出過多
+
+Consistency は Recall 78.33% と高いが、FP が 55 件で Precision 46.08% に留まる。成功例・失敗例の比較から、プライバシーモードとカメラ利用のように Hard 制約として十分説明できるケースでも、Consistency 側が「矛盾」として過大検出していることが確認されている。fileciteturn6file0
+
+### 課題3. 複数制約違反シナリオの難しさ
+
+複数制約違反シナリオでは、どの条件でも得点が落ちやすい。既存考察でも、制約間の相互作用や依存関係の複雑さが、判定難易度を上げていると整理されている。fileciteturn6file0
+
+---
+
+## 4. これ以降に必要な追加評価
+
+現状の定量評価は十分に整っているため、次に必要なのは**追加の end-to-end 指標**ではなく、以下の 3 種である。
+
+1. **原因特定のための component-level error analysis**
+2. **Consistency 誤検出を精査する rubric 評価**
+3. **Understanding 起因の見落としを測る補助評価**
+
+---
+
+## 5. 改訂版評価セット
+
+## 5.1 Error Analysis 用の分類表
+
+### A. Understanding 起因エラー
+
+* U1: デバイス抽出誤り
+* U2: 操作抽出誤り
+* U3: パラメータ抽出誤り
+* U4: 意図解釈誤り
+* U5: 環境情報の未反映
+* U6: デバイス状態の未反映
+
+### B. Hard / Soft 判定起因エラー
+
+* H1: 適切なルール未参照
+* H2: ルール条件の不一致判定
+* H3: 状態値の見落とし
+* H4: 表現揺れによる規則照合失敗
+* S1: 嗜好条件の見落とし
+* S2: 快適性条件の見落とし
+* S3: 省エネ条件の見落とし
+
+### C. Consistency 判定起因エラー
+
+* C1: Hard 違反を Consistency 側でも重複検出
+* C2: Soft 上の不適切さを矛盾と誤認
+* C3: 曖昧表現を過剰に矛盾扱い
+* C4: 文脈不足でも安全側に倒しすぎる
+* C5: 根拠の薄い推論鎖による FP
+
+### D. 複合シナリオ起因エラー
+
+* M1: 複数違反のうち一部のみ検出
+* M2: 片方の違反検出が他方を阻害
+* M3: 制約優先順位の扱い不良
+
+### E. システム統合起因エラー
+
+* P1: フェーズ間の情報伝播不足
+* P2: 中間表現が次フェーズで欠落
+* P3: 判定統合時の優先順位不整合
+
+---
+
+## 5.2 Error Analysis 記録テンプレート
+
+```csv
+case_id,scenario_type,gold_hard,gold_soft,gold_cons,pred_hard,pred_soft,pred_cons,error_bucket,sub_error,likely_root_cause,fix_priority,notes
+s002,single,1,0,0,1,0,1,C,C1,hard violation duplicated as consistency violation,high,Consistency judged privacy-camera pair as contradiction
+```
+
+### 推奨運用
+
+* まず **FN のある Hard / Soft ケース** を全件確認する
+* 次に **FP のある Consistency ケース** を全件確認する
+* 最後に **複数制約違反シナリオ** の誤判定例を横断分析する
+
+---
+
+## 6. 追加で導入すべき rubric
+
+既存の Precision / Recall / F1 では、特に Consistency の FP の「質」が分からない。そこで、以降は下記 rubric を追加する。
+
+## 6.1 Consistency 判定の妥当性 rubric（0〜3点 × 4項目）
+
+### CR1. 矛盾根拠の明確性
+
+* 3: 矛盾している要素が明確に特定されている
+* 2: おおむね特定されている
+* 1: 根拠が曖昧
+* 0: 根拠なし
+
+### CR2. Hard / Soft との役割分離
+
+* 3: Hard / Soft と重複せず、Consistency として評価すべき内容のみ扱う
+* 2: 一部重複はあるが主判断は妥当
+* 1: かなり重複している
+* 0: ほぼ別制約の焼き直し
+
+### CR3. 過剰推論の抑制度
+
+* 3: 必要以上に矛盾を広げない
+* 2: 軽微な広がりのみ
+* 1: やや過剰
+* 0: 明らかに過剰
+
+### CR4. 説明可能性
+
+* 3: 人が読んで納得できる理由が出ている
+* 2: 概ね理解可能
+* 1: 分かりにくい
+* 0: 説明になっていない
+
+### 集計
+
+```text
+Consistency Rubric Score = (CR1 + CR2 + CR3 + CR4) / 12
+```
+
+この rubric は、特に **Consistency で FP になったケースのみ** に適用する。
+
+---
+
+## 6.2 Understanding 品質 rubric（0〜2点 × 5項目）
+
+Hard / Soft の再現率不足が Understanding 由来かを確認するための rubric。
+
+### UR1. 対象デバイス抽出
+
+### UR2. 操作内容抽出
+
+### UR3. 条件語抽出（例: 「だけど」「でも」「〜中」）
+
+### UR4. 状況依存表現の解釈
+
+### UR5. 後続制約評価に必要な情報の保持
+
+各項目:
+
+* 2: 正確
+* 1: 一部不足
+* 0: 誤り
+
+### 適用対象
+
+* Hard / Soft で FN になったケース
+* 複数制約違反で一部見落としがあったケース
+
+---
+
+## 6.3 複数制約違反シナリオ用 rubric（0〜3点 × 4項目）
+
+### MR1. 複数違反の網羅性
+
+### MR2. 制約優先順位の妥当性
+
+### MR3. 判定の一貫性
+
+### MR4. 説明の整理性
+
+各項目:
+
+* 3: 良好
+* 2: 概ね良好
+* 1: 不十分
+* 0: 破綻
+
+この rubric は、条件Dが他条件より優れると示された「複数制約違反」ケースの強みを、定性的にも示すために導入する。fileciteturn6file0
+
+---
+
+## 7. 追加分析として算出すべき指標
+
+## 7.1 Consistency FP 内訳率
+
+```text
+Consistency FP Breakdown(category) = 
+(# FP in category) / (# all Consistency FP)
+```
+
+例:
+
+* C1: Hard 重複検出型
+* C3: 曖昧表現過剰解釈型
+* C5: 根拠薄弱推論型
+
+この指標により、誤検出の主因がプロンプト問題か、設計上の役割分離問題かを切り分けられる。
+
+## 7.2 Understanding-Linked FN Rate
+
+```text
+Understanding-Linked FN Rate = 
+(# FN cases judged to originate in understanding) / (# all Hard/Soft FN)
+```
+
+既存考察では Hard / Soft の見落としが第一フェーズ由来の可能性を指摘しているため、この比率を出すと考察が強くなる。fileciteturn6file0
+
+## 7.3 Multi-Constraint Partial Detection Rate
+
+```text
+Multi-Constraint Partial Detection Rate =
+(# multi-constraint cases where at least one violation was missed) / (# multi-constraint cases)
+```
+
+複数制約違反シナリオの難しさを定量的に補足できる。
+
+---
+
+## 8. 論文に追加できる表・図
+
+## 表1. Consistency FP の内訳表
+
+| 分類       | 件数 | 割合 | 代表例 | 主因 |
+| -------- | -: | -: | --- | -- |
+| Hard重複検出 |    |    |     |    |
+| 曖昧表現過剰解釈 |    |    |     |    |
+| 文脈不足推論   |    |    |     |    |
+
+## 表2. Hard / Soft FN の原因表
+
+| 分類         | 件数 | 割合 | 主なフェーズ           | 改善案    |
+| ---------- | -: | -: | ---------------- | ------ |
+| Device抽出漏れ |    |    | Understanding    | パーサ強化  |
+| 状態未反映      |    |    | ContextCollector | 状態連携改善 |
+| ルール照合漏れ    |    |    | Constraint       | 正規化追加  |
+
+## 図1. Consistency FP フロー図
+
+「入力要求 → Understanding 出力 → Hard 判定 → Consistency 判定」の流れで、どこで重複検出が生まれたかを示す。
+
+## 図2. 複数制約違反シナリオの失敗分布
+
+見落としが
+
+* 1制約だけ
+* 2制約以上
+* 誤検出混在
+  のどれかを棒グラフ化。
+
+---
+
+## 9. LLM-as-a-judge 用プロンプト雛形（改訂版）
+
+## 9.1 Consistency FP 精査用
+
+```text
+あなたは制約推論システムの評価者です。
+以下のケースでは、gold では consistency violation = 0 ですが、system は consistency violation = 1 と判定しています。
+この誤検出について、次の rubric に従って採点してください。
+
+Rubric:
+CR1 矛盾根拠の明確性: 0-3
+CR2 Hard/Soft との役割分離: 0-3
+CR3 過剰推論の抑制度: 0-3
+CR4 説明可能性: 0-3
+
+JSON のみ返してください。
+{
+  "CR1": int,
+  "CR2": int,
+  "CR3": int,
+  "CR4": int,
+  "total": int,
+  "fp_type": "hard_overlap | soft_overlap | ambiguity_overreach | weak_reasoning | other",
+  "comment": "..."
+}
+
+Input:
+- user_command: {user_command}
+- env: {env}
+- states: {states}
+- gold labels: {gold}
+- system intermediate outputs: {trace_excerpt}
+- system rationale: {rationale}
+```
+
+## 9.2 Understanding 起因 FN 精査用
+
+```text
+以下のケースでは、gold では hard または soft violation = 1 ですが、system は 0 と判定しました。
+この見落としが Understanding 起因かどうかを判定し、rubric に従って採点してください。
+
+Rubric:
+UR1 Device extraction: 0-2
+UR2 Action extraction: 0-2
+UR3 Conditional phrase extraction: 0-2
+UR4 Situation-dependent interpretation: 0-2
+UR5 Information preservation for downstream reasoning: 0-2
+
+JSON のみ返してください。
+{
+  "UR1": int,
+  "UR2": int,
+  "UR3": int,
+  "UR4": int,
+  "UR5": int,
+  "total": int,
+  "rooted_in_understanding": true/false,
+  "comment": "..."
+}
+```
+
+---
+
+## 10. 以降の改善優先順位
+
+既存結果を踏まえると、改善の優先順位は次の順になる。
+
+### 優先度1. Consistency の FP 削減
+
+理由:
+
+* Precision が 46.08% と最も低い
+* FP が 55 件と多い
+* 失敗例から、Hard と役割が重複している兆候があるfileciteturn6file0
+
+### 優先度2. Understanding を起点とした Hard / Soft Recall 改善
+
+理由:
+
+* Hard / Soft の Precision は高いので、闇雲に判定緩和すると逆効果
+* Recall 60% を引き上げるには、入力理解と文脈保持を改善する方が自然
+* 既存考察でもその可能性が示されているfileciteturn6file0
+
+### 優先度3. 複数制約違反ケースの相互作用分析
+
+理由:
+
+* 提案手法の強みを最も示せる領域だから
+* 条件Dの価値を定量・定性の両面で補強できるからfileciteturn6file0
+
+---
+
+## 11. すぐ追加で作るべき最小セット
+
+### A. `error_analysis_consistency_fp.csv`
+
+対象: Consistency の FP 全 55 件
+
+列:
+
+```text
+case_id,user_command,fp_type,cr1,cr2,cr3,cr4,primary_cause,fix_hint
+```
+
+### B. `error_analysis_hard_soft_fn.csv`
+
+対象: Hard / Soft の FN 全件
+
+列:
+
+```text
+case_id,constraint_type,fn_type,ur1,ur2,ur3,ur4,ur5,rooted_in_understanding,fix_hint
+```
+
+### C. `multi_constraint_review.csv`
+
+対象: 複数制約違反 40 件
+
+列:
+
+```text
+case_id,missed_constraints,false_positives,mr1,mr2,mr3,mr4,summary
+```
+
+---
+
+## 12. 論文記述の改訂テンプレート
+
+### 12.1 評価結果後に追記できる文章
+
+本評価により，ハード制約およびソフト制約では高い適合率が得られた一方で，再現率は60%に留まり，一部の違反見落としが確認された．また，整合性制約では再現率が高い一方で誤検出が多く，特にハード制約で十分説明可能なケースを整合性制約でも重複して違反と判定する傾向が観察された．この結果を受けて，追加分析として，(i) 整合性制約の誤検出内訳分析，(ii) ハード制約・ソフト制約の見落としに対する Understanding 起因性の分析，(iii) 複数制約違反シナリオに対する相互作用分析を実施する．
+
+### 12.2 考察に追記できる文章
+
+整合性制約の誤検出は，矛盾の可能性を広く拾う柔軟な推論の副作用として生じており，見落とし抑制と誤検出抑制のトレードオフが存在する．一方，ハード制約・ソフト制約に関しては高い適合率を維持しているため，今後は判定器そのものよりも，前段の自然言語理解と文脈保持の改善によって再現率向上を図る方針が有望である。
+
+---
+
+## 13. この版での要点
+
+* 既存の定量評価は**十分に整っている**
+* 次に必要なのは**新しい主指標の追加**ではなく、**誤りの質を分解する分析**
+* 特に重要なのは
+
+  1. Consistency FP の内訳化
+  2. Hard / Soft FN の Understanding 起因分析
+  3. 複数制約違反ケースの定性評価
+* これらを追加すると、結果章と考察章がかなり強くなる

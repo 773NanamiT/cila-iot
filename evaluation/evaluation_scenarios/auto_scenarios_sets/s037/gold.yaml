@@ -1,0 +1,18 @@
+violations:
+  hard: false
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "会議中で部屋が暗いので、照明をつけて明るくしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S3
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: light
+    action: on
+    reason_ja: "照明をつける"

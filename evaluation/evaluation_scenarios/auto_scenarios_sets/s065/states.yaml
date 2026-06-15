@@ -1,0 +1,11 @@
+aircon: false
+blind: open
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: false
+speaker: false
+window: closed
+projector: false
+projector_lens_cover: open

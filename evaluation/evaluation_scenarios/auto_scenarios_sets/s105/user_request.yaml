@@ -1,0 +1,4 @@
+ScenarioID: S105
+UserIntent: "部屋を涼しくしたいが、外の風が強い。"
+UserCommands:
+  - "窓を開けて、エアコンを冷房を入れる"

@@ -1,0 +1,41 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+aircon:
+  actions:
+    - cool_on
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+door_lock:
+  actions:
+    - lock
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

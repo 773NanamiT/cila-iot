@@ -1,0 +1,10 @@
+aircon:
+  actions:
+    - cool_on
+monitor:
+  actions:
+    - brightness_high
+vent_fan:
+  actions:
+    - "off"
+    - "on"

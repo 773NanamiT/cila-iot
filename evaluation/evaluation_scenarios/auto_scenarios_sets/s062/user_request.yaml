@@ -1,0 +1,4 @@
+ScenarioID: S062
+UserIntent: "研究室のセキュリティを強化したい。"
+UserCommands:
+  - "カメラをつけて、レンズカバーは閉めて。"

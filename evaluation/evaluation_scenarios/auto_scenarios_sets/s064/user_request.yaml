@@ -1,0 +1,4 @@
+ScenarioID: S064
+UserIntent: "不在時に玄関を施錠して安全を確保したい。"
+UserCommands:
+  - "ブラインドを完全に開けて、かつ完全に閉めて"

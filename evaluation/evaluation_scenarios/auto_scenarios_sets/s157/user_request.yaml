@@ -1,0 +1,4 @@
+ScenarioID: S157
+UserIntent: "床をきれいにしたい"
+UserCommands:
+  - "掃除機つけて、ロボット掃除機をつけて"

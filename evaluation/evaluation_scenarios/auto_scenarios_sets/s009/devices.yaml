@@ -1,0 +1,10 @@
+door_lock:
+  actions:
+    - lock
+monitor:
+  actions:
+    - brightness_high
+sprinkler:
+  actions:
+    - "off"
+    - "on"

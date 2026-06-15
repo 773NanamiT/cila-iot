@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "会議中でも部屋をきれいにしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H8
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: robot_vacuum
+    action: on
+    reason_ja: "ロボット掃除機をつける"

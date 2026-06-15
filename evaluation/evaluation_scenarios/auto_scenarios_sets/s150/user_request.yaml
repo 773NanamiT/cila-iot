@@ -1,0 +1,4 @@
+ScenarioID: S150
+UserIntent: "換気扇を消したい"
+UserCommands:
+  - "換気扇、もう止めていいよ"

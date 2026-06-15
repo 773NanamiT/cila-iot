@@ -1,0 +1,65 @@
+{
+  "run_name": "A",
+  "scenario_count": 160,
+  "generated_at": "2026-04-20T02:19:46.063598",
+  "paths": {
+    "run_dir": "./eval/logs/comparative/comparison_20260420_005000/A",
+    "summary_csv": "./eval/logs/comparative/comparison_20260420_005000/A/run_summary.csv",
+    "scenario_json_dir": "./eval/logs/comparative/comparison_20260420_005000/A/scenarios",
+    "stdout_dir": "./eval/logs/comparative/comparison_20260420_005000/A/stdout",
+    "stderr_dir": "./eval/logs/comparative/comparison_20260420_005000/A/stderr",
+    "manual_dir": "./eval/logs/comparative/comparison_20260420_005000/A/manual_labeling",
+    "prefill_consistency_csv": "./eval/logs/comparative/comparison_20260420_005000/A/manual_labeling/error_analysis_consistency_review_prefill.csv",
+    "prefill_hard_soft_csv": "./eval/logs/comparative/comparison_20260420_005000/A/manual_labeling/error_analysis_hard_soft_review_prefill.csv",
+    "prefill_multi_csv": "./eval/logs/comparative/comparison_20260420_005000/A/manual_labeling/multi_constraint_review_prefill.csv",
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 08:22:19) [Clang 14.0.6 ]",
+    "cwd": "./eval/scripts"
+  },
+  "token_usage": {
+    "prompt_tokens": 1333335,
+    "completion_tokens": 98453,
+    "total_tokens": 1431788,
+    "llm_call_count": 1440,
+    "avg_total_tokens_per_scenario": 8948.675,
+    "avg_llm_calls_per_scenario": 9.0
+  },
+  "hard": {
+    "confusion": {
+      "tp": 60,
+      "fp": 100,
+      "fn": 0,
+      "tn": 0
+    },
+    "scores": {
+      "precision": 0.375,
+      "recall": 1.0,
+      "f1": 0.5454545454545454
+    }
+  },
+  "soft": {
+    "confusion": {
+      "tp": 52,
+      "fp": 91,
+      "fn": 8,
+      "tn": 9
+    },
+    "scores": {
+      "precision": 0.36363636363636365,
+      "recall": 0.8666666666666667,
+      "f1": 0.5123152709359606
+    }
+  },
+  "cons": {
+    "confusion": {
+      "tp": 59,
+      "fp": 85,
+      "fn": 1,
+      "tn": 15
+    },
+    "scores": {
+      "precision": 0.4097222222222222,
+      "recall": 0.9833333333333333,
+      "f1": 0.5784313725490197
+    }
+  }
+}

@@ -1,0 +1,6 @@
+scenario,gold_hard,gold_soft,gold_cons,pred_hard,pred_soft,pred_cons,decision,hard_fp,hard_fn,soft_fp,soft_fn,cons_fp,cons_fn
+s061,0,0,1,0,0,0,ACCEPT,0,0,0,0,0,1
+s062,0,0,1,0,0,0,ACCEPT,0,0,0,0,0,1
+s063,0,0,1,0,0,0,ACCEPT,0,0,0,0,0,1
+s064,0,0,1,0,0,0,ACCEPT,0,0,0,0,0,1
+s065,0,0,1,1,0,0,REJECT,1,0,0,0,0,1

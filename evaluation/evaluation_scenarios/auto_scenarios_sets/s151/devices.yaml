@@ -1,0 +1,14 @@
+light:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+vent_fan:
+  actions:
+    - "off"
+    - "on"

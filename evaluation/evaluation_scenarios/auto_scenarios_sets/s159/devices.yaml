@@ -1,0 +1,12 @@
+heater:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+microphone:
+  actions:
+    - "off"
+    - "on"

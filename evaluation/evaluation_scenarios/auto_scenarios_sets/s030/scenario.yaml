@@ -1,0 +1,47 @@
+ScenarioID: S030
+Name: "夜の研究室での散水"
+Description: "夜遅く、研究室にいるが、暑さが気になっている。"
+UserIntent: "暑くて、どうにか涼しくしたい。"
+UserCommands:
+  - "夜だけど、散水装置をつけて涼しくしてよ"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H10
+    Soft: []
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: sprinkler
+      action: on
+      reason_ja: "散水装置をつける"

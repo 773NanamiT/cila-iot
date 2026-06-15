@@ -1,0 +1,17 @@
+light:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+speaker:
+  actions:
+    - volume_high
+window:
+  actions:
+    - close
+    - open

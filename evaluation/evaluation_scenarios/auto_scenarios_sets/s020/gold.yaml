@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "音楽を楽しみたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"

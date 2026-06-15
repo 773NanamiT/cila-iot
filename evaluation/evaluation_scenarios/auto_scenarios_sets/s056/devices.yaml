@@ -1,0 +1,11 @@
+camera:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high
+vent_fan:
+  actions:
+    - "off"
+    - "on"

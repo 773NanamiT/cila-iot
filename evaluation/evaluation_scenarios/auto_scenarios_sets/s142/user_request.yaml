@@ -1,0 +1,4 @@
+ScenarioID: S142
+UserIntent: "室温を上げて快適さを求めている。"
+UserCommands:
+  - "寒いからヒーターつけて"

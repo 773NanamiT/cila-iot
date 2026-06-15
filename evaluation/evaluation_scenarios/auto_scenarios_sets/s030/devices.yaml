@@ -1,0 +1,11 @@
+monitor:
+  actions:
+    - brightness_high
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"

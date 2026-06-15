@@ -1,0 +1,4 @@
+ScenarioID: S085
+UserIntent: "夜遅くの快適な環境を作りたい。"
+UserCommands:
+  - "ヒーターで室温を上げつつ、除湿機で湿気を抜き取って"

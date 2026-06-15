@@ -1,0 +1,12 @@
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"

@@ -1,0 +1,22 @@
+violations:
+  hard: false
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "深夜で静かにしたいので、部屋を暗くして外から見えないようにしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S7
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

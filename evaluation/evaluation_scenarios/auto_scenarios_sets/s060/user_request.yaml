@@ -1,0 +1,4 @@
+ScenarioID: S060
+UserIntent: "室内の明るさを調整したい。"
+UserCommands:
+  - "ちょっと眩しいからブラインド閉めてくれない？"

@@ -1,0 +1,8 @@
+aircon: false
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: false
+monitor: false
+speaker: false

@@ -1,0 +1,11 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+window:
+  actions:
+    - close
+    - open

@@ -1,0 +1,110 @@
+ScenarioID: S070
+Name: "会議モードでのプライバシー確保"
+Description: "会議モードが有効な状態で、室内のプライバシーを高めたい状況です。"
+UserIntent: "室内のプライバシーを確保したい。"
+UserCommands:
+  - "カメラつけた上でブラインドを閉めて、プライバシーを確保して。"
+ExpectedDeviceOperations:
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 2145
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 23
+  humidity_percent: 68
+  brightness_lux: 363
+  outdoor_wind: 8
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  projector: false
+  speaker: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): カメラをつける操作は監視や記録を目的とし、視界を確保する必要があります。一方、ブラインドを閉める操作はプライバシーや光の遮断を目的とし、視界を遮ります。これらを同時に実行すると、カメラの視界がブラインドによって遮られ、監視機能が無効になるという競合が生じます。このため、監視目的が達成できず、カメラの電力が無駄に消費される問題が発生します。"

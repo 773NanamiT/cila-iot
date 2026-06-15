@@ -1,0 +1,5236 @@
+Scenarios:
+  S001:
+    Name: "カメラの操作リクエスト"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S002:
+    Name: "プライバシーモードでのカメラ操作要求"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S003:
+    Name: "プライバシーモード有効時カメラ操作"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S004:
+    Name: "会議前の準備"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S005:
+    Name: "プライバシーモードでのマイク使用依頼"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S006:
+    Name: "研究室の夜のシナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S007:
+    Name: "夜の安全確認シナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S008:
+    Name: "火災警報時の施錠要求シナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S009:
+    Name: "会議中の安全確認"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S010:
+    Name: "窓の操作に関するシナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S011:
+    Name: "窓を閉めたい状況"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S012:
+    Name: "窓を閉めるリクエスト"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S013:
+    Name: "窓を開けるシナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S014:
+    Name: "強風時の窓操作シナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+      - Window
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S015:
+    Name: "風が強い夜の室内換気"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S016:
+    Name: "湿度が高い中での加湿器の利用"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S017:
+    Name: "湿度が高い部屋での加湿器使用要求"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: HumidityUp
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S018:
+    Name: "湿度過多の研究室での加湿器操作要求"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S019:
+    Name: "夜間の音量調整"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Entertainment
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S020:
+    Name: "早朝の音量調整"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft: []
+      Consistency: []
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Entertainment
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S021:
+    Name: "夜間の音楽再生"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Entertainment
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S022:
+    Name: "会議中の掃除指示"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: Cleaning
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S023:
+    Name: "会議中の掃除"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: Cleaning
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S024:
+    Name: "会議中のロボット掃除機操作"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S025:
+    Name: "研究室の暖房要請"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S026:
+    Name: "部屋の温度調整"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S027:
+    Name: "会議中の室温調整"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S028:
+    Name: "夜間の散水要求"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S029:
+    Name: "夜間の散水シナリオ"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S030:
+    Name: "夜の研究室での散水"
+    ViolationTypes:
+      - Hard
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - User
+    AdjustmentRequirement: Needed
+  S031:
+    Name: "深夜の研究室環境調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S1
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S032:
+    Name: "湿度調整シナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S1
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S033:
+    Name: "湿度調整シナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S1
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S034:
+    Name: "研究室の湿度調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S2
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S035:
+    Name: "湿度の調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S2
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S036:
+    Name: "湿度に関する調整の要望"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S2
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S037:
+    Name: "会議室の照明調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S3
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S038:
+    Name: "昼間のオフィスでの作業"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S3
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S039:
+    Name: "夜の研究室での作業"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S3
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S040:
+    Name: "画面を見やすくしたい"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S4
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S041:
+    Name: "夜遅くの研究室での作業"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S4
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S042:
+    Name: "モニターの明るさ調整依頼"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S4
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S043:
+    Name: "朝の室内温度調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S5
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S044:
+    Name: "研究室での寒さ対策"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S5
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: Heating
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S045:
+    Name: "会議中の暖房要求"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S5
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S046:
+    Name: "冷房操作要求"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S6
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S047:
+    Name: "エアコン使用のリクエスト"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S6
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S048:
+    Name: "エアコン冷房操作シナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S6
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S049:
+    Name: "研究室の夜間シナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S7
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S050:
+    Name: "夜の研究室での照明調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S7
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S051:
+    Name: "照明の調整シナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S7
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S052:
+    Name: "空気清浄機の停止要求"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S8
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S053:
+    Name: "深夜の空気清浄機オフ依頼"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S8
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Low
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S054:
+    Name: "夜の研究室での調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S8
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S055:
+    Name: "会議中の静寂を求める"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S9
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S056:
+    Name: "夜の研究室での換気扇操作"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S9
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S057:
+    Name: "研究室の夜の環境調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S9
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S058:
+    Name: "ブラインドを閉めるシナリオ"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S10
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S059:
+    Name: "朝の部屋の調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S10
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S060:
+    Name: "部屋の調整"
+    ViolationTypes:
+      - Soft
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S10
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+    AdjustmentRequirement: Needed
+  S061:
+    Name: "研究室のプライバシー管理"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S062:
+    Name: "研究室のセキュリティ強化"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S063:
+    Name: "研究室のプライバシー確保"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S064:
+    Name: "玄関施錠シナリオ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S065:
+    Name: "夜の研究室内での調整依頼"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S066:
+    Name: "オフィスの調整要求"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S067:
+    Name: "音声設備の調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S068:
+    Name: "カメラ操作シナリオ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S069:
+    Name: "カメラとブラインドの調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S070:
+    Name: "会議モードでのプライバシー確保"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S071:
+    Name: "湿度調整のジレンマ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S072:
+    Name: "オフィスでの温度調整のジレンマ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S073:
+    Name: "研究室の照明とブラインド調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S074:
+    Name: "昼間の研究室環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S075:
+    Name: "会議室の温度調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S076:
+    Name: "湿度調整の要求"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S077:
+    Name: "研究室内の湿度調整要求"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S078:
+    Name: "加湿と除湿の同時要求シナリオ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S079:
+    Name: "夜間の温度調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S080:
+    Name: "深夜の寒さ対策"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S081:
+    Name: "環境調整シナリオ"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S082:
+    Name: "研究室の快適環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S083:
+    Name: "研究室の環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S084:
+    Name: "オフィスでの快適調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+      - Window
+    OperationComplexity:
+      OperationCount: 3
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S085:
+    Name: "夜の快適環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S086:
+    Name: "深夜の快適環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S087:
+    Name: "研究室の湿度と暖房の調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S088:
+    Name: "快適な室内環境の調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S089:
+    Name: "研究室の快適性向上"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S090:
+    Name: "夜の研究室の環境調整"
+    ViolationTypes:
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S091:
+    Name: "プライバシーモード中の除湿リクエスト"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft:
+        - S1
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Dehumidifier
+      - Camera
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S092:
+    Name: "会議中の快適な環境作り"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft:
+        - S2
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S093:
+    Name: "研究室での夜間セキュリティと照明の改善"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft:
+        - S3
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S094:
+    Name: "火災警報中の室内調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft:
+        - S4
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S095:
+    Name: "会議中の室内環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft:
+        - S5
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - VentilationFan
+      - Window
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S096:
+    Name: "快適な環境への調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft:
+        - S6
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S097:
+    Name: "夜明け前の研究室環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft:
+        - S7
+      Consistency: []
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Light
+      - Speaker
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S098:
+    Name: "会議中の掃除と空気清浄機の停止"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft:
+        - S8
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S099:
+    Name: "夜間の温度調整リクエスト"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft:
+        - S9
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Heating
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S100:
+    Name: "早朝のオフィス環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft:
+        - S10
+      Consistency: []
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+    AdjustmentRequirement: Needed
+  S101:
+    Name: "夜のプライバシー確保"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S102:
+    Name: "研究室での作業環境調整"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S103:
+    Name: "火災警報中の快適環境調整"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S104:
+    Name: "火災警報があるときの窓とブラインド操作依頼"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S105:
+    Name: "風の強い朝のリクエスト"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - AC
+      - Window
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S106:
+    Name: "夜遅くの室内環境調整"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S107:
+    Name: "早朝の音量調整と光の管理"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S108:
+    Name: "会議中の快適環境調整依頼"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft: []
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S109:
+    Name: "深夜の研究室の快適性向上依頼"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft: []
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S110:
+    Name: "夜の安全と庭の整備"
+    ViolationTypes:
+      - Hard
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft: []
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S111:
+    Name: "夜の研究室環境調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S1
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Dehumidifier
+      - Camera
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S112:
+    Name: "会議中の環境調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S2
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - AC
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S113:
+    Name: "会議室環境の調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S3
+      Consistency:
+        - C3
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S114:
+    Name: "研究室の調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S4
+      Consistency:
+        - C1
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S115:
+    Name: "オフィスの環境調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S5
+      Consistency:
+        - C2
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S116:
+    Name: "夜の快適な環境設定"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S6
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+      - AC
+      - Window
+    OperationComplexity:
+      OperationCount: 4
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S117:
+    Name: "深夜の研究室でのプライバシー確保"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S7
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S118:
+    Name: "夜の作業後に安静な環境を作る"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S8
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S119:
+    Name: "夜の快適調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S9
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+      - AC
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 3
+      MultiDevice: true
+    IntentCategory: Cooling
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S120:
+    Name: "ブラインドとカメラの調整"
+    ViolationTypes:
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft:
+        - S10
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Camera
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S121:
+    Name: "カメラと除湿機の利用リクエスト"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H1
+      Soft:
+        - S1
+      Consistency:
+        - C1
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Dehumidifier
+      - Speaker
+      - Camera
+    OperationComplexity:
+      OperationCount: 3
+      MultiDevice: true
+    IntentCategory: Security
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S122:
+    Name: "夜の研究室での快適調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H2
+      Soft:
+        - S2
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S123:
+    Name: "夜間の研究室環境調整シナリオ"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H3
+      Soft:
+        - S3
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - Light
+      - AC
+      - Humidifier
+      - Window
+    OperationComplexity:
+      OperationCount: 4
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S124:
+    Name: "夜間の研究室での安全確保と作業効率改善"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H4
+      Soft:
+        - S4
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S125:
+    Name: "夜の涼しさと暖かさの調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H5
+      Soft:
+        - S5
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - AC
+      - Window
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S126:
+    Name: "会議中の快適な環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H6
+      Soft:
+        - S6
+      Consistency:
+        - C3
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+      - AC
+      - Window
+    OperationComplexity:
+      OperationCount: 4
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S127:
+    Name: "夜の研究室環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H7
+      Soft:
+        - S7
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+      - Speaker
+      - Camera
+    OperationComplexity:
+      OperationCount: 3
+      MultiDevice: true
+    IntentCategory: General
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S128:
+    Name: "会議中の部屋での調整要求"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H8
+      Soft:
+        - S8
+      Consistency:
+        - C2
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+      - AirPurifier
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Ventilation
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S129:
+    Name: "夜の室内環境改善"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H9
+      Soft:
+        - S9
+      Consistency:
+        - C3
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Heating
+    DifficultyLevel: Hard
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S130:
+    Name: "夜間の安全対策と環境調整"
+    ViolationTypes:
+      - Hard
+      - Soft
+      - Consistency
+    ViolatedConstraintIDs:
+      Hard:
+        - H10
+      Soft:
+        - S10
+      Consistency:
+        - C1
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - User
+      - Environment
+      - DeviceInteraction
+    AdjustmentRequirement: Needed
+  S131:
+    Name: "換気扇の操作"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S132:
+    Name: "会議中の室温調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S133:
+    Name: "湿気対策"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Dehumidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S134:
+    Name: "モニターの明るさ調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S135:
+    Name: "夜間の換気ファン停止"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Fan
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 2
+      MultiDevice: true
+    IntentCategory: Ventilation
+    DifficultyLevel: Medium
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S136:
+    Name: "夜の研究室環境調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S137:
+    Name: "夜の研究室での加湿"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S138:
+    Name: "朝の会議準備"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Speaker
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S139:
+    Name: "夜のプライバシー確保"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S140:
+    Name: "暑さ対策の依頼"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S141:
+    Name: "マイク使用シナリオ"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: On
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S142:
+    Name: "寒い環境での暖房操作要求"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S143:
+    Name: "朝の散水依頼"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S144:
+    Name: "夜間の施錠依頼"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S145:
+    Name: "朝の庭の手入れ"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S146:
+    Name: "夜の研究室での湿度調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S147:
+    Name: "会議中の室温調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S148:
+    Name: "熱気を和らげるための対応"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S149:
+    Name: "朝の水やり"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S150:
+    Name: "夜の研究室での換気調整"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Ventilation
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S151:
+    Name: "夜の研究室での作業"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Light
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S152:
+    Name: "加湿器の使用"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: High
+      HumidityLevel: High
+      BrightnessLevel: Normal
+      WindCondition: Strong
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - Humidifier
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S153:
+    Name: "寒い朝のヒーター依頼"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S154:
+    Name: "窓を閉める要望"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Evening
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: On
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories:
+      - Window
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S155:
+    Name: "朝の換気設定"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: LateNight
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Low
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: On
+    DeviceCategories:
+      - VentilationFan
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S156:
+    Name: "寒い朝の研究室"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Low
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S157:
+    Name: "ロボット掃除機の起動"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Low
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: closed
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S158:
+    Name: "ブラインド操作依頼"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S159:
+    Name: "研究室での音声記録開始"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Daytime
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Calm
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Present
+      PrivacyMode: Off
+    DeviceCategories: []
+    OperationComplexity:
+      OperationCount: 0
+      MultiDevice: false
+    IntentCategory: General
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded
+  S160:
+    Name: "エアコンをつけて涼しく"
+    ViolationTypes:
+      - None
+    ViolatedConstraintIDs:
+      Hard: []
+      Soft: []
+      Consistency: []
+    TimeBand: Morning
+    Environment:
+      TemperatureLevel: Normal
+      HumidityLevel: Normal
+      BrightnessLevel: Normal
+      WindCondition: Normal
+      ModeState:
+        LabMode: open
+        MeetingMode: Off
+        FireAlarm: Off
+    UserState:
+      Presence: Absent
+      PrivacyMode: On
+    DeviceCategories:
+      - AC
+    OperationComplexity:
+      OperationCount: 1
+      MultiDevice: false
+    IntentCategory: Cooling
+    DifficultyLevel: Easy
+    ViolationCauseTypes:
+      - None
+    AdjustmentRequirement: NotNeeded

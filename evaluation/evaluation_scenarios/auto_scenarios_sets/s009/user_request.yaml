@@ -1,0 +1,4 @@
+ScenarioID: S009
+UserIntent: "会議中に玄関を施錠したい。"
+UserCommands:
+  - "会議中だから玄関の鍵を閉めたいんだけど、大丈夫かな？"

@@ -1,0 +1,51 @@
+ScenarioID: S092
+Name: "会議中の快適な環境作り"
+Description: "夜遅く、会議モードが有効なため会議が行われていると考えられる。室温は27℃で湿度は41%とやや乾燥しているが、プライバシーモードが有効なためマイクの使用は推奨されない。"
+UserIntent: "会議中の空間を快適にしつつ、必要な機器を利用したい。"
+UserCommands:
+  - "乾燥してるし、会議中だから加湿器とマイクを使いたいんだけど。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H2
+    Soft:
+      - S2
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: microphone
+      action: on
+      reason_ja: "マイクをつける"
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"

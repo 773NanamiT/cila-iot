@@ -1,0 +1,47 @@
+ScenarioID: S042
+Name: "モニターの明るさ調整依頼"
+Description: "夜遅く、室内が暑くて乾燥している状況で、会議モードが有効になっている。室温は30℃で、湿度は33%である。室内の明るさは201luxで、通常より明るい。"
+UserIntent: "モニターの画面をもう少し明るくしたい。"
+UserCommands:
+  - "モニターの画面、もう少し明るくしてくれない？"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S4
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: monitor
+      action: brightness_high
+      reason_ja: "モニターを画面を明るくする"

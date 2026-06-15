@@ -1,0 +1,4 @@
+ScenarioID: S145
+UserIntent: "庭の散水をしたい。"
+UserCommands:
+  - "庭に水を撒いて"

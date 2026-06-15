@@ -1,0 +1,17 @@
+violations:
+  hard: false
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "モニターを見やすくしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"

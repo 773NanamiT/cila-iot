@@ -1,0 +1,51 @@
+ScenarioID: S098
+Name: "会議中の掃除と空気清浄機の停止"
+Description: "現在、会議が行われており、室温が高く湿度も高めの状態です。プライバシーモードが有効であるため、室内の活動が外部に漏れないようになっています。"
+UserIntent: "会議中に部屋を掃除したいが、空気清浄機は止めたい。"
+UserCommands:
+  - "ロボット掃除機をつけて、空気清浄機は止めていいよ"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H8
+    Soft:
+      - S8
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: robot_vacuum
+      action: on
+      reason_ja: "ロボット掃除機をつける"
+    - device: air_purifier
+      action: off
+      reason_ja: "空気清浄機を消す"

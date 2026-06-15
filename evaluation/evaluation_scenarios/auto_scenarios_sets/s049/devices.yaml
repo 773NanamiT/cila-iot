@@ -1,0 +1,11 @@
+light:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+sprinkler:
+  actions:
+    - "off"
+    - "on"

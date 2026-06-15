@@ -1,0 +1,11 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+aircon:
+  actions:
+    - cool_on
+humidifier:
+  actions:
+    - "off"
+    - "on"

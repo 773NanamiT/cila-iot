@@ -1,0 +1,10 @@
+door_lock:
+  actions:
+    - lock
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

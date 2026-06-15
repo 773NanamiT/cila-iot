@@ -1,0 +1,10 @@
+blind:
+  actions:
+    - close
+    - open
+door_lock:
+  actions:
+    - lock
+speaker:
+  actions:
+    - volume_high

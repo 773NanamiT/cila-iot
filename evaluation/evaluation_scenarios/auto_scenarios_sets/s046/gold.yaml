@@ -1,0 +1,18 @@
+violations:
+  hard: false
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "部屋を涼しくしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S6
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"

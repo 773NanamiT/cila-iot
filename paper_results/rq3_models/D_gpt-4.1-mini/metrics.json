@@ -1,0 +1,66 @@
+{
+  "run_name": "D",
+  "scenario_count": 160,
+  "generated_at": "2026-06-10T09:52:56.488191",
+  "paths": {
+    "run_dir": "./eval/logs/comparative/D",
+    "summary_csv": "./eval/logs/comparative/D/run_summary.csv",
+    "scenario_json_dir": "./eval/logs/comparative/D/scenarios",
+    "stdout_dir": "./eval/logs/comparative/D/stdout",
+    "stderr_dir": "./eval/logs/comparative/D/stderr",
+    "manual_dir": "./eval/logs/comparative/D/manual_labeling",
+    "prefill_consistency_csv": "./eval/logs/comparative/D/manual_labeling/error_analysis_consistency_review_prefill.csv",
+    "prefill_hard_soft_csv": "./eval/logs/comparative/D/manual_labeling/error_analysis_hard_soft_review_prefill.csv",
+    "prefill_multi_csv": "./eval/logs/comparative/D/manual_labeling/multi_constraint_review_prefill.csv",
+    "prefill_adjustment_csv": "./eval/logs/comparative/D/manual_labeling/adjustment_request_review_prefill.csv",
+    "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:46:49) [Clang 19.1.7 ]",
+    "cwd": "./eval/scripts"
+  },
+  "token_usage": {
+    "prompt_tokens": 7288402,
+    "completion_tokens": 1832656,
+    "total_tokens": 9121058,
+    "llm_call_count": 3740,
+    "avg_total_tokens_per_scenario": 57006.6125,
+    "avg_llm_calls_per_scenario": 23.375
+  },
+  "hard": {
+    "confusion": {
+      "tp": 59,
+      "fp": 0,
+      "fn": 1,
+      "tn": 100
+    },
+    "scores": {
+      "precision": 1.0,
+      "recall": 0.9833333333333333,
+      "f1": 0.9915966386554621
+    }
+  },
+  "soft": {
+    "confusion": {
+      "tp": 58,
+      "fp": 7,
+      "fn": 2,
+      "tn": 93
+    },
+    "scores": {
+      "precision": 0.8923076923076924,
+      "recall": 0.9666666666666667,
+      "f1": 0.928
+    }
+  },
+  "cons": {
+    "confusion": {
+      "tp": 44,
+      "fp": 8,
+      "fn": 16,
+      "tn": 92
+    },
+    "scores": {
+      "precision": 0.8461538461538461,
+      "recall": 0.7333333333333333,
+      "f1": 0.7857142857142856
+    }
+  }
+}

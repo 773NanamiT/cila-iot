@@ -1,0 +1,52 @@
+ScenarioID: S087
+Name: "研究室の湿度と暖房の調整"
+Description: "研究室の室温は26℃で湿度は54%。外は風が強い。ヒーターと除湿機の両方を使いたいが、これらの操作が同時に行われると環境の不安定化が懸念される。"
+UserIntent: "室内を快適にしたい。特に湿度を下げつつ、暖かさを保ちたい。"
+UserCommands:
+  - "ヒーターで室温を上げつつ、除湿機で湿気を動かして乾燥状態を維持して。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): ヒーターは室温を上げ、除湿機は湿度を下げる。両方を同時に動作させると、ヒーターによる温度上昇が湿度を下げ、除湿機がさらに湿度を低下させる。これにより、過剰な湿度低下が発生し、乾燥しすぎて不快な環境を作り出す可能性がある。このような間接的な影響により、エネルギーの無駄や快適性の低下が起こる。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

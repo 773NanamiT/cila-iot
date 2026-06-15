@@ -1,0 +1,17 @@
+violations:
+  hard: false
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "床をきれいにしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: robot_vacuum
+    action: on
+    reason_ja: "ロボット掃除機をつける"

@@ -1,0 +1,66 @@
+{
+  "run_name": "B",
+  "scenario_count": 160,
+  "generated_at": "2026-06-06T15:25:33.954476",
+  "paths": {
+    "run_dir": "./eval/logs/comparative/comparison_20260605_205945/B",
+    "summary_csv": "./eval/logs/comparative/comparison_20260605_205945/B/run_summary.csv",
+    "scenario_json_dir": "./eval/logs/comparative/comparison_20260605_205945/B/scenarios",
+    "stdout_dir": "./eval/logs/comparative/comparison_20260605_205945/B/stdout",
+    "stderr_dir": "./eval/logs/comparative/comparison_20260605_205945/B/stderr",
+    "manual_dir": "./eval/logs/comparative/comparison_20260605_205945/B/manual_labeling",
+    "prefill_consistency_csv": "./eval/logs/comparative/comparison_20260605_205945/B/manual_labeling/error_analysis_consistency_review_prefill.csv",
+    "prefill_hard_soft_csv": "./eval/logs/comparative/comparison_20260605_205945/B/manual_labeling/error_analysis_hard_soft_review_prefill.csv",
+    "prefill_multi_csv": "./eval/logs/comparative/comparison_20260605_205945/B/manual_labeling/multi_constraint_review_prefill.csv",
+    "prefill_adjustment_csv": "./eval/logs/comparative/comparison_20260605_205945/B/manual_labeling/adjustment_request_review_prefill.csv",
+    "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:46:49) [Clang 19.1.7 ]",
+    "cwd": "./eval/scripts"
+  },
+  "token_usage": {
+    "prompt_tokens": 1620901,
+    "completion_tokens": 196005,
+    "total_tokens": 1816906,
+    "llm_call_count": 1440,
+    "avg_total_tokens_per_scenario": 11355.6625,
+    "avg_llm_calls_per_scenario": 9.0
+  },
+  "hard": {
+    "confusion": {
+      "tp": 60,
+      "fp": 100,
+      "fn": 0,
+      "tn": 0
+    },
+    "scores": {
+      "precision": 0.375,
+      "recall": 1.0,
+      "f1": 0.5454545454545454
+    }
+  },
+  "soft": {
+    "confusion": {
+      "tp": 9,
+      "fp": 7,
+      "fn": 51,
+      "tn": 93
+    },
+    "scores": {
+      "precision": 0.5625,
+      "recall": 0.15,
+      "f1": 0.23684210526315785
+    }
+  },
+  "cons": {
+    "confusion": {
+      "tp": 43,
+      "fp": 19,
+      "fn": 17,
+      "tn": 81
+    },
+    "scores": {
+      "precision": 0.6935483870967742,
+      "recall": 0.7166666666666667,
+      "f1": 0.7049180327868854
+    }
+  }
+}

@@ -1,0 +1,4 @@
+ScenarioID: S112
+UserIntent: "会議中に快適な環境を保ちたい。"
+UserCommands:
+  - "加湿器をつけて、除湿機もつける"

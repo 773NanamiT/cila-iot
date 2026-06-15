@@ -1,0 +1,104 @@
+ScenarioID: S082
+Name: "研究室の快適環境調整"
+Description: "朝の研究室は室温26℃、湿度60%、明るさ129luxで、外は風がなく静かです。エアコンを冷房で動かし、同時に加湿器もつけて快適な環境を作ろうとしていますが、温度を下げながら湿度を高めるのは矛盾があるかもしれません。"
+UserIntent: "快適な室内環境を整えたい"
+UserCommands:
+  - "ちょっと暑いし乾燥してるから、エアコン入れて冷やしつつ加湿器をつけて加湿もしてほしいな"
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 830
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 26
+  humidity_percent: 60
+  brightness_lux: 129
+  outdoor_wind: 0
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  sprinkler: false
+  window: closed
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  sprinkler:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): エアコンの冷房は室温を下げ、湿度を下げる傾向があります。一方、加湿器は湿度を上げます。これにより、冷房が湿度を下げるのに対し、加湿器が湿度を上げるため、相反する環境変化が発生します。この競合により、温度と湿度のバランスが不安定になり、目的の室内環境が達成されず、エネルギーが無駄になる可能性があります。"

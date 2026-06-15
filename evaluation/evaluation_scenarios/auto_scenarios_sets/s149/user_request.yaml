@@ -1,0 +1,4 @@
+ScenarioID: S149
+UserIntent: "植物への水やりをしてほしい。"
+UserCommands:
+  - "植物に水やりをお願い"

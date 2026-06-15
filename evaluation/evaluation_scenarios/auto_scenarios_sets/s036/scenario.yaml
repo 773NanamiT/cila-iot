@@ -1,0 +1,47 @@
+ScenarioID: S036
+Name: "湿度に関する調整の要望"
+Description: "室内の湿度が42%とやや低く感じられる朝の状況。加湿器をつけることで快適にしようと考えている。"
+UserIntent: "室内の湿度を少し上げたい。"
+UserCommands:
+  - "ちょっと乾燥してるから湿度上げて、加湿器をつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S2
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"

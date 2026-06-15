@@ -1,0 +1,32 @@
+violations:
+  hard: true
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "夜の間に部屋の環境を快適にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H3
+    Soft:
+      - S3
+    Consistency:
+      - C3
+ExpectedDeviceOperations:
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"
+  - device: light
+    action: on
+    reason_ja: "照明をつける"
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

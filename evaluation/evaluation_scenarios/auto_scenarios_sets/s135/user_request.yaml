@@ -1,0 +1,4 @@
+ScenarioID: S135
+UserIntent: "無人のため換気ファンを止めたい"
+UserCommands:
+  - "人いないし、換気ファン止めて"

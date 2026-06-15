@@ -1,0 +1,21 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "明るさを調整して、集中できる環境にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"

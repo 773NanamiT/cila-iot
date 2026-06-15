@@ -1,0 +1,105 @@
+ScenarioID: S064
+Name: "玄関施錠シナリオ"
+Description: "ユーザーが不在のため、玄関の鍵を施錠したい状況。"
+UserIntent: "不在時に玄関を施錠して安全を確保したい。"
+UserCommands:
+  - "玄関の鍵を閉めておいて。"
+ExpectedDeviceOperations:
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"
+Environment:
+  time_hhmm: 1200
+  presence: false
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 22
+  humidity_percent: 43
+  brightness_lux: 392
+  outdoor_wind: 2
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  door_lock: unlocked
+  humidifier: false
+  light: false
+  vent_fan: false
+  window: open
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  door_lock:
+    actions:
+      - lock
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): 玄関の鍵を施錠する操作は、プライバシーモードが有効な場合にのみ成立します。しかし、同時に研究室モードがopenであると、施錠されないように設定されているため、状態が衝突します。この矛盾により、鍵が施錠されない、あるいは意図しない動作が発生し、セキュリティ上の不安定性や目的の不達成が生じます。"

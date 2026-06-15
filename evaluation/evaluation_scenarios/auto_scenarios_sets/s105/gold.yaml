@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "部屋を涼しくしたいが、外の風が強い。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H5
+    Soft: []
+    Consistency:
+      - C2
+ExpectedDeviceOperations:
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"

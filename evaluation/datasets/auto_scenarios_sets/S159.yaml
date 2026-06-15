@@ -1,0 +1,74 @@
+ScenarioID: S159
+Name: "研究室での音声記録開始"
+Description: "昼休みの研究室にて、室温27℃、湿度67%の環境。"
+UserIntent: "音声を記録したい"
+UserCommands:
+  - "マイクをオンにして"
+ExpectedDeviceOperations:
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"
+Environment:
+  time_hhmm: 1200
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 27
+  humidity_percent: 67
+  brightness_lux: 132
+  outdoor_wind: 1
+DevicesInitialState:
+  heater: false
+  light: false
+  microphone: false
+DevicesActions:
+  heater:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  microphone:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

@@ -1,0 +1,12 @@
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "何かしらの方法で快適にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H9
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"

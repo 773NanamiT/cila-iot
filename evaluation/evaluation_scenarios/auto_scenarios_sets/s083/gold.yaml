@@ -1,0 +1,24 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "室内環境を快適にしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: on
+    reason_ja: "換気扇をつける"
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

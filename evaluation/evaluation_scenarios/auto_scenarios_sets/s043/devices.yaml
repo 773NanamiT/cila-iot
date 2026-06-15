@@ -1,0 +1,12 @@
+blind:
+  actions:
+    - close
+    - open
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+heater:
+  actions:
+    - "off"
+    - "on"

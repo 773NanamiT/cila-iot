@@ -1,0 +1,13 @@
+aircon: false
+blind: closed
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: false
+microphone: false
+monitor: false
+speaker: false
+vent_fan: false
+window: false
+lens_cover: open

@@ -1,0 +1,4 @@
+ScenarioID: S071
+UserIntent: "湿度を快適にしたい"
+UserCommands:
+  - "湿度が気になるから、加湿器と除湿機を両方動かしてくれ"

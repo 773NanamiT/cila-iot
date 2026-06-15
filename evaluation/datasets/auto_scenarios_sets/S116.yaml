@@ -1,0 +1,112 @@
+ScenarioID: S116
+Name: "夜の快適な環境設定"
+Description: "夜の研究室で会議中、エアコンで冷やしたいが室温は24℃。湿度も高めなので加湿器を使いたい。窓を開けて換気も必要。"
+UserIntent: "室内を涼しくしつつ、湿度も上げたい。さらに換気もしたい。"
+UserCommands:
+  - "暑いから冷房を入れて涼しくして、加湿器で湿度も上げて、窓も開けて換気を頼むよ"
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 1910
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: true
+  fire_alarm: true
+  temperature_c: 24
+  humidity_percent: 63
+  brightness_lux: 163
+  outdoor_wind: 3
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  speaker: false
+  sprinkler: false
+  window: closed
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+  sprinkler:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S6
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): エアコンの冷房は室温を下げ、窓を開けると外気が入り、加湿器は湿度を上げます。これにより、エアコンと加湿器の効果が相殺され、窓からの外気が予期せぬ温湿度変化をもたらし、不安定な環境が生じます。結果として、エネルギー消費が増え、快適な環境が維持できません。"

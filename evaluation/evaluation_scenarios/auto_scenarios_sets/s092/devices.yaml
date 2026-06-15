@@ -1,0 +1,15 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+microphone:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+vent_fan:
+  actions:
+    - "off"
+    - "on"

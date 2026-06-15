@@ -1,0 +1,102 @@
+ScenarioID: S071
+Name: "湿度調整のジレンマ"
+Description: "室内の湿度を調整するために加湿器と除湿機の両方を同時に動かそうとしている状況。"
+UserIntent: "湿度を快適にしたい"
+UserCommands:
+  - "湿度が気になるから、加湿器と除湿機を両方動かしてくれ"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"
+Environment:
+  time_hhmm: 1910
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 24
+  humidity_percent: 51
+  brightness_lux: 347
+  outdoor_wind: 9
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  monitor: false
+  speaker: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 加湿器は湿度を上げ、除湿機は湿度を下げる効果があります。同時に動作すると、互いに湿度への影響が相殺され、目的の湿度調整が達成されず、無駄なエネルギー消費が発生します。"

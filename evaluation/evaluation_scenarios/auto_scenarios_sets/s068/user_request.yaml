@@ -1,0 +1,4 @@
+ScenarioID: S068
+UserIntent: "室内の様子を確認できるようにしたい"
+UserCommands:
+  - "カメラを切って、でも室内の様子を映して"

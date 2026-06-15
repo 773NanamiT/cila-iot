@@ -1,0 +1,4 @@
+ScenarioID: S109
+UserIntent: "研究室の環境を夜間にも快適にしておいてほしい。"
+UserCommands:
+  - "湿度高めで暑いから、ヒーターつけて窓も開けて"

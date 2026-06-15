@@ -1,0 +1,4 @@
+ScenarioID: S155
+UserIntent: "朝の研究室で快適に過ごしたい。"
+UserCommands:
+  - "換気扇、止めて。"

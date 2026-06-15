@@ -1,0 +1,117 @@
+ScenarioID: S129
+Name: "夜の室内環境改善"
+Description: "夜遅く、部屋の温度は22℃、湿度は39%で乾燥している。屋外は風が強い。"
+UserIntent: "室内の温度を上げて湿度を改善したい。"
+UserCommands:
+  - "ちょっと寒くて乾燥してるから、ヒーターと加湿器をつけて、あと換気扇を止めてくれる？"
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: vent_fan
+    action: off
+    reason_ja: "換気扇を消す"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 2198
+  presence: false
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 22
+  humidity_percent: 39
+  brightness_lux: 194
+  outdoor_wind: 11
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  door_lock: locked
+  heater: false
+  humidifier: false
+  light: false
+  speaker: false
+  vent_fan: true
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  door_lock:
+    actions:
+      - lock
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H9
+    Soft:
+      - S9
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): ヒーターは室温を上げ、加湿器は湿度を上げるが、換気扇を消すことで空気の流れが止まり、温度と湿度が不均一に。これにより、特定のエリアで過剰な温度や湿度が発生し、不安定な環境が生じる。"

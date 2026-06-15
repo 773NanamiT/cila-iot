@@ -1,0 +1,4 @@
+ScenarioID: S037
+UserIntent: "会議中で部屋が暗いので、照明をつけて明るくしたい。"
+UserCommands:
+  - "部屋が暗いから、照明つけてくれない？"

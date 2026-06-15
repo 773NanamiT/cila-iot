@@ -1,0 +1,49 @@
+ScenarioID: S079
+Name: "夜間の温度調整"
+Description: "夜の時間帯で、室温が28℃と高め。湿度は62%で、外は風がほとんどない。"
+UserIntent: "部屋が少し肌寒くなったので、暖かくしたい。"
+UserCommands:
+  - "ちょっと寒くなってきたから、冷房はそのままで暖房つけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ヒーターをつける操作は室温を上昇させる効果があります。既に室温が28℃であるため、ヒーターを使用すると過度に温度が上がり、快適性が損なわれます。このように、同一環境変数である温度に対する操作が競合し、無駄なエネルギー消費と不快な環境を生む可能性があります。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"

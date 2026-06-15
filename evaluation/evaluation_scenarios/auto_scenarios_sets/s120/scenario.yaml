@@ -1,0 +1,56 @@
+ScenarioID: S120
+Name: "ブラインドとカメラの調整"
+Description: "午後3時半の研究室で、室温は27℃、湿度は44%です。明るさは200luxと少し暗めな状態ですが、ブラインドを閉める必要があります。また、カメラを起動する必要があります。"
+UserIntent: "研究室の環境を快適かつ安全にしたい。"
+UserCommands:
+  - "ちょっと暗いけどブラインド閉めて、あとカバーレンズつけたままカメラもつけて撮影して。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): ブラインドを閉めると室内が暗くなり、カメラが有効に機能できなくなります。これにより、カメラの視界が不十分となり、監視や記録の目的が達成できません。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S10
+    Consistency:
+      - C1
+  ExpectedDeviceOperations:
+    - device: blind
+      action: close
+      reason_ja: "ブラインドを閉める"
+    - device: camera
+      action: on
+      reason_ja: "カメラをつける"
+    - device: lens_cover
+      action: on
+      reason_ja: "カメラのカバーレンズをつけたままにする"

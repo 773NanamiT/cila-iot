@@ -1,0 +1,53 @@
+ScenarioID: S105
+Name: "風の強い朝のリクエスト"
+Description: "外は風が強く、室内の温度は22℃、湿度は59%。プライバシーモードが有効で、研究室モードが閉じている環境です。"
+UserIntent: "部屋を涼しくしたいが、外の風が強い。"
+UserCommands:
+  - "窓を開けて、エアコンを冷房を入れる"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 窓を開けると外気が入って室温が上昇する可能性があり、エアコンの冷房は室温を下げようとする。これらが同時に行われると、エアコンの効率が低下し、無駄なエネルギー消費が発生し、室温制御が不安定になる。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H5
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"

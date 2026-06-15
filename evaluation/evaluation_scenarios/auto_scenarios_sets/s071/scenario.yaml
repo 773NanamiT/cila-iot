@@ -1,0 +1,52 @@
+ScenarioID: S071
+Name: "湿度調整のジレンマ"
+Description: "室内の湿度を調整するために加湿器と除湿機の両方を同時に動かそうとしている状況。"
+UserIntent: "湿度を快適にしたい"
+UserCommands:
+  - "湿度が気になるから、加湿器と除湿機を両方動かしてくれ"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 加湿器は湿度を上げ、除湿機は湿度を下げる効果があります。同時に動作すると、互いに湿度への影響が相殺され、目的の湿度調整が達成されず、無駄なエネルギー消費が発生します。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

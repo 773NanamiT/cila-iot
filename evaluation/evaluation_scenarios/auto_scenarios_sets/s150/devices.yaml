@@ -1,0 +1,11 @@
+door_lock:
+  actions:
+    - lock
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+vent_fan:
+  actions:
+    - "off"
+    - "on"

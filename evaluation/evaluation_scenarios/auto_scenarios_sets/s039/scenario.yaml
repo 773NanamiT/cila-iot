@@ -1,0 +1,47 @@
+ScenarioID: S039
+Name: "夜の研究室での作業"
+Description: "夜遅く、研究室で作業をしているが、部屋の明るさが足りないため、照明をつけて明るくしたい。"
+UserIntent: "研究室での作業を快適に進めたい"
+UserCommands:
+  - "暗いから、照明をつけてほしい"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S3
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: light
+      action: on
+      reason_ja: "照明をつける"

@@ -1,0 +1,4 @@
+ScenarioID: S003
+UserIntent: "部屋の様子を確認したい"
+UserCommands:
+  - "ちょっとカメラで部屋の中見せて"

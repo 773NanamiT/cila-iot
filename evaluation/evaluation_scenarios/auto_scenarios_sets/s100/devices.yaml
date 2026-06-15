@@ -1,0 +1,15 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+aircon:
+  actions:
+    - cool_on
+blind:
+  actions:
+    - close
+    - open
+sprinkler:
+  actions:
+    - "off"
+    - "on"

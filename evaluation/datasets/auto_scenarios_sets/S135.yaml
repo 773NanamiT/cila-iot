@@ -1,0 +1,74 @@
+ScenarioID: S135
+Name: "夜間の換気ファン停止"
+Description: "夜の22時で研究室に誰もいない状況。室温19℃、湿度46%、明るさ113lux。"
+UserIntent: "無人のため換気ファンを止めたい"
+UserCommands:
+  - "人いないし、換気ファン止めて"
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: off
+    reason_ja: "換気扇を消す"
+Environment:
+  time_hhmm: 2200
+  presence: false
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 19
+  humidity_percent: 46
+  brightness_lux: 113
+  outdoor_wind: 8
+DevicesInitialState:
+  camera: false
+  light: false
+  vent_fan: true
+DevicesActions:
+  camera:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

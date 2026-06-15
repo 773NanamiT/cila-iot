@@ -1,0 +1,12 @@
+blind:
+  actions:
+    - close
+    - open
+camera:
+  actions:
+    - "off"
+    - "on"
+heater:
+  actions:
+    - "off"
+    - "on"

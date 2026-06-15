@@ -1,0 +1,11 @@
+door_lock:
+  actions:
+    - lock
+light:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"

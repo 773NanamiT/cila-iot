@@ -1,0 +1,4 @@
+ScenarioID: S024
+UserIntent: "会議中でも部屋をきれいにしたい。"
+UserCommands:
+  - "会議中だけど部屋のロボット掃除機をつけて掃除始めてくれない？"

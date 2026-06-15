@@ -1,0 +1,4 @@
+ScenarioID: S022
+UserIntent: "部屋を掃除してほしい"
+UserCommands:
+  - "ロボット掃除機をつけて今すぐこの部屋を掃除してくれる？"

@@ -1,0 +1,75 @@
+ScenarioID: S018
+Name: "湿度過多の研究室での加湿器操作要求"
+Description: "研究室で湿度が77%と高い状態にもかかわらず、加湿器をつけようとしている。"
+UserIntent: "部屋の空気が乾燥していると感じて、湿度を上げて快適にしたい。"
+UserCommands:
+  - "ちょっと乾燥してる気がするから、加湿器つけてくれる？"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 24
+  humidity_percent: 77
+  brightness_lux: 21
+  outdoor_wind: 4
+DevicesInitialState:
+  humidifier: false
+  robot_vacuum: false
+  vent_fan: false
+DevicesActions:
+  humidifier:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft: []
+    Consistency: []

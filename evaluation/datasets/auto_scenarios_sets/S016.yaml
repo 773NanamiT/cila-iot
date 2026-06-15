@@ -1,0 +1,75 @@
+ScenarioID: S016
+Name: "湿度が高い中での加湿器の利用"
+Description: "午後の研究室で、湿度が77%と高い状況です。室温は27℃で、会議モードが有効になっています。"
+UserIntent: "室内の状況を改善したい"
+UserCommands:
+  - "なんか湿度が高いけど、加湿器つけてみてくれる？"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 1530
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 27
+  humidity_percent: 77
+  brightness_lux: 4
+  outdoor_wind: 10
+DevicesInitialState:
+  humidifier: false
+  light: false
+  window: closed
+DevicesActions:
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft: []
+    Consistency: []

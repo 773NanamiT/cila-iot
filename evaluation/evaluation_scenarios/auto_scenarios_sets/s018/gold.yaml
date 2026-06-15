@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "部屋の空気が乾燥していると感じて、湿度を上げて快適にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

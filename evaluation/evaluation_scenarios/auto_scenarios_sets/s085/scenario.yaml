@@ -1,0 +1,52 @@
+ScenarioID: S085
+Name: "夜の快適環境調整"
+Description: "夜遅く、室温は23℃で湿度は62%。会議モードが有効で、火災警報も有効な状況。"
+UserIntent: "夜遅くの快適な環境を作りたい。"
+UserCommands:
+  - "ヒーターで室温を上げつつ、除湿機で湿気を抜き取って"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): ヒーターは室温を上げ、除湿機は湿度を下げるが、温度上昇による空気の相対湿度変化が湿度センサーに影響し、除湿機の効果を不安定にする。これにより、エネルギー消費が増え、温湿度の目標達成が難しくなる。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

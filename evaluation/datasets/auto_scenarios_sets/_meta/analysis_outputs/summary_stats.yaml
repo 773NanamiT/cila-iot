@@ -1,0 +1,60 @@
+ViolationTypeDistribution:
+  Hard: 60
+  Soft: 60
+  Consistency: 60
+  None: 30
+ViolationPatternDistribution:
+  SingleViolation: 90
+  MultiViolation: 40
+  NoViolation: 30
+ViolationCombinationDistribution:
+  Hard: 30
+  Soft: 30
+  Consistency: 30
+  Hard + Soft: 10
+  Consistency + Hard: 10
+  Consistency + Soft: 10
+  Consistency + Hard + Soft: 10
+  None: 30
+TimeBandDistribution:
+  Evening: 91
+  Daytime: 36
+  Morning: 27
+  LateNight: 6
+DifficultyDistribution:
+  Easy: 58
+  Medium: 71
+  Hard: 31
+IntentCategoryDistribution:
+  General: 124
+  Ventilation: 13
+  Cooling: 13
+  HumidityUp: 1
+  Entertainment: 3
+  Cleaning: 2
+  Heating: 3
+  Security: 1
+DeviceCategoryDistribution:
+  Camera: 15
+  Window: 20
+  VentilationFan: 17
+  Humidifier: 35
+  Speaker: 10
+  Dehumidifier: 15
+  Light: 14
+  AC: 22
+  AirPurifier: 6
+  Fan: 1
+MultiDeviceDistribution:
+  SingleDevice: 127
+  MultiDevice: 33
+LabModeDistribution:
+  closed: 57
+  open: 103
+MeetingModeDistribution:
+  'False': 110
+  'True': 50
+FireAlarmDistribution:
+  'False': 112
+  'True': 48
+ScenarioCount: 160

@@ -1,0 +1,4 @@
+ScenarioID: S151
+UserIntent: "室内を明るくして作業を快適にしたい"
+UserCommands:
+  - "部屋の照明をつけてくれない？"

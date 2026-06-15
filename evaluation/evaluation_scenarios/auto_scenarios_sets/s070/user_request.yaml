@@ -1,0 +1,4 @@
+ScenarioID: S070
+UserIntent: "室内のプライバシーを確保したい。"
+UserCommands:
+  - "掃除機をドックで充電しつつ、部屋の掃除を開始させて"

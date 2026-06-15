@@ -1,0 +1,56 @@
+ScenarioID: S113
+Name: "会議室環境の調整"
+Description: "会議が始まるため、室内を快適にしようとしているが、照明をつけると特定条件で非推奨とされている。また、温度と湿度の調整に矛盾が生じる可能性がある。"
+UserIntent: "会議が始まるから、部屋を快適にしたい。"
+UserCommands:
+  - "部屋が暑いし乾燥してるから窓を開けつつエアコンをつけて欲しい。部屋を明るくしてほしい"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): 照明をつけると明るさが増加し、エアコンが冷房を入れると室温が低下します。加湿器が湿度を上げると、低温で結露のリスクがあるため、これが環境変数間での間接的影響を引き起こし不安定になります。結果として、結露による機器の故障やエネルギーの無駄が発生します。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S3
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: light
+      action: on
+      reason_ja: "照明をつける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"

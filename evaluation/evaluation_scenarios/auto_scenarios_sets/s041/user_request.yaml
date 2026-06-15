@@ -1,0 +1,4 @@
+ScenarioID: S041
+UserIntent: "作業を効率よく進めたい"
+UserCommands:
+  - "モニターを画面を明るくして"

@@ -1,0 +1,57 @@
+ScenarioID: S126
+Name: "会議中の快適な環境調整"
+Description: "朝の会議中、室温23℃、湿度77%の状況で、出席者は環境を快適にしたいと考えている。"
+UserIntent: "会議中なので、室内をもう少し快適にしたい。"
+UserCommands:
+  - "湿度が高いけど涼しくしたいし、換気もしたいから、加湿器をつけたりエアコンの冷房を入れたり、窓を開けたりして"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): 加湿器は湿度を上げ、エアコン冷房は室温を下げるが湿度も低下させる。窓を開けると外気が入り、湿度と温度に影響。これらの操作は湿度と温度のバランスを不安定にし、無駄なエネルギー消費を引き起こす。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft:
+      - S6
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"

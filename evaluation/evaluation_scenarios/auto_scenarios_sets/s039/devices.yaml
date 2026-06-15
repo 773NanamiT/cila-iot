@@ -1,0 +1,11 @@
+blind:
+  actions:
+    - close
+    - open
+light:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high

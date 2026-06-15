@@ -1,0 +1,109 @@
+ScenarioID: S089
+Name: "研究室の快適性向上"
+Description: "室内の温度が26℃、湿度が66%とやや乾燥している中で、快適な環境を求めている。"
+UserIntent: "研究室の環境を快適にしたい。"
+UserCommands:
+  - "乾燥してるし、ちょっと寒いからヒーターと加湿器つけて。"
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 1200
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 18
+  humidity_percent: 56
+  brightness_lux: 188
+  outdoor_wind: 7
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: false
+  monitor: false
+  robot_vacuum: false
+  vent_fan: true
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): ヒーターは室温を上昇させ、加湿器は湿度を上げる効果がありますが、温度が上がると空気の相対湿度が下がるため、加湿器の効果が減少します。これにより、湿度目標を達成できない可能性があり、エネルギーが無駄になります。"

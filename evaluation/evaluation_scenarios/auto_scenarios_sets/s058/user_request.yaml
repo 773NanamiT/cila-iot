@@ -1,0 +1,4 @@
+ScenarioID: S058
+UserIntent: "部屋をもう少し暗くしたい。"
+UserCommands:
+  - "ブラインドを閉めて、少し暗くして"

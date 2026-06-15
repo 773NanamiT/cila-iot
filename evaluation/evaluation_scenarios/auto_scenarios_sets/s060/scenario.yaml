@@ -1,0 +1,47 @@
+ScenarioID: S060
+Name: "部屋の調整"
+Description: "午後3時半、在室中でプライバシーモードが有効。室温28℃、湿度60%で少し蒸し暑い。明るさは498luxで、室内が少し暗い。"
+UserIntent: "室内の明るさを調整したい。"
+UserCommands:
+  - "ちょっと眩しいからブラインド閉めてくれない？"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S10
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: blind
+      action: close
+      reason_ja: "ブラインドを閉める"

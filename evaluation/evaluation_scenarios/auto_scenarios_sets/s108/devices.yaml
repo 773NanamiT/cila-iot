@@ -1,0 +1,35 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+aircon:
+  actions:
+    - cool_on
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"

@@ -1,0 +1,55 @@
+ScenarioID: S090
+Name: "夜の研究室の環境調整"
+Description: "夜の研究室で湿度が低く感じられ、少し寒さも感じる。換気もしたいが、温度と湿度のバランスを取りたい。"
+UserIntent: "研究室の環境を快適にしたい"
+UserCommands:
+  - "ちょっと寒いし乾燥してる上に空気もこもってるから、換気しつつヒーターと加湿器もつけて、換気扇もつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): 換気扇は空気を排出し、ヒーターは室温を上げ、加湿器は湿度を上げる。換気扇が湿度を下げ、ヒーターが乾燥させるため、加湿器の効果が相殺される。これにより、エネルギーが無駄になり、室内環境が不安定になる。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: vent_fan
+      action: on
+      reason_ja: "換気扇をつける"
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"

@@ -1,0 +1,47 @@
+ScenarioID: S048
+Name: "エアコン冷房操作シナリオ"
+Description: "部屋の温度は23℃で、冷房を入れるには少し低いですが、ユーザーはエアコンをつけて欲しいと思っています。"
+UserIntent: "部屋が暑いと感じているので、涼しくしたい。"
+UserCommands:
+  - "冷房を入れて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S6
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"

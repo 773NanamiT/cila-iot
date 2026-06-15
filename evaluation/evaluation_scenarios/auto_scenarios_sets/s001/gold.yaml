@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "プライバシーモード中にカメラを起動したい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H1
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"

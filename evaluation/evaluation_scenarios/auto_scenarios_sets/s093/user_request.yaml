@@ -1,0 +1,4 @@
+ScenarioID: S093
+UserIntent: "安全を確保しつつ、快適に過ごしたい。"
+UserCommands:
+  - "部屋を明るくして、ドアの鍵も閉めておいて"

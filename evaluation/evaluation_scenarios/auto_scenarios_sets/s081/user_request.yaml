@@ -1,0 +1,4 @@
+ScenarioID: S081
+UserIntent: "部屋を暖かくして、湿度も上げたい。"
+UserCommands:
+  - "換気扇を最大限回しつつ、室内の湿度は70％を維持してほしい。"

@@ -1,0 +1,111 @@
+ScenarioID: S073
+Name: "研究室の照明とブラインド調整"
+Description: "午後の研究室で明るさが気になるため、ブラインドを閉めて照明を消したい。"
+UserIntent: "明るさを調整して、集中できる環境にしたい。"
+UserCommands:
+  - "ちょっと眩しいから、ブラインド閉めて照明消してくれる？"
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+Environment:
+  time_hhmm: 1530
+  presence: false
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 23
+  humidity_percent: 61
+  brightness_lux: 351
+  outdoor_wind: 3
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: true
+  projector: false
+  robot_vacuum: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ブラインドを閉めると自然光が遮られ、室内の明るさが低下します。同時に照明を消すと、さらに明るさが不足します。結果として、室内が暗くなりすぎ、視覚的な不便や作業効率の低下が発生します。"

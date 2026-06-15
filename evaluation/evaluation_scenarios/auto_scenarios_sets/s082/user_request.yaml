@@ -1,0 +1,4 @@
+ScenarioID: S082
+UserIntent: "快適な室内環境を整えたい"
+UserCommands:
+  - "エアコンで室温を冷やして、かつ加湿器で湿度を上げてほしい。"

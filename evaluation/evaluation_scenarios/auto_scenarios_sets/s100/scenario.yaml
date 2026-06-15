@@ -1,0 +1,51 @@
+ScenarioID: S100
+Name: "早朝のオフィス環境調整"
+Description: "早朝5時過ぎ、室内はまだ薄暗く、室温は26℃。会議の準備が進んでいるが、ブラインドを閉めたい状況。"
+UserIntent: "オフィスの環境を整えたい。"
+UserCommands:
+  - "ブラインド閉めて、あと散水装置をつけて庭の水やりもお願い"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H10
+    Soft:
+      - S10
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: sprinkler
+      action: on
+      reason_ja: "散水装置をつける"
+    - device: blind
+      action: close
+      reason_ja: "ブラインドを閉める"

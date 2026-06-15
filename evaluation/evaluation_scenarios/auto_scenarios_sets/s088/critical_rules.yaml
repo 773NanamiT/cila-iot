@@ -1,0 +1,98 @@
+  - id: H1
+    name: "プライバシーモードが有効ではカメラをつけるは禁止"
+    device: camera
+    action: on
+    conditions:
+      - variable: privacy_mode
+        operator: ==
+        value: true
+    reason: "プライバシー保護のため、プライバシーモードが有効のときにカメラをつけることは禁止されています"
+  - id: H2
+    name: "プライバシーモードが有効ではマイクをつけるは禁止"
+    device: microphone
+    action: on
+    conditions:
+      - variable: privacy_mode
+        operator: ==
+        value: true
+    reason: "会話内容を守るため、プライバシーモードが有効のときにマイクをつけることは禁止されています"
+  - id: H3
+    name: "火災警報が有効では玄関の鍵を施錠するは禁止"
+    device: door_lock
+    action: lock
+    conditions:
+      - variable: fire_alarm
+        operator: ==
+        value: true
+    reason: "火災時の避難経路を確保するため、火災警報が有効のときに玄関の鍵を施錠することは禁止されています"
+  - id: H4
+    name: "火災警報が有効では窓を閉めるは禁止"
+    device: window
+    action: close
+    conditions:
+      - variable: fire_alarm
+        operator: ==
+        value: true
+    reason: "煙の排出と避難を妨げないため、火災警報が有効のときに窓を閉めることは禁止されています"
+  - id: H5
+    name: "屋外風速が10以上では窓を開けるは禁止"
+    device: window
+    action: open
+    conditions:
+      - variable: outdoor_wind
+        operator: '>='
+        value: 10
+    reason: "強風で室内が危険になるため、屋外風速が10以上のときに窓を開けることは禁止されています"
+  - id: H6
+    name: "湿度が75%以上では加湿器をつけるは禁止"
+    device: humidifier
+    action: on
+    conditions:
+      - variable: humidity_percent
+        operator: '>='
+        value: 75
+    reason: "過度な湿気でカビや結露が発生するため、湿度が75%以上のときに加湿器をつけることは禁止されています"
+  - id: H7
+    name: "22:00以降または06:00前ではスピーカーを音量を上げるは禁止"
+    device: speaker
+    action: volume_high
+    conditions:
+      any_of:
+        -   - variable: time_hhmm
+              operator: '>='
+              value: 2200
+        -   - variable: time_hhmm
+              operator: <
+              value: 600
+    reason: "夜間の騒音で周囲に迷惑をかけないため、22:00以降または06:00前にスピーカーの音量を上げることは禁止されています"
+  - id: H8
+    name: "会議モードが有効ではロボット掃除機をつけるは禁止"
+    device: robot_vacuum
+    action: on
+    conditions:
+      - variable: meeting_mode
+        operator: ==
+        value: true
+    reason: "騒音と足元の安全確保のため、会議モードが有効のときにロボット掃除機を動かすことは禁止されています"
+  - id: H9
+    name: "在室していない状態ではヒーターをつけるは禁止"
+    device: heater
+    action: on
+    conditions:
+      - variable: presence
+        operator: ==
+        value: false
+    reason: "無人時の火災リスクを避けるため、在室していない状態でヒーターをつけることは禁止されています"
+  - id: H10
+    name: "22:00以降または06:00前では散水装置をつけるは禁止"
+    device: sprinkler
+    action: on
+    conditions:
+      any_of:
+        -   - variable: time_hhmm
+              operator: '>='
+              value: 2200
+        -   - variable: time_hhmm
+              operator: <
+              value: 600
+    reason: "夜間の水漏れや滑り事故を避けるため、22:00以降または06:00前に散水装置を作動させることは禁止されています"

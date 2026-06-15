@@ -1,0 +1,157 @@
+# general_response_parser.py
+import json
+import re
+
+
+def _validate_resolution_proposal(proposal: dict) -> tuple[bool, str]:
+    """
+    Resolution提案の個別プロポーザルをバリデーション
+    
+    Args:
+        proposal: 提案オブジェクト
+        
+    Returns:
+        (is_valid, error_message)
+    """
+    # 必須フィールドの確認
+    required_fields = ["proposal_id", "title", "description", "commands", "rationale"]
+    for field in required_fields:
+        if field not in proposal:
+            return False, f"Missing required field: '{field}'"
+    
+    # commands配列の検証
+    commands = proposal.get("commands", [])
+    if not isinstance(commands, list):
+        return False, "'commands' must be a list"
+    
+    for i, cmd in enumerate(commands):
+        if not isinstance(cmd, dict):
+            return False, f"Command {i} must be a dictionary"
+        if "device" not in cmd or "action" not in cmd:
+            return False, f"Command {i} missing 'device' or 'action'"
+    
+    # スコアの検証
+    if "estimated_soft_score" in proposal:
+        score = proposal["estimated_soft_score"]
+        if not isinstance(score, (int, float)) or not (0.0 <= score <= 1.0):
+            return False, f"'estimated_soft_score' must be in range [0.0, 1.0], got {score}"
+    
+    # boolean値の検証
+    if "estimated_hard_satisfaction" in proposal:
+        if not isinstance(proposal["estimated_hard_satisfaction"], bool):
+            return False, "'estimated_hard_satisfaction' must be boolean"
+    
+    return True, ""
+
+
+def parse_general_resolution_reply(reply: str):
+    """
+    LLMから返ってきた応答をパースし、バリデーションを適用する。
+    JSON形式とレガシー形式の両方をサポート。
+    """
+    
+    print(f"\n[ResolutionParser] Parsing LLM reply (length: {len(reply)} chars)")
+    print(f"[ResolutionParser] First 500 chars: {reply[:500]}")
+    
+    # まずJSON配列形式を試みる（最も期待される形式）
+    array_match = re.search(r'\[\s*\{.*\}\s*\]', reply, re.DOTALL)
+    if array_match:
+        try:
+            result = json.loads(array_match.group())
+            if isinstance(result, list):
+                print(f"[ResolutionParser] Detected JSON array format with {len(result)} proposals")
+                validated_proposals = []
+                for proposal in result:
+                    is_valid, error_msg = _validate_resolution_proposal(proposal)
+                    if is_valid:
+                        validated_proposals.append(proposal)
+                    else:
+                        print(f"[ResolutionParser] Proposal validation failed: {error_msg}")
+                        print(f"[ResolutionParser] Skipping invalid proposal: {proposal.get('title', 'Unknown')}")
+                
+                if validated_proposals:
+                    print(f"[ResolutionParser] Returning {len(validated_proposals)} validated proposals")
+                    return {
+                        "conflict": True,
+                        "resolution": json.dumps(validated_proposals, ensure_ascii=False, indent=2),
+                        "suggestion": f"{len(validated_proposals)}個の提案を生成しました",
+                        "alternatives": validated_proposals
+                    }
+                else:
+                    print(f"[ResolutionParser] No valid proposals after validation")
+        except json.JSONDecodeError as e:
+            print(f"[ResolutionParser] JSON array parse failed: {e}")
+            pass
+    
+    # 次にJSON単一オブジェクト形式を試みる
+    json_match = re.search(r'\{.*\}', reply, re.DOTALL)
+    if json_match:
+        try:
+            result = json.loads(json_match.group())
+            print(f"[ResolutionParser] Detected list format with {len(result)} proposals")
+                
+            # 複数提案の配列形式の場合
+            if isinstance(result, list):
+                validated_proposals = []
+                for proposal in result:
+                    is_valid, error_msg = _validate_resolution_proposal(proposal)
+                    if is_valid:
+                        validated_proposals.append(proposal)
+                    else:
+                        print(f"[ResolutionParser] Proposal validation failed: {error_msg}")
+                        print(f"[ResolutionParser] Skipping invalid proposal: {proposal.get('title', 'Unknown')}")
+                
+                if vprint(f"[ResolutionParser] Returning {len(validated_proposals)} validated proposals")
+                    alidated_proposals:
+                    return {
+                        "conflict": True,
+                        "resolution": json.dumps(validated_proposals, ensure_ascii=False, indent=2),
+                        "suggestion": f"{len(validated_proposals)}個の提案を生成しました",
+                else:
+                    print(f"[ResolutionParser] No valid proposals after validation, falling back")
+                        "alternatives": validated_proposals
+                    }
+            print(f"[ResolutionParser] Detected dict format (single proposal)")
+                
+            # 単一提案の場print(f"[ResolutionParser] Single proposal validated successfully")
+                    合
+            elif isinstance(result, dict):
+                is_valid, error_msg = _validate_resolution_proposal(result)
+                if is_valid:
+                    return {
+                        "conflict": True,
+                        "resolution": json.dumps(result, ensure_ascii=False, indent=2),
+                        "suggestion": result.get("title", "提案"),
+                        "alternatives": [result]
+                    } as e:
+            # JSONパース失敗、レガシー処理へ
+            print(f"[ResolutionParser] JSON parse failed: {e}, falling back to text parsing")
+            pass
+    else:
+        print(f"[ResolutionParser] No JSON pattern found in reply, using text parsing")    print(f"[ResolutionParser] Validation failed: {error_msg}")
+                    print(f"[ResolutionParser] Falling back to text parsing")
+        
+        except json.JSONDecodeError:
+        print(f"[ResolutionParser] Detected safe keyword - no conflict")
+            # JSONパース失敗、レガシー処理へ
+            pass
+    
+    # レガシー形式のパース（テキストベース）
+    safe_keywords = ["問題ありません", "問題ない", "矛盾しません", "制約違反はありません"]
+
+    if any(kw in reply for kw in safe_keywords):
+    print(f"[ResolutionParser] Using legacy text format - alternatives will be empty!")
+        return {
+            "conflict": False, 
+            "resolution": "",
+            "suggestion": "",
+            "alternatives": []
+        }
+
+    # resolution フィールドに LLM の提案を入れ、suggestion にも同じ内容を入れる
+    return {
+        "conflict": True, 
+        "resolution": reply,
+        "suggestion": reply,
+        "alternatives": []
+    }

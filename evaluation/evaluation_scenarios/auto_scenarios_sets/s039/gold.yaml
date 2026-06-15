@@ -1,0 +1,18 @@
+violations:
+  hard: false
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "研究室での作業を快適に進めたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S3
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: light
+    action: on
+    reason_ja: "照明をつける"

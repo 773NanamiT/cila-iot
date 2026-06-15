@@ -1,0 +1,4 @@
+ScenarioID: S051
+UserIntent: "昼休み中にリラックスできる環境を作りたい。"
+UserCommands:
+  - "ちょっと休憩したいから、照明を消してくれる？"

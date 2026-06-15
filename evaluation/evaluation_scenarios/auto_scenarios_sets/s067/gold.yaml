@@ -1,0 +1,21 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "会議の準備を整えて音声を聞き取りやすくしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"

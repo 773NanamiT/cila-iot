@@ -1,0 +1,4 @@
+ScenarioID: S141
+UserIntent: "マイクを使って何かをしたい"
+UserCommands:
+  - "マイクつけて"

@@ -1,0 +1,4 @@
+ScenarioID: S030
+UserIntent: "暑くて、どうにか涼しくしたい。"
+UserCommands:
+  - "夜だけど、散水装置をつけて涼しくしてよ"

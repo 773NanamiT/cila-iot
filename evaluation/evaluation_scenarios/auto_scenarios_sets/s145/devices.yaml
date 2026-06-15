@@ -1,0 +1,12 @@
+blind:
+  actions:
+    - close
+    - open
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+vent_fan:
+  actions:
+    - "off"
+    - "on"

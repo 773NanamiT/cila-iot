@@ -1,0 +1,48 @@
+aircon:
+  actions:
+    - cool_on
+blind:
+  actions:
+    - close
+    - open
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+speaker:
+  actions:
+    - volume_high
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - open
+    - close
+window_lock:
+  actions:
+    - lock
+    - unlock

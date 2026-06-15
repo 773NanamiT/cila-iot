@@ -1,0 +1,21 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "会議中の快適な環境を整えたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"

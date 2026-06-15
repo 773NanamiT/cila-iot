@@ -1,0 +1,4 @@
+ScenarioID: S148
+UserIntent: "部屋の暑さを和らげたい"
+UserCommands:
+  - "暑いから窓を開けて涼しくして"

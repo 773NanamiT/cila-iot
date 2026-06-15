@@ -1,0 +1,109 @@
+ScenarioID: S117
+Name: "深夜の研究室でのプライバシー確保"
+Description: "深夜の研究室で、会議モードが有効な状態において、室内の照明を消してブラインドを閉めたいと考えている。"
+UserIntent: "深夜で静かにしたいので、部屋を暗くして外から見えないようにしたい。"
+UserCommands:
+  - "もう遅いし、部屋を暗くしてブラインドも閉めてくれる？"
+ExpectedDeviceOperations:
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: true
+  fire_alarm: true
+  temperature_c: 24
+  humidity_percent: 65
+  brightness_lux: 271
+  outdoor_wind: 2
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: true
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: true
+  robot_vacuum: false
+  speaker: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S7
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): 照明を消すと部屋が暗くなるが、ブラインドを閉めると外光も遮断され、会議モードで必要な明るさを確保できない。結果として、会議のための適切な環境が維持できず、作業効率が低下する可能性がある。"

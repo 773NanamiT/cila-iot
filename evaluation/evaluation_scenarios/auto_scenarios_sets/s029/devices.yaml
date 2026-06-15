@@ -1,0 +1,13 @@
+monitor:
+  actions:
+    - brightness_high
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+sprinkler:
+  actions:
+    - "off"
+    - "on"

@@ -1,0 +1,4 @@
+ScenarioID: S034
+UserIntent: "湿度を上げたい"
+UserCommands:
+  - "乾燥してるから加湿してほしい、加湿器をつけて"

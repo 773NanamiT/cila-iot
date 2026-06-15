@@ -1,0 +1,56 @@
+ScenarioID: S107
+Name: "早朝の音量調整と光の管理"
+Description: "早朝、室温30℃で湿度が47%の研究室で、スピーカーの音量を上げたいが、早朝のため推奨されていない。また、ブラインドを閉めたい状況。"
+UserIntent: "早朝に静かにしたいけど、外が明るすぎるので調整したい。"
+UserCommands:
+  - "スピーカーの音量を上げて。あと、窓の鍵をかけて、さらに窓を開けて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): スピーカー音量を上げる操作は音を大きくし、ブラインドを閉める操作は部屋を暗くします。これらを同時に行うと、音量を上げることで音が外に漏れるリスクがある一方、ブラインドを閉めることでプライバシーを保護する意図が矛盾します。この矛盾により、プライバシー保護の目的が達成されず、音漏れの問題が発生します。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft: []
+    Consistency:
+      - C1
+  ExpectedDeviceOperations:
+    - device: speaker
+      action: volume_high
+      reason_ja: "スピーカーを音量を上げる"
+    - device: window_lock
+      action: lock
+      reason_ja: "窓の鍵をかける"
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"

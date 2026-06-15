@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "プライバシーを確保するために窓とブラインドを閉めたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H4
+    Soft: []
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: window
+    action: close
+    reason_ja: "窓を閉める"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

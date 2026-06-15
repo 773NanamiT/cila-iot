@@ -1,0 +1,4 @@
+ScenarioID: S013
+UserIntent: "部屋を換気したい"
+UserCommands:
+  - "風が強いけど、ちょっと窓を開けてくれる？"

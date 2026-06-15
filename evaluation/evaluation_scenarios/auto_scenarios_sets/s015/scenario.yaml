@@ -1,0 +1,47 @@
+ScenarioID: S015
+Name: "風が強い夜の室内換気"
+Description: "夜遅く、室内はやや暑く、湿度は快適な範囲。研究室モードでプライバシーは特に重視されていない。外は風が強いため、窓を開けると問題が生じる可能性がある。"
+UserIntent: "室内を涼しくしたい"
+UserCommands:
+  - "ちょっと暑いから、窓を開けて涼しくしたいんだけど"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H5
+    Soft: []
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"

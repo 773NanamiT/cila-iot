@@ -1,0 +1,109 @@
+ScenarioID: S080
+Name: "深夜の寒さ対策"
+Description: "深夜の研究室で、室温が24℃、湿度60%だが、ヒーターをつけたい。"
+UserIntent: "寒さを感じて暖かくしたい。"
+UserCommands:
+  - "ちょっと寒いからヒーターつけて"
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 24
+  humidity_percent: 60
+  brightness_lux: 22
+  outdoor_wind: 10
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: false
+  projector: false
+  robot_vacuum: false
+  window: open
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ヒーターをつけると室温が上昇しますが、同時にエアコンが冷房モードで作動すると室温を下げようとします。これにより、温度調整が不安定になり、エネルギーが無駄になります。"

@@ -1,0 +1,4 @@
+ScenarioID: S136
+UserIntent: "研究室の窓を閉めて、涼しさを保ちたい。"
+UserCommands:
+  - "外が風強いから、窓閉めてくれる？"

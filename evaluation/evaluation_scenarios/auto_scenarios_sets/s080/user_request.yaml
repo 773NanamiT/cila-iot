@@ -1,0 +1,4 @@
+ScenarioID: S080
+UserIntent: "寒さを感じて暖かくしたい。"
+UserCommands:
+  - "ちょっと寒いからヒーターつけて"

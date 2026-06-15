@@ -1,0 +1,4 @@
+ScenarioID: S045
+UserIntent: "室内の環境を快適にしたい"
+UserCommands:
+  - "会議中だけど、ちょっと寒いからヒーターつけて"

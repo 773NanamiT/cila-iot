@@ -1,0 +1,80 @@
+# Default device definitions for src execution
+# Used when running tests or evaluation without scenario-specific devices.yaml
+#
+# Evaluation runs will preferentially use scenario-specific devices.yaml 
+# from evaluation_scenarios/{scenario_id}/devices.yaml
+#
+# IMPORTANT: on/off must be quoted to prevent YAML from interpreting them as booleans
+
+# Standard IoT devices with their supported actions
+aircon:
+  actions:
+    - cool_on
+    - heat_on
+    - "off"
+    - "on"
+
+blind:
+  actions:
+    - close
+    - open
+
+camera:
+  actions:
+    - "off"
+    - "on"
+
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+
+door:
+  actions:
+    - open
+    - close
+
+heater:
+  actions:
+    - "off"
+    - "on"
+
+humidifier:
+  actions:
+    - "off"
+    - "on"
+
+light:
+  actions:
+    - "off"
+    - "on"
+
+lights:
+  actions:
+    - "off"
+    - "on"
+
+microphone:
+  actions:
+    - "off"
+    - "on"
+
+speaker:
+  actions:
+    - "off"
+    - "on"
+
+window:
+  actions:
+    - close
+    - open
+
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+
+sprinkler:
+  actions:
+    - "off"
+    - "on"

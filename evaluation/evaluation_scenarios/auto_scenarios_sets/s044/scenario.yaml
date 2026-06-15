@@ -1,0 +1,47 @@
+ScenarioID: S044
+Name: "研究室での寒さ対策"
+Description: "研究室にいるときに室温が低く感じられ、暖房を入れたい状況。"
+UserIntent: "暖房をつけて室内を暖かくしたい。"
+UserCommands:
+  - "ちょっと寒いから、ヒーターつけてくれない？"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S5
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"

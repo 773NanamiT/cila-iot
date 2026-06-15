@@ -1,0 +1,11 @@
+monitor:
+  actions:
+    - brightness_high
+vent_fan:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

@@ -1,0 +1,4 @@
+ScenarioID: S049
+UserIntent: "研究室での作業を終えて休みたい。"
+UserCommands:
+  - "もう遅いから、照明を消してほしい。"

@@ -1,0 +1,41 @@
+aircon:
+  actions:
+    - cool_on
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+vent_fan:
+  actions:
+    - "off"
+    - "on"

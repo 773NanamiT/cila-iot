@@ -1,0 +1,4 @@
+ScenarioID: S061
+UserIntent: "研究室の安全を確保したい。"
+UserCommands:
+  - "玄関の鍵をかけて、玄関の鍵を開けて"

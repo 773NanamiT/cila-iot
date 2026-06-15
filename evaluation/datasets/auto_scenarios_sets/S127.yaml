@@ -1,0 +1,121 @@
+ScenarioID: S127
+Name: "夜の研究室環境調整"
+Description: "夜の22時、在室中で温度が28℃と少し暑い状態。明るさを抑えて集中するために照明を消したいが、在室中のため非推奨。スピーカーの音量を上げたいが、22時以降のため非推奨。カメラをつけて、ブラインドを閉めるという操作もリクエストされている。"
+UserIntent: "夜に集中できる環境にしたい"
+UserCommands:
+  - "ちょっと暑いし夜だから、スピーカーの音量上げて、照明消して、カメラつけて、ブラインド閉めてくれる？"
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 2200
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 28
+  humidity_percent: 64
+  brightness_lux: 169
+  outdoor_wind: 6
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: true
+  speaker: false
+  vent_fan: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft:
+      - S7
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): スピーカー音量を上げると音が大きくなり、照明を消すと部屋が暗くなります。これにより、カメラの映像品質が低下し、監視が困難になります。また、ブラインドを閉めると外光が遮断され、さらに暗くなるため、カメラの機能がさらに制限されます。このように、各デバイスの状態変化が互いに影響し、監視目的が達成できず、無駄なエネルギー消費が生じます。"

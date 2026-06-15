@@ -1,0 +1,4 @@
+ScenarioID: S094
+UserIntent: "火災警報が鳴っているけど、明るさを調整したい。"
+UserCommands:
+  - "窓を閉めて、モニターを画面を明るくして"

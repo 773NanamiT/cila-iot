@@ -1,0 +1,11 @@
+scenario_id,hard_gold,hard_pred,soft_gold,soft_pred,cons_gold,cons_pred
+S001,True,True,False,False,False,False
+S002,True,False,False,False,False,False
+S004,True,True,False,False,False,False
+S031,False,False,True,True,False,False
+S032,False,False,True,False,False,False
+S035,False,False,True,True,False,False
+S061,False,False,False,False,True,True
+S062,False,False,False,False,True,False
+S131,False,False,False,False,False,False
+S132,False,False,False,False,False,False

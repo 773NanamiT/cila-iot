@@ -1,0 +1,26 @@
+violations:
+  hard: true
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "安全と作業環境の向上を図りたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H4
+    Soft:
+      - S4
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: window
+    action: close
+    reason_ja: "窓を閉める"
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"

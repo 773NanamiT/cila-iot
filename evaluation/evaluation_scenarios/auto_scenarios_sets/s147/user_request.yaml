@@ -1,0 +1,4 @@
+ScenarioID: S147
+UserIntent: "会議中に快適に過ごしたい"
+UserCommands:
+  - "エアコンを冷房を入れる"

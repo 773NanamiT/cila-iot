@@ -1,0 +1,22 @@
+violations:
+  hard: false
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "研究室の環境を快適かつ安全にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S10
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"

@@ -1,0 +1,21 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "研究室のプライバシーを確保したい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: door
+    action: open
+    reason_ja: "ドアを開けっぱなしにする"
+  - device: door_lock
+    action: lock
+    reason_ja: "鍵を閉める"

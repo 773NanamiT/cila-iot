@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "部屋の温度を上げて、換気を強めたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H9
+    Soft:
+      - S9
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: vent_fan
+    action: on
+    reason_ja: "換気扇をつける"

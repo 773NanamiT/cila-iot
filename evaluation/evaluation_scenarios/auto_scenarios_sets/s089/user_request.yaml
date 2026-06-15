@@ -1,0 +1,4 @@
+ScenarioID: S089
+UserIntent: "研究室の環境を快適にしたい。"
+UserCommands:
+  - "換気扇回して、でも乾燥防止に加湿器も最大限で動かして"

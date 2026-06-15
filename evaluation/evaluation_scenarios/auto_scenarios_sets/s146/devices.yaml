@@ -1,0 +1,10 @@
+door_lock:
+  actions:
+    - lock
+humidifier:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

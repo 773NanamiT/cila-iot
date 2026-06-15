@@ -1,0 +1,15 @@
+door_lock:
+  actions:
+    - lock
+light:
+  actions:
+    - "off"
+    - "on"
+vent_fan:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

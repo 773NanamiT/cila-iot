@@ -1,0 +1,26 @@
+violations:
+  hard: true
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "夜間の安全を確保しつつ、室内環境を少しでも快適にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H10
+    Soft:
+      - S10
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: sprinkler
+    action: on
+    reason_ja: "散水装置をつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"

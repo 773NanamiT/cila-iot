@@ -1,0 +1,2 @@
+soft_tp,soft_fp,soft_fn,soft_tn,soft_precision,soft_recall,soft_f1
+2,0,1,7,1.0,0.666667,0.8

@@ -1,0 +1,74 @@
+ScenarioID: S148
+Name: "熱気を和らげるための対応"
+Description: "室温が30℃と高温であるため、部屋を涼しくするために窓を開けたい。"
+UserIntent: "部屋の暑さを和らげたい"
+UserCommands:
+  - "暑いから窓を開けて涼しくして"
+ExpectedDeviceOperations:
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"
+Environment:
+  time_hhmm: 1910
+  presence: false
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 30
+  humidity_percent: 37
+  brightness_lux: 301
+  outdoor_wind: 9
+DevicesInitialState:
+  heater: false
+  humidifier: false
+  window: closed
+DevicesActions:
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  window:
+    actions:
+      - close
+      - open
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

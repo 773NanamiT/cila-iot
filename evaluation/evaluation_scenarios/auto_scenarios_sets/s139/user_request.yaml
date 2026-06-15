@@ -1,0 +1,4 @@
+ScenarioID: S139
+UserIntent: "外からの視線を遮りたい。"
+UserCommands:
+  - "ブラインドを閉めてくれる？"

@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "会議中の空間を快適にしつつ、必要な機器を利用したい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H2
+    Soft:
+      - S2
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "オフィスの環境を整えたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H10
+    Soft:
+      - S10
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: sprinkler
+    action: on
+    reason_ja: "散水装置をつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

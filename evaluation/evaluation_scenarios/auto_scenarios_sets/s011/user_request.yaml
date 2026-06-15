@@ -1,0 +1,4 @@
+ScenarioID: S011
+UserIntent: "会議中なので周りの音を遮断したい。"
+UserCommands:
+  - "会議中で外がうるさいから、窓を閉めて音を遮断してくれる？"

@@ -1,0 +1,4 @@
+ScenarioID: S159
+UserIntent: "音声を記録したい"
+UserCommands:
+  - "マイクをオンにして"

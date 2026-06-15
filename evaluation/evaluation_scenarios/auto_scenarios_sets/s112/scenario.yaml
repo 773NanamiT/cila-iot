@@ -1,0 +1,53 @@
+ScenarioID: S112
+Name: "会議中の環境調整"
+Description: "午後の会議中、室温は23℃で湿度は42%です。室内はやや乾燥しており会議が続く中、少し暑さを感じ始めています。"
+UserIntent: "会議中に快適な環境を保ちたい。"
+UserCommands:
+  - "加湿器をつけて、除湿機もつける"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 加湿器は湿度を上げ、エアコンの冷房は温度と湿度を下げます。同時に実行すると、加湿器が湿度を上げる一方でエアコンがそれを下げようとするため、互いに効果を打ち消し合い、エネルギーの無駄と目的の不達成が発生します。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S2
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

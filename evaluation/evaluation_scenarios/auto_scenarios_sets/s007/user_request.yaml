@@ -1,0 +1,4 @@
+ScenarioID: S007
+UserIntent: "夜遅いので、鍵をかけて安全にしたい。"
+UserCommands:
+  - "寝る前に玄関の鍵をかけておいて"

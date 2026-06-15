@@ -1,0 +1,25 @@
+violations:
+  hard: true
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "研究室の環境を夜間にも快適にしておいてほしい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H9
+    Soft: []
+    Consistency:
+      - C3
+ExpectedDeviceOperations:
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: vent_fan
+    action: on
+    reason_ja: "換気扇をつける"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

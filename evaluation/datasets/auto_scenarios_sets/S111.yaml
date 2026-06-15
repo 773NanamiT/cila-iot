@@ -1,0 +1,112 @@
+ScenarioID: S111
+Name: "夜の研究室環境調整"
+Description: "夜の研究室で、湿度が高くて蒸し暑く感じられる中、カメラとブラインドの操作が必要な状況。"
+UserIntent: "湿度を下げて、セキュリティとプライバシーを確保したい。"
+UserCommands:
+  - "蒸し暑いから除湿機をつけて、カメラもオンにして、ブラインドを閉めて。"
+ExpectedDeviceOperations:
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 2145
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 29
+  humidity_percent: 69
+  brightness_lux: 202
+  outdoor_wind: 4
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  speaker: false
+  sprinkler: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+  sprinkler:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S1
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): 除湿機は湿度を下げ、カメラは監視を行い、ブラインドは光を遮断します。プライバシーモード有効時にカメラを使用すると、監視とプライバシーが競合します。また、ブラインドを閉めるとカメラの視界が遮られるため、監視機能が無効化されます。これにより、プライバシーの確保と監視の目的が同時に達成できず、無駄なエネルギー消費が発生します。"

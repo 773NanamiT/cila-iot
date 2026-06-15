@@ -1,0 +1,49 @@
+ScenarioID: S081
+Name: "環境調整シナリオ"
+Description: "夜の研究室で、室温が28℃とやや暖かく、湿度が41%と少し乾燥している状況です。外は風が強いです。利用者は部屋を暖かくしたいが、湿度も上げたいと考えています。"
+UserIntent: "部屋を暖かくして、湿度も上げたい。"
+UserCommands:
+  - "換気扇を最大限回しつつ、室内の湿度は70％を維持してほしい。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): ヒーターは温度を上げ、加湿器は湿度を上げる。高温・高湿度環境は不快感を生む可能性があり、特に28℃での加湿は過度な湿度上昇を招く。これにより、快適性が損なわれ、エネルギーの無駄遣いが発生する。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+  ExpectedDeviceOperations:
+    - device: vent_fan
+      action: on
+      reason_ja: "換気扇を最大限回す"

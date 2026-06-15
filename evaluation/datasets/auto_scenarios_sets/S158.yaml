@@ -1,0 +1,72 @@
+ScenarioID: S158
+Name: "ブラインド操作依頼"
+Description: "朝の8時半、研究室モードが開いている状態で、室温23℃、湿度55％、明るさ500lux。"
+UserIntent: "ブラインドを閉めて、明るさを調整したい。"
+UserCommands:
+  - "ちょっと眩しいからブラインド閉めて"
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 830
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 23
+  humidity_percent: 55
+  brightness_lux: 500
+  outdoor_wind: 0
+DevicesInitialState:
+  aircon: false
+  blind: open
+  door_lock: locked
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  door_lock:
+    actions:
+      - lock
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

@@ -1,0 +1,12 @@
+camera:
+  actions:
+    - "off"
+    - "on"
+heater:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

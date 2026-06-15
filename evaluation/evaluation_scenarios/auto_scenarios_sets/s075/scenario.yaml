@@ -1,0 +1,52 @@
+ScenarioID: S075
+Name: "会議室の温度調整"
+Description: "会議モードが有効になっている夜の研究室で、エアコンとヒーターの同時操作が求められる状況です。"
+UserIntent: "室内の温度を快適にしたい。"
+UserCommands:
+  - "エアコンの冷房を入れつつ、ヒーターをつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): エアコンの冷房は室温を下げ、ヒーターは室温を上げます。同時に実行すると、温度変化が相殺され、エネルギーが無駄になります。また、目的の温度調整が達成されず、環境が不安定になります。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"

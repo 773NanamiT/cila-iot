@@ -1,0 +1,4 @@
+ScenarioID: S048
+UserIntent: "部屋が暑いと感じているので、涼しくしたい。"
+UserCommands:
+  - "冷房を入れて"

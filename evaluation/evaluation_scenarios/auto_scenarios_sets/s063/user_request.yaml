@@ -1,0 +1,4 @@
+ScenarioID: S063
+UserIntent: "研究室のプライバシーを確保したい。"
+UserCommands:
+  - "ドアを開けっぱなしにして、鍵は閉めて"

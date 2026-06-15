@@ -1,0 +1,12 @@
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+heater:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"

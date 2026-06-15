@@ -1,0 +1,11 @@
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+heater:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

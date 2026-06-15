@@ -1,0 +1,14 @@
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

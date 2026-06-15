@@ -1,0 +1,4 @@
+ScenarioID: S052
+UserIntent: "空気清浄機を消してほしい。"
+UserCommands:
+  - "空気清浄機、止めてくれない？"

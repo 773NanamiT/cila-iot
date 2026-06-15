@@ -1,0 +1,46 @@
+ScenarioID: S141
+Name: "マイク使用シナリオ"
+Description: "午後の研究室で、室温は27℃、湿度は61%の中で、マイクを使用したい状況です。プライバシーモードは無効になっています。"
+UserIntent: "マイクを使って何かをしたい"
+UserCommands:
+  - "マイクつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: microphone
+      action: on
+      reason_ja: "マイクをつける"

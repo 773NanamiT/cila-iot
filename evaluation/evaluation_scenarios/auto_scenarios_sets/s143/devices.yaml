@@ -1,0 +1,12 @@
+heater:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

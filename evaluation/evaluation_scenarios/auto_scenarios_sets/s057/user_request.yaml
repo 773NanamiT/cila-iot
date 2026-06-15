@@ -1,0 +1,4 @@
+ScenarioID: S057
+UserIntent: "換気を強めたい。"
+UserCommands:
+  - "換気扇をつけてくれる？"

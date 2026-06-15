@@ -1,0 +1,10 @@
+aircon: false
+camera: false
+dehumidifier: false
+door: false
+door_lock: unlocked
+humidifier: false
+light: false
+projector: false
+speaker: false
+window: closed

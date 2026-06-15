@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "室内を快適にしたいが、火災警報が気になる。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H4
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: window
+    action: close
+    reason_ja: "窓を閉める"

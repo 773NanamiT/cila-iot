@@ -1,0 +1,110 @@
+ScenarioID: S072
+Name: "オフィスでの温度調整のジレンマ"
+Description: "会議中で、室温が20℃、湿度が68%の環境で、冷房とヒーターの同時使用を要求する状況。"
+UserIntent: "会議中の快適な環境を整えたい。"
+UserCommands:
+  - "エアコンの冷房とヒーターのどちらもつけて"
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+Environment:
+  time_hhmm: 830
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: true
+  fire_alarm: true
+  temperature_c: 18
+  humidity_percent: 68
+  brightness_lux: 362
+  outdoor_wind: 1
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  door_lock: locked
+  heater: false
+  humidifier: false
+  light: false
+  projector: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  door_lock:
+    actions:
+      - lock
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): エアコンの冷房は室温を下げ、ヒーターは室温を上げる。これらを同時に実行すると、温度調整が相殺され、無駄なエネルギー消費が発生し、目的の室温達成が困難になる。"

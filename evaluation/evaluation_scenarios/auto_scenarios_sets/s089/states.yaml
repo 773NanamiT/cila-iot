@@ -1,0 +1,10 @@
+aircon: false
+camera: false
+dehumidifier: false
+door: false
+heater: false
+humidifier: false
+light: false
+monitor: false
+robot_vacuum: false
+vent_fan: false

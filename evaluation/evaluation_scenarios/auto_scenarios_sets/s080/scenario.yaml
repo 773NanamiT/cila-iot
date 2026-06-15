@@ -1,0 +1,49 @@
+ScenarioID: S080
+Name: "深夜の寒さ対策"
+Description: "深夜の研究室で、室温が24℃、湿度60%だが、ヒーターをつけたい。"
+UserIntent: "寒さを感じて暖かくしたい。"
+UserCommands:
+  - "ちょっと寒いからヒーターつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ヒーターをつけると室温が上昇しますが、同時にエアコンが冷房モードで作動すると室温を下げようとします。これにより、温度調整が不安定になり、エネルギーが無駄になります。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"

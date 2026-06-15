@@ -1,0 +1,4 @@
+ScenarioID: S138
+UserIntent: "会議のためにスピーカーの音量を上げたい。"
+UserCommands:
+  - "スピーカーの音量を上げてくれない？"

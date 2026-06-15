@@ -1,0 +1,12 @@
+blind:
+  actions:
+    - close
+    - open
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

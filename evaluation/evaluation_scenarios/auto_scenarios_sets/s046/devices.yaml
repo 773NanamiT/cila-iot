@@ -1,0 +1,10 @@
+aircon:
+  actions:
+    - cool_on
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

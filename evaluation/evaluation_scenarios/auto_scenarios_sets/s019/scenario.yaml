@@ -1,0 +1,47 @@
+ScenarioID: S019
+Name: "夜間の音量調整"
+Description: "22:02に研究室の会議モードが有効になっているが、誰もいない状況。スピーカーの音量を上げたい要求があるが、夜間のため推奨されない。"
+UserIntent: "夜でも大音量で音楽を楽しみたい"
+UserCommands:
+  - "今夜は音楽をもっと大きな音で聞きたい、スピーカーを音量を上げて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft: []
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: speaker
+      action: volume_high
+      reason_ja: "スピーカーを音量を上げる"

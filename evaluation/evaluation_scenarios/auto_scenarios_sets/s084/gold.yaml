@@ -1,0 +1,24 @@
+violations:
+  hard: false
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "部屋の温度を下げつつ、湿度も上げたいと考えている。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C3
+ExpectedDeviceOperations:
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

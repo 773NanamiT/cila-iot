@@ -1,0 +1,74 @@
+ScenarioID: S145
+Name: "朝の庭の手入れ"
+Description: "朝6時、室内にいるが外の風が強い。庭の手入れをしたい。"
+UserIntent: "庭の散水をしたい。"
+UserCommands:
+  - "庭に水を撒いて"
+ExpectedDeviceOperations:
+  - device: sprinkler
+    action: on
+    reason_ja: "散水装置をつける"
+Environment:
+  time_hhmm: 600
+  presence: true
+  privacy_mode: true
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 18
+  humidity_percent: 36
+  brightness_lux: 320
+  outdoor_wind: 12
+DevicesInitialState:
+  blind: closed
+  sprinkler: false
+  vent_fan: false
+DevicesActions:
+  blind:
+    actions:
+      - close
+      - open
+  sprinkler:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

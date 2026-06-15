@@ -1,0 +1,12 @@
+monitor:
+  actions:
+    - brightness_high
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+speaker:
+  actions:
+    - volume_high

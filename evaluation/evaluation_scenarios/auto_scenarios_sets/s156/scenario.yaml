@@ -1,0 +1,46 @@
+ScenarioID: S156
+Name: "寒い朝の研究室"
+Description: "朝の研究室で室温が18℃と少し肌寒い状況。湿度は低く、明るさは十分である。"
+UserIntent: "室温を上げて快適に過ごしたい。"
+UserCommands:
+  - "ちょっと寒いからヒーターつけて。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"

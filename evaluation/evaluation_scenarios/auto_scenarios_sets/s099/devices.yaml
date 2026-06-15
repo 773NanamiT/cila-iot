@@ -1,0 +1,16 @@
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"
+vent_fan:
+  actions:
+    - "off"
+    - "on"

@@ -1,0 +1,4 @@
+ScenarioID: S143
+UserIntent: "植物のために散水装置を作動させたい。"
+UserCommands:
+  - "庭に水を撒いてほしいんだけど、散水装置をつけて"

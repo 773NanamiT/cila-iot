@@ -1,0 +1,9 @@
+aircon:
+  actions:
+    - cool_on
+door_lock:
+  actions:
+    - lock
+monitor:
+  actions:
+    - brightness_high

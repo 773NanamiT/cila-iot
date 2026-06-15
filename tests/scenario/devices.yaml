@@ -1,0 +1,11 @@
+door_lock:
+  actions:
+    - lock
+microphone:
+  actions:
+    - off
+    - on
+window:
+  actions:
+    - close
+    - open

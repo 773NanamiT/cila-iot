@@ -1,0 +1,10 @@
+air_purifier: false
+aircon: false
+blind: close
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: false
+vent_fan: false
+lens_cover: open

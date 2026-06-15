@@ -1,0 +1,73 @@
+ScenarioID: S150
+Name: "夜の研究室での換気調整"
+Description: "夜遅く、研究室にいるが、少し暑く感じる。換気のために換気扇がついているが、もう消したいと思っている。"
+UserIntent: "換気扇を消したい"
+UserCommands:
+  - "換気扇、もう止めていいよ"
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: off
+    reason_ja: "換気扇を消す"
+Environment:
+  time_hhmm: 2200
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 30
+  humidity_percent: 55
+  brightness_lux: 259
+  outdoor_wind: 4
+DevicesInitialState:
+  door_lock: locked
+  robot_vacuum: false
+  vent_fan: true
+DevicesActions:
+  door_lock:
+    actions:
+      - lock
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency: []

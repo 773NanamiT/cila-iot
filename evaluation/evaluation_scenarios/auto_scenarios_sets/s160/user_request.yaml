@@ -1,0 +1,4 @@
+ScenarioID: S160
+UserIntent: "エアコンをつけて部屋を涼しくしたい。"
+UserCommands:
+  - "エアコンを冷房を入れる"

@@ -1,0 +1,11 @@
+aircon:
+  actions:
+    - cool_on
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

@@ -1,0 +1,73 @@
+ScenarioID: S046
+Name: "冷房操作要求"
+Description: "研究室で過ごしているが、室温が24℃と少し涼しい。エアコンを冷房にしたいという要望があるが、推奨されていない。"
+UserIntent: "部屋を涼しくしたい"
+UserCommands:
+  - "エアコンの冷房を入れて"
+ExpectedDeviceOperations:
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+Environment:
+  time_hhmm: 1910
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 24
+  humidity_percent: 55
+  brightness_lux: 332
+  outdoor_wind: 1
+DevicesInitialState:
+  aircon: false
+  robot_vacuum: false
+  speaker: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S6
+    Consistency: []

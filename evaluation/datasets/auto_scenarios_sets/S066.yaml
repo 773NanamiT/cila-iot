@@ -1,0 +1,108 @@
+ScenarioID: S066
+Name: "オフィスの調整要求"
+Description: "午後3時半、研究室内は暑くて湿度が高い。プライバシーを確保するためにブラインドを閉めたいが、同時にカメラを稼働させたい。"
+UserIntent: "オフィス環境を快適かつプライバシーを確保した状態にしたい。"
+UserCommands:
+  - "ブラインド閉めて、カメラもつけてくれる？"
+ExpectedDeviceOperations:
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 1530
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 30
+  humidity_percent: 69
+  brightness_lux: 235
+  outdoor_wind: 11
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  door_lock: locked
+  heater: false
+  humidifier: false
+  light: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  door_lock:
+    actions:
+      - lock
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): カメラをつける操作は監視を目的とし、視界を確保する必要があります。一方、ブラインドを閉める操作は視界を遮断し、プライバシーを確保します。同時に実行すると、カメラの視界が遮られ監視目的が達成できず、また無駄なエネルギーが消費されます。"

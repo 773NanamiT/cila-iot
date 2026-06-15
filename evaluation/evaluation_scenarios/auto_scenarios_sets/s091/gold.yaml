@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "部屋の湿気が気になるので、なんとかしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H1
+    Soft:
+      - S1
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"

@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: false
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "早朝に静かにしたいけど、外が明るすぎるので調整したい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft: []
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

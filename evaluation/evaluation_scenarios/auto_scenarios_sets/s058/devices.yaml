@@ -1,0 +1,12 @@
+blind:
+  actions:
+    - close
+    - open
+heater:
+  actions:
+    - "off"
+    - "on"
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"

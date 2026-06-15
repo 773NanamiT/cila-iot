@@ -1,0 +1,113 @@
+ScenarioID: S067
+Name: "音声設備の調整"
+Description: "現在の室温は23℃で湿度が40%と快適で、外は少し風が強い。部屋は無人で、プライバシーモードや会議モードは無効になっている。"
+UserIntent: "会議の準備を整えて音声を聞き取りやすくしたい。"
+UserCommands:
+  - "スピーカーの音量を上げて、マイクもオンにしておいて。"
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"
+Environment:
+  time_hhmm: 830
+  presence: false
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 23
+  humidity_percent: 40
+  brightness_lux: 39
+  outdoor_wind: 8
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: false
+  microphone: false
+  robot_vacuum: false
+  speaker: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  microphone:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): スピーカーの音量を上げると音が大きくなり、マイクがオンになると音を拾います。これにより、スピーカーの音がマイクに拾われてフィードバックループが発生し、音響的な不安定性が生じます。この競合により、音質が悪化し、目的の達成が困難になる可能性があります。"

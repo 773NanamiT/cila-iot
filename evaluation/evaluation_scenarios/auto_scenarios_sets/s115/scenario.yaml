@@ -1,0 +1,56 @@
+ScenarioID: S115
+Name: "オフィスの環境調整"
+Description: "ヒーターをつけ、ブラインドを閉め、照明を消すように依頼が来ています。特定条件下ではヒーターをつけることが非推奨とされています。"
+UserIntent: "室内を暖かくして、プライバシーも確保しつつ、エネルギーを節約したい。"
+UserCommands:
+  - "照明も消しておいて。あとヒーターとエアコンどっちもつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ヒーターをつけると室温が上がり、ブラインドを閉めると日光が遮られ室温が下がる可能性がある。これらが同時に行われると、温度調整が不安定になる。さらに、照明を消すと室内が暗くなり、ブラインドを閉めた状態では自然光も入らず、視認性が低下する。これにより、エネルギーの無駄や快適性の低下が生じる可能性がある。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S5
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンをつける"
+    - device: light
+      action: off
+      reason_ja: "照明を消す"

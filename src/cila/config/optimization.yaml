@@ -1,0 +1,12 @@
+# バランス型プリセット（デフォルト）: 安全性と効率のバランス
+optimization:
+  max_iterations: 3
+  recommenders:
+    max_agents: 2
+    max_candidates_per_agent: 3
+    agent_timeouts_ms: 2000
+ranker:
+  hard_feasible_weight: 1.0
+  soft_score_weight: 0.5
+  consistency_penalty: 0.3
+  min_accept_score: 0.0

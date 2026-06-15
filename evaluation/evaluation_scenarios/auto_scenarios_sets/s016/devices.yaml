@@ -1,0 +1,12 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

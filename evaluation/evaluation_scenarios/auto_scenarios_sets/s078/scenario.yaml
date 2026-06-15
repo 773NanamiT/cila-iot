@@ -1,0 +1,52 @@
+ScenarioID: S078
+Name: "加湿と除湿の同時要求シナリオ"
+Description: "夜遅く、研究室におり、湿度が65％。ユーザーは湿度に関して何らかの不満を持っている。"
+UserIntent: "湿度を調整して快適にしたい"
+UserCommands:
+  - "湿度が気になるから、加湿器をつけたり除湿機をつけたり、なんとかして"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 加湿器は湿度を上げ、除湿機は湿度を下げる操作を行います。同時に実行すると湿度の変化が相殺され、目標湿度の達成が不可能で、エネルギーの無駄が生じます。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

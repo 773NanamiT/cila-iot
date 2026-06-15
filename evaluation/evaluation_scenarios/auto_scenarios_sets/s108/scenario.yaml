@@ -1,0 +1,56 @@
+ScenarioID: S108
+Name: "会議中の快適環境調整依頼"
+Description: "会議モードが有効の中、室温が29℃で湿度が37%のため、快適な環境を求めている。"
+UserIntent: "室内環境を快適にしたい"
+UserCommands:
+  - "湿度が合ってないから、加湿器も除湿機もつけてなんとかしてくれない？あとロボット掃除機もつけて"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ロボット掃除機は動作中に空気を循環させ、加湿器は湿度を上げ、除湿機は湿度を下げる。これらを同時に実行すると、加湿器と除湿機が相反する湿度変化を引き起こし、湿度が安定せずエネルギーが無駄になる。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H8
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: robot_vacuum
+      action: on
+      reason_ja: "ロボット掃除機をつける"
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をつける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をつける"

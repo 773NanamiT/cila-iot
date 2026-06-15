@@ -1,0 +1,4 @@
+ScenarioID: S050
+UserIntent: "部屋を暗くしたい"
+UserCommands:
+  - "今すぐ部屋の明かりを消して"

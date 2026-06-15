@@ -1,0 +1,29 @@
+violations:
+  hard: true
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "夜に集中できる環境にしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft:
+      - S7
+    Consistency:
+      - C1
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"

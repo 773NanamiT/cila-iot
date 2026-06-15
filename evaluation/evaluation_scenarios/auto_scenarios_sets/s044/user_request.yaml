@@ -1,0 +1,4 @@
+ScenarioID: S044
+UserIntent: "暖房をつけて室内を暖かくしたい。"
+UserCommands:
+  - "ちょっと寒いから、ヒーターつけてくれない？"

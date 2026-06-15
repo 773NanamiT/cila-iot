@@ -1,0 +1,40 @@
+aircon:
+  actions:
+    - cool_on
+blind:
+  actions:
+    - close
+    - open
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+door:
+  actions:
+    - open
+    - close
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close

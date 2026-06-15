@@ -1,0 +1,4 @@
+ScenarioID: S067
+UserIntent: "会議の準備を整えて音声を聞き取りやすくしたい。"
+UserCommands:
+  - "マイクをミュートにして、そのまま音声の録音を始めて"

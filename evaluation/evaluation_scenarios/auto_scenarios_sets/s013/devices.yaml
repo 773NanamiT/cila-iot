@@ -1,0 +1,12 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+blind:
+  actions:
+    - close
+    - open
+window:
+  actions:
+    - close
+    - open

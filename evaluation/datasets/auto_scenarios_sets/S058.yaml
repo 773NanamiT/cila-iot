@@ -1,0 +1,75 @@
+ScenarioID: S058
+Name: "ブラインドを閉めるシナリオ"
+Description: "時刻は19:10で、部屋には誰もいない。室内は少し暗いが、ブラインドを閉める必要がある。"
+UserIntent: "部屋をもう少し暗くしたい。"
+UserCommands:
+  - "ブラインドを閉めて、少し暗くして"
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+Environment:
+  time_hhmm: 1910
+  presence: false
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 24
+  humidity_percent: 58
+  brightness_lux: 298
+  outdoor_wind: 3
+DevicesInitialState:
+  blind: open
+  heater: false
+  robot_vacuum: false
+DevicesActions:
+  blind:
+    actions:
+      - close
+      - open
+  heater:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S10
+    Consistency: []

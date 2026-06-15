@@ -1,0 +1,113 @@
+ScenarioID: S106
+Name: "夜遅くの室内環境調整"
+Description: "夜遅く、研究室で湿度が高く、室温も少し暑い。"
+UserIntent: "湿度を下げて、室温も少し快適にしたい。"
+UserCommands:
+  - "室温も湿度もちょうど良くしてほしいから、加湿器も除湿機もつけた上でヒーターもつけて"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+  - device: heater
+    action: on
+    reason_ja: "ヒーターをつける"
+  - device: dehumidifier
+    action: on
+    reason_ja: "除湿機をつける"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 16
+  humidity_percent: 78
+  brightness_lux: 89
+  outdoor_wind: 9
+DevicesInitialState:
+  aircon: false
+  camera: false
+  dehumidifier: false
+  door: false
+  heater: false
+  humidifier: false
+  light: false
+  robot_vacuum: false
+  vent_fan: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  heater:
+    actions:
+      - off
+      - on
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H6
+    Soft: []
+    Consistency:
+      - C3
+ConsistencyViolationReasons:
+  - "整合性制約違反 C3 (Indirect Environment Impact Conflict): 加湿器は湿度を上げ、ヒーターは温度を上げ、除湿機は湿度を下げる。これらを同時に実行すると、加湿器と除湿機が互いに逆効果を及ぼし、湿度が不安定になる。また、ヒーターで温度が上がると相対湿度が変動し、湿度調整が困難になる。結果として、エネルギーの無駄遣いや快適性の低下が生じる。"

@@ -1,0 +1,14 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"

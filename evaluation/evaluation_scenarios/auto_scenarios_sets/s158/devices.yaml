@@ -1,0 +1,10 @@
+aircon:
+  actions:
+    - cool_on
+blind:
+  actions:
+    - close
+    - open
+door_lock:
+  actions:
+    - lock

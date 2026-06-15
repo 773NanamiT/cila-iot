@@ -1,0 +1,12 @@
+camera:
+  actions:
+    - "off"
+    - "on"
+robot_vacuum:
+  actions:
+    - "off"
+    - "on"
+window:
+  actions:
+    - close
+    - open

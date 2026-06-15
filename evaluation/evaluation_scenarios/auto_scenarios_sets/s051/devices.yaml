@@ -1,0 +1,11 @@
+aircon:
+  actions:
+    - cool_on
+light:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"

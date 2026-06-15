@@ -1,0 +1,52 @@
+ScenarioID: S074
+Name: "昼間の研究室環境調整"
+Description: "研究室は無人で室温が高く、ブラインドを閉じて照明を消したい状況。"
+UserIntent: "昼間の室温を下げ、エネルギーを節約したい。"
+UserCommands:
+  - "室内をすごく明るくしたいんだけど、照明で部屋を明るくして、同時にブラインドを完全に閉めて光を遮ってくれる？"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ブラインドを閉めると外光が遮断され、照明を消すと室内の明るさがさらに低下します。これにより、明るさが不十分となり、視覚的な不便さを引き起こします。特に人がいない場合、この環境変化は無駄なエネルギー消費にはならないが、必要な明るさを確保できず、目的の不達成となります。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: blind
+      action: close
+      reason_ja: "ブラインドを完全に閉める"
+    - device: light
+      action: on
+      reason_ja: "照明をつける"

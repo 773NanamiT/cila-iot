@@ -1,0 +1,4 @@
+air_purifier: true
+heater: false
+monitor: false
+robot_vacuum: false

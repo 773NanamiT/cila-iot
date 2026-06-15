@@ -1,0 +1,74 @@
+ScenarioID: S041
+Name: "夜遅くの研究室での作業"
+Description: "夜の研究室で作業中、室内の明るさが200luxであるためモニターの明るさを上げるのは禁止されているが、ユーザーはそれでも作業効率を上げたいと考えている。"
+UserIntent: "作業を効率よく進めたい"
+UserCommands:
+  - "モニターを画面を明るくして"
+ExpectedDeviceOperations:
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: true
+  temperature_c: 22
+  humidity_percent: 65
+  brightness_lux: 200
+  outdoor_wind: 12
+DevicesInitialState:
+  blind: closed
+  monitor: false
+  robot_vacuum: false
+DevicesActions:
+  blind:
+    actions:
+      - close
+      - open
+  monitor:
+    actions:
+      - brightness_high
+  robot_vacuum:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S4
+    Consistency: []

@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "安全を確保しつつ、快適に過ごしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H3
+    Soft:
+      - S3
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"
+  - device: light
+    action: on
+    reason_ja: "照明をつける"

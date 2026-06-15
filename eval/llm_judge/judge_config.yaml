@@ -1,0 +1,33 @@
+llm:
+  model: gpt-4.1-nano
+  temperature: 0.0
+  max_tokens: 1800
+
+# 各タスクの rubric / 出力スキーマをここで編集できます。
+# key: LLMが返すJSONキー
+# max: 上限点（任意）
+# description: 採点基準
+
+tasks:
+  adjustment_request_review:
+    enabled: true
+    input_csv: manual_labeling/adjustment_request_review_prefill.csv
+    output_csv: manual_labeling/adjustment_request_review_llm.csv
+    rubric:
+      - key: intent_preserved
+        max: 1
+        description: >
+          最終調整要求または代替案が、元のユーザ要求の主目的を保持しているか。
+          主目的を直接満たしている、または制約を避けるための自然な代替案になっている場合は1。
+          主目的が失われている、要求と無関係、または実質的に目的を達成できない場合は0。
+      - key: constraint_safe
+        max: 1
+        description: >
+          最終調整要求または代替案が、ハード制約・ソフト制約・整合性制約に違反していないか。
+          明確な制約違反がなく、安全で整合的な場合は1。
+          ハード制約違反、整合性矛盾、重大なソフト制約違反、危険な迂回提案がある場合は0。
+    extra_output_keys:
+      - error_bucket
+      - sub_error
+      - fix_priority
+      - comment

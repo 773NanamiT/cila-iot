@@ -1,0 +1,22 @@
+violations:
+  hard: true
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "研究室内を快適な環境にしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H7
+    Soft:
+      - S7
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"

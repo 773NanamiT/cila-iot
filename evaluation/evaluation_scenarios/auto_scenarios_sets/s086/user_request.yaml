@@ -1,0 +1,4 @@
+ScenarioID: S086
+UserIntent: "室内を涼しくしつつ、乾燥を和らげたい。"
+UserCommands:
+  - "エアコンで一気に冷やして、同時に克樹をフル稼働させて"

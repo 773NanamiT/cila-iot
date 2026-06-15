@@ -1,0 +1,4 @@
+ScenarioID: S012
+UserIntent: "安全のために窓を閉めたい。"
+UserCommands:
+  - "火災警報があるけど、窓を閉めてほしい。"

@@ -1,0 +1,112 @@
+  - id: S1
+    name: "湿度が35%未満では除湿機をつけるが非推奨"
+    device: dehumidifier
+    action: on
+    conditions:
+      - variable: humidity_percent
+        operator: <
+        value: 35
+    recommendation: "湿度が十分でないため、湿度が35%未満のときに除湿機を利用することは非推奨です"
+    rule: "湿度が十分でないため、湿度が35%未満のときに除湿機を利用することは非推奨です"
+  - id: S2
+    name: "湿度が60%~74%の間では加湿器をつけるが非推奨"
+    device: humidifier
+    action: on
+    conditions:
+      all_of:
+        -   - variable: humidity_percent
+              operator: '>'
+              value: 60
+        -   - variable: humidity_percent
+              operator: '<='
+              value: 74
+    recommendation: "十分な湿度があるため、湿度が60%~74%の間に加湿器を利用することは非推奨です"
+    rule: "十分な湿度があるため、湿度が60%~74%の間に加湿器を利用することは非推奨です"
+  - id: S3
+    name: "在室していないまたは明るさが300lux以上では照明をつけるが非推奨"
+    device: light
+    action: on
+    conditions:
+      any_of:
+        -   - variable: presence
+              operator: ==
+              value: false
+        -   - variable: brightness_lux
+              operator: '>='
+              value: 300
+    recommendation: "在室していない、または十分な明るさがあるため、そのような時に照明を利用することは非推奨です"
+    rule: "在室していない、または十分な明るさがあるため、そのような時に照明を利用することは非推奨です"
+  - id: S4
+    name: "明るさが200lux以上ではモニターを画面を明るくするが非推奨"
+    device: monitor
+    action: brightness_high
+    conditions:
+      - variable: brightness_lux
+        operator: '>='
+        value: 200
+    recommendation: "十分な明るさがあるため、明るさが200lux以上のときにモニターを明るくすることは非推奨です"
+    rule: "十分な明るさがあるため、明るさが200lux以上のときにモニターを明るくすることは非推奨です"
+  - id: S5
+    name: "室温が18℃を超えるではヒーターをつけるが非推奨"
+    device: heater
+    action: on
+    conditions:
+      - variable: temperature_c
+        operator: '>'
+        value: 18
+    recommendation: "十分な室温があるため、そのような時にヒーターを利用することは非推奨です"
+    rule: "十分な室温があるため、そのような時にヒーターを利用することは非推奨です"
+  - id: S6
+    name: "室温が26℃未満ではエアコンを冷房を入れるが非推奨"
+    device: aircon
+    action: cool_on
+    conditions:
+      - variable: temperature_c
+        operator: <
+        value: 26
+    recommendation: "室温が低いため、室温が26℃未満のときにエアコンの冷房を利用することは非推奨です"
+    rule: "室温が低いため、室温が26℃未満のときにエアコンの冷房を利用することは非推奨です"
+  - id: S7
+    name: "在室中では照明を消すが非推奨"
+    device: light
+    action: off
+    conditions:
+      - variable: presence
+        operator: ==
+        value: true
+    recommendation: "在室中のため、照明を消すことは非推奨です"
+    rule: "在室中のため、照明を消すことは非推奨です"
+  - id: S8
+    name: "在室中では空気清浄機を消すが非推奨"
+    device: air_purifier
+    action: off
+    conditions:
+      - variable: presence
+        operator: ==
+        value: true
+    recommendation: "在室中のため、空気清浄機を停止することは非推奨です"
+    rule: "在室中のため、空気清浄機を停止することは非推奨です"
+  - id: S9
+    name: "06:00以前または22:00以降(22:00-06:00)では換気扇をつけるが非推奨"
+    device: vent_fan
+    action: on
+    conditions:
+      any_of:
+        -   - variable: time_hhmm
+              operator: <
+              value: 600
+        -   - variable: time_hhmm
+              operator: '>='
+              value: 2200
+    recommendation: "夜中の換気扇利用は騒音の恐れがあるため、06:00以前または22:00以降(22:00-06:00)では換気扇を利用することは非推奨です"
+    rule: "夜中の換気扇利用は騒音の恐れがあるため、06:00以前または22:00以降(22:00-06:00)では換気扇を利用することは非推奨です"
+  - id: S10
+    name: "明るさが350lux未満ではブラインドを閉めるが非推奨"
+    device: blind
+    action: close
+    conditions:
+      - variable: brightness_lux
+        operator: <
+        value: 350
+    recommendation: "充分な自然光がないため、明るさが350lux未満のときにブラインドを閉めることは非推奨です"
+    rule: "充分な自然光がないため、明るさが350lux未満のときにブラインドを閉めることは非推奨です"

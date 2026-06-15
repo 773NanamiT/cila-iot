@@ -1,0 +1,74 @@
+ScenarioID: S040
+Name: "画面を見やすくしたい"
+Description: "夜の研究室で室温が30℃と高く、明るさが201luxの状態。"
+UserIntent: "画面を見やすくしたい"
+UserCommands:
+  - "モニターの画面、もっと明るくして"
+ExpectedDeviceOperations:
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"
+Environment:
+  time_hhmm: 2145
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 30
+  humidity_percent: 61
+  brightness_lux: 201
+  outdoor_wind: 0
+DevicesInitialState:
+  camera: false
+  monitor: false
+  sprinkler: false
+DevicesActions:
+  camera:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+  sprinkler:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S4
+    Consistency: []

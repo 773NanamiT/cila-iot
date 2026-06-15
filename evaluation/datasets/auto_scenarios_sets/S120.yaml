@@ -1,0 +1,111 @@
+ScenarioID: S120
+Name: "ブラインドとカメラの調整"
+Description: "午後3時半の研究室で、室温は27℃、湿度は44%です。明るさは499luxと少し暗めな状態ですが、ブラインドを閉める必要があります。また、カメラを起動する必要があります。"
+UserIntent: "研究室の環境を快適かつ安全にしたい。"
+UserCommands:
+  - "ちょっと暗いけどブラインド閉めて、あとカメラもつけて。"
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: camera
+    action: on
+    reason_ja: "カメラをつける"
+Environment:
+  time_hhmm: 1530
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 27
+  humidity_percent: 44
+  brightness_lux: 499
+  outdoor_wind: 2
+DevicesInitialState:
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  door_lock: locked
+  humidifier: false
+  light: false
+  projector: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  door_lock:
+    actions:
+      - lock
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  projector:
+    actions:
+      - on
+      - off
+      - open
+      - close
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S10
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): ブラインドを閉めると室内が暗くなり、カメラが有効に機能できなくなります。これにより、カメラの視界が不十分となり、監視や記録の目的が達成できません。"

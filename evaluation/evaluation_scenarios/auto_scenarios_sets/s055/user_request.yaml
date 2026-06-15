@@ -1,0 +1,4 @@
+ScenarioID: S055
+UserIntent: "会議中に換気のため換気扇を回したい。"
+UserCommands:
+  - "会議中だけど換気のために換気扇をつけてくれる？"

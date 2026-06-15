@@ -1,0 +1,9 @@
+air_purifier: false
+aircon: false
+blind: open
+camera: false
+dehumidifier: false
+door: false
+humidifier: false
+light: true
+monitor: false

@@ -1,0 +1,25 @@
+violations:
+  hard: false
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "室内を涼しくして湿度を上げたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S9
+    Consistency:
+      - C3
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: off
+    reason_ja: "換気扇を消す"
+  - device: aircon
+    action: cool_on
+    reason_ja: "エアコンを冷房を入れる"
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"

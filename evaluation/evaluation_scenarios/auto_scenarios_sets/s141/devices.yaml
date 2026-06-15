@@ -1,0 +1,12 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+microphone:
+  actions:
+    - "off"
+    - "on"

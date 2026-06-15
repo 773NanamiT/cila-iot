@@ -1,0 +1,11 @@
+heater:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+monitor:
+  actions:
+    - brightness_high

@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "会議中に玄関を施錠したい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H3
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: door_lock
+    action: lock
+    reason_ja: "玄関の鍵を施錠する"

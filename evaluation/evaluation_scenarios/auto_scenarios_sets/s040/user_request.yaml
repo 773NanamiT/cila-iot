@@ -1,0 +1,4 @@
+ScenarioID: S040
+UserIntent: "画面を見やすくしたい"
+UserCommands:
+  - "モニターの画面、もっと明るくして"

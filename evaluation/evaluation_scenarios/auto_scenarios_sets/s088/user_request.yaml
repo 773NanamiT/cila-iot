@@ -1,0 +1,4 @@
+ScenarioID: S088
+UserIntent: "室内を快適にしたい。"
+UserCommands:
+  - "換気扇を回しながら、エアコンで室温誤差を最小限まで抑えて"

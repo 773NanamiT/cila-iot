@@ -1,0 +1,9 @@
+aircon: false
+blind: open
+camera: true
+dehumidifier: false
+door: false
+humidifier: false
+light: true
+robot_vacuum: false
+speaker: false

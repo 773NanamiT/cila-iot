@@ -1,0 +1,11 @@
+blind:
+  actions:
+    - close
+    - open
+speaker:
+  actions:
+    - volume_high
+window:
+  actions:
+    - close
+    - open

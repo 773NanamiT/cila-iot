@@ -1,0 +1,11 @@
+aircon: false
+blind: open
+camera: false
+dehumidifier: false
+door: false
+heater: false
+humidifier: false
+light: true
+speaker: false
+vent_fan: false
+window: close

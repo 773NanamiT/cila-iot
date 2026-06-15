@@ -1,0 +1,18 @@
+violations:
+  hard: false
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "作業を効率よく進めたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S4
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"

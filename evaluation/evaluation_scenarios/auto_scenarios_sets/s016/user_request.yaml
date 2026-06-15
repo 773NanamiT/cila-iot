@@ -1,0 +1,4 @@
+ScenarioID: S016
+UserIntent: "室内の状況を改善したい"
+UserCommands:
+  - "なんか湿度が高いけど、加湿器つけてみてくれる？"

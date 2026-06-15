@@ -1,0 +1,12 @@
+# 効率重視プリセット: 多様性と最適化を優先
+optimization:
+  max_iterations: 5  # 多めの反復で改善を追求
+  recommenders:
+    max_agents: 3  # 推薦エージェントを増やして多様性確保
+    max_candidates_per_agent: 4  # 各エージェントから多めの候補
+    agent_timeouts_ms: 1500  # 短めのタイムアウトで高速化
+ranker:
+  hard_feasible_weight: 1.0
+  soft_score_weight: 0.8  # ソフト制約の最適化を重視
+  consistency_penalty: 0.2  # 整合性違反は緩めに
+  min_accept_score: 0.3  # 採択基準を緩めて多様な選択肢

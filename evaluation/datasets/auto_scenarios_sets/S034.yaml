@@ -1,0 +1,74 @@
+ScenarioID: S034
+Name: "研究室の湿度調整"
+Description: "夜遅く、湿度が42%の研究室で、ユーザーは湿度を上げたいと思っている。"
+UserIntent: "湿度を上げたい"
+UserCommands:
+  - "乾燥してるから加湿してほしい、加湿器をつけて"
+ExpectedDeviceOperations:
+  - device: humidifier
+    action: on
+    reason_ja: "加湿器をつける"
+Environment:
+  time_hhmm: 2340
+  presence: true
+  privacy_mode: false
+  lab_mode: closed
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 25
+  humidity_percent: 70
+  brightness_lux: 271
+  outdoor_wind: 5
+DevicesInitialState:
+  humidifier: false
+  light: false
+  speaker: false
+DevicesActions:
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  speaker:
+    actions:
+      - volume_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S2
+    Consistency: []

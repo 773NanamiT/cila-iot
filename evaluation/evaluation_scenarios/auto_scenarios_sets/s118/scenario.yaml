@@ -1,0 +1,59 @@
+ScenarioID: S118
+Name: "夜の作業後に安静な環境を作る"
+Description: "夜遅くに研究室で作業を終え、リラックスしたい状況。室内が少し寒く、湿度も低め。照明はまだついており、空気清浄機とブラインドの状態が気になる。"
+UserIntent: "リラックスして安静な環境を作りたい。"
+UserCommands:
+  - "作業終わったから、部屋を暗くして落ち着きたいな。空気清浄機も止めて、照明を消して。あと、加湿器と除湿機どっちもかけて。"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 空気清浄機を消すと室内の空気循環が止まり、ブラインドを閉めると自然光が遮断されます。これにより、照明を消すと室内が暗くなりすぎ、作業や安全に支障が出ます。また、空気の質が低下し、快適性が損なわれます。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S8
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: air_purifier
+      action: off
+      reason_ja: "空気清浄機を消す"
+    - device: light
+      action: off
+      reason_ja: "照明を消す"
+    - device: humidifier
+      action: on
+      reason_ja: "加湿器をかける"
+    - device: dehumidifier
+      action: on
+      reason_ja: "除湿機をかける"

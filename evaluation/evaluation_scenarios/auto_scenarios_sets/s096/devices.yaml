@@ -1,0 +1,17 @@
+aircon:
+  actions:
+    - cool_on
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+humidifier:
+  actions:
+    - "off"
+    - "on"
+projector:
+  actions:
+    - "on"
+    - "off"
+    - open
+    - close

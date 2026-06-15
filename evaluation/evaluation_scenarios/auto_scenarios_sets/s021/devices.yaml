@@ -1,0 +1,10 @@
+aircon:
+  actions:
+    - cool_on
+speaker:
+  actions:
+    - volume_high
+window:
+  actions:
+    - close
+    - open

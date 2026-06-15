@@ -1,0 +1,4 @@
+ScenarioID: S020
+UserIntent: "音楽を楽しみたい"
+UserCommands:
+  - "ちょっと音楽のボリューム上げてよ"

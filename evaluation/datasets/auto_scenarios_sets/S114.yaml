@@ -1,0 +1,121 @@
+ScenarioID: S114
+Name: "研究室の調整"
+Description: "朝の研究室で、室内の快適さを高めるためにモニターの明るさを調整し、スピーカーの音量を上げ、マイクをオンにしたい状況。"
+UserIntent: "研究室での作業を快適に行うための環境調整をしたい。"
+UserCommands:
+  - "モニターを画面を明るくして、スピーカーを音量を上げて、マイクをつけて"
+ExpectedDeviceOperations:
+  - device: monitor
+    action: brightness_high
+    reason_ja: "モニターを画面を明るくする"
+  - device: speaker
+    action: volume_high
+    reason_ja: "スピーカーを音量を上げる"
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"
+Environment:
+  time_hhmm: 830
+  presence: true
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 25
+  humidity_percent: 68
+  brightness_lux: 200
+  outdoor_wind: 11
+DevicesInitialState:
+  aircon: false
+  blind: closed
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: false
+  microphone: false
+  monitor: false
+  speaker: false
+  vent_fan: false
+DevicesActions:
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  microphone:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+  speaker:
+    actions:
+      - volume_high
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S4
+    Consistency:
+      - C1
+ConsistencyViolationReasons:
+  - "整合性制約違反 C1 (State Impact Conflict): モニターの明るさ調整は視認性を高め、スピーカーの音量上昇は音声の可聴性を向上させ、マイクのオンは音声入力を可能にします。しかし、これらを同時に行うと、例えばプライバシーが必要な場面で音漏れや音声の誤認識が発生する可能性があります。また、エネルギー消費が増加し、不要な電力使用につながることもあります。"

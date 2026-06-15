@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "プライバシーモード中にマイクを使いたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H2
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: microphone
+    action: on
+    reason_ja: "マイクをつける"

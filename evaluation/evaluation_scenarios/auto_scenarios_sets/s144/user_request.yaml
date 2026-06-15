@@ -1,0 +1,4 @@
+ScenarioID: S144
+UserIntent: "玄関の鍵をかけたい。"
+UserCommands:
+  - "玄関の鍵を閉めてくれる？"

@@ -1,0 +1,75 @@
+ScenarioID: S057
+Name: "研究室の夜の環境調整"
+Description: "研究室は夜で、部屋は少し暗く、湿度が低めです。"
+UserIntent: "換気を強めたい。"
+UserCommands:
+  - "換気扇をつけてくれる？"
+ExpectedDeviceOperations:
+  - device: vent_fan
+    action: on
+    reason_ja: "換気扇をつける"
+Environment:
+  time_hhmm: 2230
+  presence: true
+  privacy_mode: true
+  lab_mode: closed
+  meeting_mode: true
+  fire_alarm: false
+  temperature_c: 25
+  humidity_percent: 31
+  brightness_lux: 31
+  outdoor_wind: 7
+DevicesInitialState:
+  air_purifier: false
+  robot_vacuum: false
+  vent_fan: false
+DevicesActions:
+  air_purifier:
+    actions:
+      - off
+      - on
+  robot_vacuum:
+    actions:
+      - off
+      - on
+  vent_fan:
+    actions:
+      - off
+      - on
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: true
+  ConsistencyViolation: false
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S9
+    Consistency: []

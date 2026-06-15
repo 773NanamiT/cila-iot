@@ -1,0 +1,18 @@
+violations:
+  hard: false
+  soft: true
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "空気清浄機を止めてほしい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft:
+      - S8
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: air_purifier
+    action: off
+    reason_ja: "空気清浄機を消す"

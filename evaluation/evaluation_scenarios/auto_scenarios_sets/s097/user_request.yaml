@@ -1,0 +1,4 @@
+ScenarioID: S097
+UserIntent: "研究室内を快適な環境にしたい。"
+UserCommands:
+  - "スピーカーを音量を上げて、照明を消して"

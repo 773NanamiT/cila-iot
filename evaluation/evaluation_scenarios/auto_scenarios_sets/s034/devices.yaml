@@ -1,0 +1,11 @@
+humidifier:
+  actions:
+    - "off"
+    - "on"
+light:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

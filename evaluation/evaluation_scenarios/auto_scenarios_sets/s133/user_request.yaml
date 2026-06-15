@@ -1,0 +1,4 @@
+ScenarioID: S133
+UserIntent: "湿度を下げて快適にしたい。"
+UserCommands:
+  - "湿気が多いから除湿してほしい、除湿機をつけて"

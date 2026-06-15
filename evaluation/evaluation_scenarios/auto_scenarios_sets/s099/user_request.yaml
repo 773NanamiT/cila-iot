@@ -1,0 +1,4 @@
+ScenarioID: S099
+UserIntent: "部屋の温度を上げて、換気を強めたい。"
+UserCommands:
+  - "夜は寒いからヒーターつけて、換気扇もつけてほしい。"

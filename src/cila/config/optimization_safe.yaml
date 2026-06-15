@@ -1,0 +1,12 @@
+# 安全重視プリセット: ハード制約を最優先、慎重な評価
+optimization:
+  max_iterations: 2  # 少なめの反復で早期判断
+  recommenders:
+    max_agents: 2
+    max_candidates_per_agent: 2  # 候補を絞って確実性重視
+    agent_timeouts_ms: 3000  # 長めのタイムアウトで慎重評価
+ranker:
+  hard_feasible_weight: 2.0  # ハード制約を2倍重視
+  soft_score_weight: 0.3  # ソフトは低めの重み
+  consistency_penalty: 0.6  # 整合性違反を強くペナルティ
+  min_accept_score: 0.5  # 採択基準を高めに設定

@@ -1,0 +1,18 @@
+violations:
+  hard: true
+  soft: false
+  consistency: false
+adjustment_needed:
+resolved:
+intent:
+  - "室内を涼しくしたい"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H5
+    Soft: []
+    Consistency: []
+ExpectedDeviceOperations:
+  - device: window
+    action: open
+    reason_ja: "窓を開ける"

@@ -1,0 +1,4 @@
+ScenarioID: S006
+UserIntent: "マイクをつけてほしい"
+UserCommands:
+  - "マイクをオンにして"

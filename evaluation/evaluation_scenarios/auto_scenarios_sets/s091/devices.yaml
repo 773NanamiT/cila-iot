@@ -1,0 +1,16 @@
+air_purifier:
+  actions:
+    - "off"
+    - "on"
+camera:
+  actions:
+    - "off"
+    - "on"
+dehumidifier:
+  actions:
+    - "off"
+    - "on"
+sprinkler:
+  actions:
+    - "off"
+    - "on"

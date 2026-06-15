@@ -1,0 +1,4 @@
+ScenarioID: S158
+UserIntent: "ブラインドを閉めて、明るさを調整したい。"
+UserCommands:
+  - "ちょっと眩しいからブラインド閉めて"

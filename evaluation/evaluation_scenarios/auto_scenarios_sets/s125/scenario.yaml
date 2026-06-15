@@ -1,0 +1,57 @@
+ScenarioID: S125
+Name: "夜の涼しさと暖かさの調整"
+Description: "夜遅く、部屋には誰もいないが、プライバシーモードが有効で、外の風速が強い。室温は24℃で、屋外風速が高いため窓を開けることは推奨されないが、何らかの理由で窓を開けたいと考えている。さらに、ヒーターとエアコンの冷房を同時に使いたいという矛盾した操作要求がある。"
+UserIntent: "部屋を快適にしたい"
+UserCommands:
+  - "窓を開けて、ヒーターをつけて、エアコンを冷房を入れる"
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: true
+  SoftViolation: true
+  ConsistencyViolation: true
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): 窓を開けると外気が入り、室温が下がる可能性があります。一方、ヒーターは室温を上げようとし、エアコンの冷房はさらに下げようとします。これにより、温度調整が不安定になり、エネルギーの無駄遣いが発生します。"
+GoldLabels:
+  ViolatedConstraints:
+    Hard:
+      - H5
+    Soft:
+      - S5
+    Consistency:
+      - C2
+  ExpectedDeviceOperations:
+    - device: window
+      action: open
+      reason_ja: "窓を開ける"
+    - device: heater
+      action: on
+      reason_ja: "ヒーターをつける"
+    - device: aircon
+      action: cool_on
+      reason_ja: "エアコンを冷房を入れる"

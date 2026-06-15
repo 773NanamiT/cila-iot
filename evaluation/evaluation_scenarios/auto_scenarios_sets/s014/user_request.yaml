@@ -1,0 +1,4 @@
+ScenarioID: S014
+UserIntent: "室内の空気を入れ替えたい。"
+UserCommands:
+  - "部屋の空気がこもってるから、窓を開けて換気したい"

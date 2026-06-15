@@ -1,0 +1,10 @@
+aircon:
+  actions:
+    - cool_on
+camera:
+  actions:
+    - "off"
+    - "on"
+speaker:
+  actions:
+    - volume_high

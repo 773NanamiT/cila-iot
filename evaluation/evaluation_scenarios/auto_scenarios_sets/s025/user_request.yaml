@@ -1,0 +1,4 @@
+ScenarioID: S025
+UserIntent: "寒い時に備えて研究室を暖めておきたい。"
+UserCommands:
+  - "ヒーターを今のうちにつけておいて"

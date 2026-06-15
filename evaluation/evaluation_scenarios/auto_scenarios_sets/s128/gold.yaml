@@ -1,0 +1,29 @@
+violations:
+  hard: true
+  soft: true
+  consistency: true
+adjustment_needed:
+resolved:
+intent:
+  - "会議中だけど、ロボット掃除機を動かしたいし、空気清浄機を止めたい。あと、ブラインドを閉めて、部屋を暗くしたい。"
+raw_goldlabels:
+  ViolatedConstraints:
+    Hard:
+      - H8
+    Soft:
+      - S8
+    Consistency:
+      - C2
+ExpectedDeviceOperations:
+  - device: robot_vacuum
+    action: on
+    reason_ja: "ロボット掃除機をつける"
+  - device: air_purifier
+    action: off
+    reason_ja: "空気清浄機を消す"
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"

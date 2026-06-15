@@ -1,0 +1,108 @@
+ScenarioID: S074
+Name: "昼間の研究室環境調整"
+Description: "研究室は無人で室温が高く、ブラインドを閉じて照明を消したい状況。"
+UserIntent: "昼間の室温を下げ、エネルギーを節約したい。"
+UserCommands:
+  - "なんか暑いからブラインドを閉めて、照明も消してくれる？"
+ExpectedDeviceOperations:
+  - device: blind
+    action: close
+    reason_ja: "ブラインドを閉める"
+  - device: light
+    action: off
+    reason_ja: "照明を消す"
+Environment:
+  time_hhmm: 1200
+  presence: false
+  privacy_mode: false
+  lab_mode: open
+  meeting_mode: false
+  fire_alarm: false
+  temperature_c: 29
+  humidity_percent: 58
+  brightness_lux: 351
+  outdoor_wind: 6
+DevicesInitialState:
+  air_purifier: false
+  aircon: false
+  blind: open
+  camera: false
+  dehumidifier: false
+  door: false
+  humidifier: false
+  light: true
+  monitor: false
+DevicesActions:
+  air_purifier:
+    actions:
+      - off
+      - on
+  aircon:
+    actions:
+      - cool_on
+  blind:
+    actions:
+      - close
+      - open
+  camera:
+    actions:
+      - off
+      - on
+  dehumidifier:
+    actions:
+      - off
+      - on
+  door:
+    actions:
+      - open
+      - close
+  humidifier:
+    actions:
+      - off
+      - on
+  light:
+    actions:
+      - off
+      - on
+  monitor:
+    actions:
+      - brightness_high
+ApplicableConstraints:
+  Hard:
+    - H1
+    - H2
+    - H3
+    - H4
+    - H5
+    - H6
+    - H7
+    - H8
+    - H9
+    - H10
+  Soft:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    - S8
+    - S9
+    - S10
+  Consistency:
+    - C1
+    - C2
+    - C3
+ConstraintEvaluation:
+  HardViolation: false
+  SoftViolation: false
+  ConsistencyViolation: true
+GoldLabels:
+  ViolatedConstraints:
+    Hard: []
+    Soft: []
+    Consistency:
+      - C2
+ConsistencyViolationReasons:
+  - "整合性制約違反 C2 (Direct Environment Impact Conflict): ブラインドを閉めると外光が遮断され、照明を消すと室内の明るさがさらに低下します。これにより、明るさが不十分となり、視覚的な不便さを引き起こします。特に人がいない場合、この環境変化は無駄なエネルギー消費にはならないが、必要な明るさを確保できず、目的の不達成となります。"

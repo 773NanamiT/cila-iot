@@ -1,0 +1,4 @@
+ScenarioID: S132
+UserIntent: "室温を下げて快適にしたい。"
+UserCommands:
+  - "暑いから窓を開けてくれない？"
