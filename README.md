@@ -301,7 +301,7 @@ If you use this code or dataset, please cite:
 
 ## License
 
-<!-- TODO: choose and add a license (e.g. MIT) before publishing, and include a LICENSE file. -->
+This project is released under the MIT License. See [LICENSE](LICENSE).
 
 ## Contact
 
