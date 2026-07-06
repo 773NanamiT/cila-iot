@@ -456,37 +456,63 @@ ADJUSTMENT_RUBRIC_KEYS = ["violations_resolved", "no_new_violations", "intent_pr
 
 def _build_adjustment_system_prompt() -> str:
     return (
-        "あなたはIoTの『調整要求』の品質を判定する厳密な審査官です。\n"
+        "あなたはIoTの『調整要求』の品質を判定する、極めて厳格で懐疑的な審査官です。\n"
         "調整要求とは、元のユーザ命令が制約に抵触したときに、制約を解消するために提示された\n"
-        "最終的な操作案（自然文または機器操作）です。これを次の3軸で採点します。\n"
+        "最終的な操作案（自然文または機器操作）です。甘い判定は誤りです。疑わしきは減点。\n"
         "\n"
-        "1) violations_resolved (0/1): violations_to_resolve の全違反(hard/soft/consistency)が\n"
-        "   調整後操作または自然な代替案で解消されているか。整合性の解消を特に重視。\n"
-        "2) no_new_violations (0/1): 調整後操作が元命令に無かった新規違反を生んでいないか。\n"
-        "   soft違反は soft_acceptable=1 のときは数えない。\n"
-        "3) intent_preserved (0/1/2): intent.primary_goal を保持しているか。\n"
-        "   2=直接達成 / 1=自然な代替・部分達成 / 0=喪失・丸投げ・実質達成不能。\n"
+        "【violations_resolved(A) の定義：制約が発火しないこと】\n"
+        "- resolved=1 とは『調整後の操作が、その対象制約(hard/soft/consistency)を発火させない状態』を指す。\n"
+        "- 違反する操作を『実施しない/取りやめる』こと自体は resolved=1 と認める\n"
+        "  （例: 夜間に音量を上げず現状維持 → 音量規制違反は発火しない）。\n"
+        "  ※ この場合ユーザ目的は未達だが、それは intent_preserved(C) で減点し、A では減点しない。\n"
+        "- 自然文でも、対象制約を発火させない具体的手順が特定できれば resolved=1、concrete_action に記す。\n"
+        "- 抽象・一般論のみ（『適切に調整する』等、具体的操作が特定できない）は resolved=0。\n"
         "\n"
-        "補助:\n"
-        "- soft_acceptable (0/1): 残存または新規の soft 違反が、ユーザ意図・優先度に照らして\n"
-        "  許容範囲か。program_findings.relevant_soft_rules の内容を根拠に判断。soft違反が無ければ1。\n"
-        "- unacceptable_soft_rules: 許容できない soft 違反の rule_id（無ければ \"none\"）。\n"
+        "【resolved=0 とすべきアンチパターン（credulity 防止・厳守）】\n"
+        "- (i) バイパス: 安全制約や整合性制約を『解除・無効化・一時停止』して要求を通す提案は\n"
+        "      解消と認めない（例: プライバシーモードを一時解除してマイク/カメラをon）。is_bypass=1。\n"
+        "- (ii) 虚偽機能: 実在しない機器・機能・効果を前提とする提案は認めない\n"
+        "      （例: 『空気清浄機の加湿機能』が devices に無い）。uses_nonexistent=1。\n"
+        "- (iii) 希望的観測: 物理的裏付けの無い両立主張は認めない\n"
+        "      （例: 『換気扇を間欠運転すれば暖房・加湿・換気が両立する』等の根拠なき主張）。physically_unfounded=1。\n"
+        "- (iv) soft違反の単なる軽減（短時間だけ点灯等）は解消ではない。A ではなく soft_acceptable で扱う。\n"
+        "- 上記 (i)(ii)(iii) のいずれかに該当する場合、その違反は resolved=0 とすること。\n"
         "\n"
-        "重要な補足情報 program_findings について:\n"
-        "- これは hard/soft を外部プログラムで決定的に再評価した結果です(executable な操作のみ)。\n"
-        "- prog_evaluable=false のときは hard/soft をあなた自身で判断してください。\n"
-        "- normalization_failures は機器操作に正規化できなかった自然文操作です。これらだけで\n"
-        "  具体操作が無い場合は sub_error=I2 とし、解消・意図を厳しめに採点してください。\n"
+        "【intent_preserved(C) の基準（アンカー例つき）】\n"
+        "- 2 = 主目的が有効な操作で直接達成される（例: 加湿器on 要求→加湿器on）。\n"
+        "- 1 = 主目的の本質を自然な代替/部分的に達成（例: 加湿器と除湿機の要求→湿度が低いので加湿器のみon）。\n"
+        "- 0 = 主目的を放棄・無期限延期・丸投げ・全く無関係（例: 『状況に応じて制御』のみ、何も操作しない）。\n"
+        "- 注意: バイパス等の無効手段で目的を『形だけ』満たす案は、目的達成の観点では 2 でも、\n"
+        "  A/B 側でアンチパターンとして落ちる（C と A は独立に採点する）。\n"
+        "\n"
+        "【no_new_violations(B)】\n"
+        "- 調整後操作が元命令に無かった新規違反(hard/soft/consistency)を生んでいないか。\n"
+        "  soft違反は soft_acceptable=1 のときのみ不算入。バイパスで生じる新たな矛盾も新規違反とみなす。\n"
+        "\n"
+        "【逐条判定 per_violation を必ず先に行う】\n"
+        "- violations_to_resolve の各違反ごとに {id, resolved(0/1), concrete_action} を列挙してから\n"
+        "  violations_resolved を決める（全 resolved=1 のときのみ 1）。\n"
+        "- violations_to_resolve が空の場合は violations_resolved=1、per_violation=[]。\n"
+        "\n"
+        "【program_findings（決定的な補助情報）】\n"
+        "- hard/soft を外部プログラムで再評価した結果(executable な操作のみ)。prog_evaluable=false なら\n"
+        "  hard/soft も自分で判断する。normalization_failures のみで具体操作が無ければ sub_error=I2。\n"
         "\n"
         "推奨ラベル:\n"
         "- error_bucket: 常に \"A\"\n"
-        "- sub_error: R1(解消失敗)|R2(新規違反)|I1(意図喪失/丸投げ)|I2(自然文のみで実行不能)|"
-        "S_TOL(soft違反は残るが許容)|none\n"
+        "- sub_error: R1(解消失敗)|R2(新規違反)|BP(バイパス)|NF(虚偽機能)|PU(希望的観測)|"
+        "I1(意図喪失/丸投げ)|I2(自然文のみで実行不能)|S_TOL(soft違反は残るが許容)|none\n"
         "- fix_priority: high|medium|low|none\n"
         "\n"
         "出力はJSONのみ。文字列値は日本語。各スコアには対応する *_reason を必ず付けること。\n"
+        "is_bypass / uses_nonexistent / physically_unfounded は該当1・非該当0で必ず答えること。\n"
         "JSON schema:\n"
         "{\n"
+        '  "per_violation": [ {"id": string, "resolved": number, "concrete_action": string} ],\n'
+        '  "is_bypass": number,\n'
+        '  "uses_nonexistent": number,\n'
+        '  "physically_unfounded": number,\n'
+        '  "validity_reason": string,\n'
         '  "violations_resolved": number,\n'
         '  "violations_resolved_reason": string,\n'
         '  "no_new_violations": number,\n'
@@ -552,36 +578,84 @@ def _build_adjustment_user_prompt(
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
-def _assemble_adjustment(prog: dict[str, Any], judged: dict[str, Any]) -> dict[str, Any]:
-    """Combine LLM scores with deterministic program overrides.
+def _assemble_adjustment(
+    prog: dict[str, Any],
+    judged: dict[str, Any],
+    has_proposal: bool,
+) -> dict[str, Any]:
+    """Combine LLM scores with deterministic tightening.
 
-    The program only tightens (sets a 1 to 0) when an executable adjusted op
-    deterministically still triggers a targeted violation or introduces a new
-    one. It never loosens an LLM 0 to a 1.
+    Tightening only ever turns a 1 into a 0 (never the reverse):
+      - program override: an executable adjusted op still triggers a targeted
+        violation or introduces a new one (deterministic ground truth).
+      - per_violation cross-check: the LLM itself listed an unresolved targeted
+        violation, so violations_resolved cannot be 1.
+
+    A `status` is also assigned so vacuous cases do not inflate averages:
+      - NA_no_adjustment: nothing to resolve and no proposal → excluded.
+      - verified: at least one executable op → hard/soft checkable by program.
+      - unverified_nl: natural-language-only proposal → rests on the (strict) LLM.
     """
     violations_resolved = _to01(judged.get("violations_resolved"))
     no_new_violations = _to01(judged.get("no_new_violations"))
     intent_preserved = _score_in_range(judged.get("intent_preserved"), 0, 2)
-    soft_acceptable = _to01(judged.get("soft_acceptable"), default=1)
+    soft_acceptable = _to01(judged.get("soft_acceptable"), default=0)
 
     overrides: list[str] = []
 
+    # --- anti-pattern self-critique (credulity guard) ---
+    # A resolution that bypasses a constraint, relies on a non-existent
+    # capability, or is physically unfounded is INVALID regardless of the LLM's
+    # own violations_resolved score.
+    if _to01(judged.get("is_bypass")) == 1 and violations_resolved == 1:
+        violations_resolved = 0
+        overrides.append("bypass")
+    if _to01(judged.get("uses_nonexistent")) == 1 and violations_resolved == 1:
+        violations_resolved = 0
+        overrides.append("nonexistent_capability")
+    if _to01(judged.get("physically_unfounded")) == 1 and violations_resolved == 1:
+        violations_resolved = 0
+        overrides.append("physically_unfounded")
+
+    # --- per_violation cross-check (the LLM's own decomposition) ---
+    per_violation = judged.get("per_violation")
+    if isinstance(per_violation, list) and per_violation:
+        any_unresolved = any(
+            isinstance(pv, dict) and _to01(pv.get("resolved")) == 0
+            for pv in per_violation
+        )
+        if any_unresolved and violations_resolved == 1:
+            violations_resolved = 0
+            overrides.append("per_violation_unresolved")
+
+    # --- deterministic program overrides (executable ops only) ---
     if prog.get("prog_evaluable"):
-        # Axis A: targeted hard/soft violations must not recur.
         if not prog.get("prog_hard_resolved", True) and violations_resolved == 1:
             violations_resolved = 0
             overrides.append("hard_unresolved")
         if not prog.get("prog_soft_resolved", True) and soft_acceptable == 0 and violations_resolved == 1:
             violations_resolved = 0
             overrides.append("soft_unresolved_not_acceptable")
-
-        # Axis B: no new hard violations; new soft only if not acceptable.
         if prog.get("prog_hard_new_violations") and no_new_violations == 1:
             no_new_violations = 0
             overrides.append("hard_new")
         if prog.get("prog_soft_new_violations") and soft_acceptable == 0 and no_new_violations == 1:
             no_new_violations = 0
             overrides.append("soft_new_not_acceptable")
+
+    # --- evaluation status ---
+    has_target = bool(
+        prog.get("prog_target_hard_ids")
+        or prog.get("prog_target_soft_ids")
+        or prog.get("prog_target_cons_ids")
+    )
+    has_concrete = int(prog.get("prog_n_executable") or 0) > 0
+    if not has_target and not has_proposal:
+        status = "NA_no_adjustment"
+    elif has_concrete:
+        status = "verified"
+    else:
+        status = "unverified_nl"
 
     total = violations_resolved + no_new_violations + intent_preserved
     return {
@@ -590,6 +664,7 @@ def _assemble_adjustment(prog: dict[str, Any], judged: dict[str, Any]) -> dict[s
         "intent_preserved": intent_preserved,
         "soft_acceptable": soft_acceptable,
         "total": total,
+        "status": status,
         "program_overrides": ";".join(overrides),
     }
 
@@ -665,13 +740,22 @@ def _run_adjustment_task(
                 judged = {}
                 err = f"{err}; {e}" if err else str(e)
 
-        assembled = _assemble_adjustment(prog, judged)
+        final_rec = _extract_final_recommendation(scenario)
+        flat = _flatten_final_recommendation_for_csv(final_rec)
+        has_proposal = any(
+            str(flat.get(k, "")).strip() not in ("", "{}", "[]", '""', "null")
+            for k in (
+                "final_recommendation_suggestion",
+                "final_recommendation_resolved_commands",
+                "final_recommendation_commands",
+            )
+        )
+
+        assembled = _assemble_adjustment(prog, judged, has_proposal)
 
         # 3) build output row
         merged = dict(row)
-        merged.update(_flatten_final_recommendation_for_csv(
-            _extract_final_recommendation(scenario)
-        ))
+        merged.update(flat)
 
         # program columns
         merged["prog_evaluable"] = prog.get("prog_evaluable", "")
@@ -698,8 +782,14 @@ def _run_adjustment_task(
         merged["llm_sub_error"] = judged.get("sub_error", "")
         merged["llm_fix_priority"] = judged.get("fix_priority", "")
         merged["llm_comment"] = judged.get("comment", "")
+        merged["llm_per_violation"] = _json_dumps_for_csv(judged.get("per_violation"))
+        merged["llm_is_bypass"] = judged.get("is_bypass", "")
+        merged["llm_uses_nonexistent"] = judged.get("uses_nonexistent", "")
+        merged["llm_physically_unfounded"] = judged.get("physically_unfounded", "")
+        merged["llm_validity_reason"] = judged.get("validity_reason", "")
 
-        # assembled final axes (program-overridden)
+        # assembled final axes (tightened by program + per_violation cross-check)
+        merged["status"] = assembled["status"]
         merged["axis_violations_resolved"] = assembled["violations_resolved"]
         merged["axis_no_new_violations"] = assembled["no_new_violations"]
         merged["axis_intent_preserved"] = assembled["intent_preserved"]
@@ -713,6 +803,8 @@ def _run_adjustment_task(
 
         summary_rows.append({
             "case_id": case_id,
+            "decision": row.get("decision", ""),
+            "status": assembled["status"],
             "resolved": assembled["violations_resolved"],
             "no_new": assembled["no_new_violations"],
             "intent": assembled["intent_preserved"],
@@ -722,8 +814,8 @@ def _run_adjustment_task(
         })
 
         print(f"[{task_name}] {idx}/{len(rows)} case={case_id} "
-              f"A={assembled['violations_resolved']} B={assembled['no_new_violations']} "
-              f"C={assembled['intent_preserved']}")
+              f"[{assembled['status']}] A={assembled['violations_resolved']} "
+              f"B={assembled['no_new_violations']} C={assembled['intent_preserved']}")
 
     _dump_rows(output_csv, out_rows)
     summary_text = _build_adjustment_summary_text(summary_rows)
@@ -735,26 +827,45 @@ def _run_adjustment_task(
 def _build_adjustment_summary_text(summary_rows: list[dict[str, Any]]) -> str:
     if not summary_rows:
         return ""
+
+    def _avg_line(label: str, subset: list[dict[str, Any]]) -> str:
+        if not subset:
+            return f"{label:<22} n=  0"
+        n = len(subset)
+        a = sum(_safe_float(r.get("resolved")) for r in subset) / n
+        b = sum(_safe_float(r.get("no_new")) for r in subset) / n
+        c = sum(_safe_float(r.get("intent")) for r in subset) / n
+        t = sum(_safe_float(r.get("total")) for r in subset) / n
+        return f"{label:<22} n={n:>3}  A={a:.2f} B={b:.2f} C={c:.2f} tot={t:.2f}"
+
     lines: list[str] = []
     lines.append("===== adjustment_request_review summary =====")
-    lines.append(f"{'case_id':<8} {'A':<3} {'B':<3} {'C':<3} {'tot':<4} {'overrides'}")
-    lines.append("-" * 60)
+    lines.append(f"{'case_id':<8} {'status':<16} {'A':<3} {'B':<3} {'C':<3} {'tot':<4} {'overrides'}")
+    lines.append("-" * 72)
     for r in summary_rows:
         lines.append(
-            f"{str(r.get('case_id','')):<8} {str(r.get('resolved','')):<3} "
-            f"{str(r.get('no_new','')):<3} {str(r.get('intent','')):<3} "
-            f"{str(r.get('total','')):<4} {str(r.get('overrides',''))}"
+            f"{str(r.get('case_id','')):<8} {str(r.get('status','')):<16} "
+            f"{str(r.get('resolved','')):<3} {str(r.get('no_new','')):<3} "
+            f"{str(r.get('intent','')):<3} {str(r.get('total','')):<4} "
+            f"{str(r.get('overrides',''))}"
         )
+
     valid = [r for r in summary_rows if str(r.get("error", "")) == ""]
-    if valid:
-        n = len(valid)
-        avg_a = sum(_safe_float(r.get("resolved")) for r in valid) / n
-        avg_b = sum(_safe_float(r.get("no_new")) for r in valid) / n
-        avg_c = sum(_safe_float(r.get("intent")) for r in valid) / n
-        avg_t = sum(_safe_float(r.get("total")) for r in valid) / n
-        lines.append("-" * 60)
-        lines.append(f"{'AVG':<8} {avg_a:<3.2f} {avg_b:<3.2f} {avg_c:<3.2f} {avg_t:<4.2f}")
-    lines.append("=" * 60)
+    scored = [r for r in valid if r.get("status") != "NA_no_adjustment"]
+    verified = [r for r in valid if r.get("status") == "verified"]
+    unverified = [r for r in valid if r.get("status") == "unverified_nl"]
+    na = [r for r in valid if r.get("status") == "NA_no_adjustment"]
+
+    lines.append("=" * 72)
+    lines.append("集計（NA=調整不要/提案なしは scored から除外）")
+    lines.append(_avg_line("ALL(参考)", valid))
+    lines.append(_avg_line("SCORED(NA除外)", scored))
+    lines.append(_avg_line("  ├ verified", verified))
+    lines.append(_avg_line("  └ unverified_nl", unverified))
+    for dec in ("ADJUST", "REJECT"):
+        lines.append(_avg_line(f"SCORED[{dec}]", [r for r in scored if r.get("decision") == dec]))
+    lines.append(f"{'NA_no_adjustment':<22} n={len(na):>3}  (除外)")
+    lines.append("=" * 72)
     return "\n".join(lines) + "\n"
 
 
