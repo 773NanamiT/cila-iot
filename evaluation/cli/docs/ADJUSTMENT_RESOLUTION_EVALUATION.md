@@ -239,7 +239,7 @@ cat evaluation/analysis_outputs/metrics_s040_s060.json
 
 **A:** 以下を確認してください：
 - 評価結果フォルダが存在するか
-- パスが正しいか (相対パスの場合は、cila-iotフォルダから実行)
+- パスが正しいか (相対パスの場合は、constraint-aware-iot-controlフォルダから実行)
 - `evaluation/results/runs/latest` は存在するか
 
 ```bash

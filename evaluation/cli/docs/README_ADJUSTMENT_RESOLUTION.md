@@ -1,4 +1,4 @@
-# cila-iot: 調整要求の評価システム
+# constraint-aware-iot-control: 調整要求の評価システム
 
 ## 概要
 

@@ -1,7 +1,7 @@
 # Ablation Evaluation Implementation Summary
 
 実装日: 2025年12月14日
-バージョン: cila-iot
+バージョン: constraint-aware-iot-control
 
 ## 実装内容
 

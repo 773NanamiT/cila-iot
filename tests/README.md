@@ -1,4 +1,4 @@
-# CILA-IoT Tests
+# Constraint-Aware LLM Agent Tests
 
 3フェーズパイプラインのテストスイート
 

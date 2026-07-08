@@ -1,6 +1,6 @@
-# Error Analysis for CILA-IoT Evaluation
+# Error Analysis for Constraint-Aware LLM Agent Evaluation
 
-このディレクトリは、`eval_package.doc` の指針に基づき、CILA-IoT 評価の誤り分析・rubric 評価・複数制約違反分析のためのファイル群を格納します。
+このディレクトリは、`eval_package.doc` の指針に基づき、Constraint-Aware LLM Agent 評価の誤り分析・rubric 評価・複数制約違反分析のためのファイル群を格納します。
 
 ## ファイル一覧
 

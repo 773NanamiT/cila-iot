@@ -1,6 +1,6 @@
 # `src/cila` 実装まとめ
 
-このフォルダは、CILA-IoT の実行本体である `src/cila` 配下の構造と役割を、機能ごとに整理した説明です。
+このフォルダは、Constraint-Aware LLM Agent の実行本体である `src/cila` 配下の構造と役割を、機能ごとに整理した説明です。
 
 ## 全体像
 

@@ -21,7 +21,7 @@
 ### ファイルの場所
 
 ```
-cila-iot/evaluation/results/runs/20251208_151855/
+constraint-aware-iot-control/evaluation/results/runs/20251208_151855/
 └── adjustment_resolution_evaluation.csv
 ```
 
@@ -427,7 +427,7 @@ A: 以下の形式で書くと分かりやすいです：
 評価ファイルの場所：
 
 ```
-cila-iot/evaluation/results/runs/20251208_151855/adjustment_resolution_evaluation.csv
+constraint-aware-iot-control/evaluation/results/runs/20251208_151855/adjustment_resolution_evaluation.csv
 ```
 
 このファイルをExcelやテキストエディタで開いて、各シナリオの `resolved_hard`, `resolved_soft`, `resolved_consistency` に True/False を入力してください。

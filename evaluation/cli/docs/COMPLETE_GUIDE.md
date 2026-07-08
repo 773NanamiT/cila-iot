@@ -1,4 +1,4 @@
-# cila-iot: 調整要求の評価システム - 完全ガイド
+# constraint-aware-iot-control: 調整要求の評価システム - 完全ガイド
 
 ## 目次
 
@@ -33,7 +33,7 @@ v6.4では、**調整要求 (Adjustment Proposal)** に対する評価システ�
 ### 実装ファイル
 
 ```
-cila-iot/evaluation/cli/
+constraint-aware-iot-control/evaluation/cli/
 ├── generate_adjustment_resolution_evaluation_file.py
 │   └── 実行結果から比較用CSVを生成
 ├── calculate_adjustment_resolution_metrics.py
@@ -556,4 +556,4 @@ done
 
 **最終更新**: 2025-12-08  
 **ステータス**: ✅ 完成・テスト済み  
-**バージョン**: cila-iot
+**バージョン**: constraint-aware-iot-control

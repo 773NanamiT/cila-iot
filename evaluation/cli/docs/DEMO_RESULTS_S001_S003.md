@@ -2,7 +2,7 @@
 
 実施日: 2025-12-09  
 対象シナリオ: s001, s002, s003  
-実装バージョン: cila-iot
+実装バージョン: constraint-aware-iot-control
 
 ---
 
@@ -474,7 +474,7 @@ False として認識される値:
 ### 実装スクリプト
 
 ```
-cila-iot/evaluation/cli/
+constraint-aware-iot-control/evaluation/cli/
 ├── generate_adjustment_resolution_evaluation_file.py
 │   └── 実行結果 → 評価ファイル生成
 ├── calculate_adjustment_resolution_metrics.py
@@ -530,4 +530,4 @@ evaluation/results/runs/20251208_150717/
 
 **実施日:** 2025-12-09  
 **評価対象:** s001-s003 (3シナリオ)  
-**実装バージョン:** cila-iot
+**実装バージョン:** constraint-aware-iot-control

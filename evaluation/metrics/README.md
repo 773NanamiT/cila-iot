@@ -1,6 +1,6 @@
 # Metrics Module
 
-Evaluation metrics calculation and generation for CILA-IoT.
+Evaluation metrics calculation and generation for Constraint-Aware LLM Agent.
 
 ## Folder Structure
 
@@ -81,7 +81,7 @@ generate_all_metrics(combined_csv, out_dir)
 
 ### Running Evaluation (Automatic Metrics Generation)
 ```bash
-cd cila-iot
+cd constraint-aware-iot-control
 python evaluation/cli/run_evaluate.py --range s001-s010
 # Automatically generates metrics in evaluation/outputs/runs/<ts>/
 ```

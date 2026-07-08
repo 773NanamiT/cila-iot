@@ -1,6 +1,6 @@
 # 制約評価方式
 
-CILA-IoT は、3 種類の制約をそれぞれ適した方式で評価します（Phase 2: Constraint Reasoning）。
+Constraint-Aware LLM Agent は、3 種類の制約をそれぞれ適した方式で評価します（Phase 2: Constraint Reasoning）。
 
 - **ハード制約 / ソフト制約**: プログラムによる決定的なルール評価
 - **整合性制約**: LLM による Chain-of-Thought（多段）推論

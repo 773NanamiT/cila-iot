@@ -24,15 +24,15 @@ conda install -c conda-forge "ruamel.yaml>=0.18.0"
 
 ```bash
 # シナリオ分割
-python cila-iot/evaluation/cli/run_dataset_ops.py split \
-  --datasets-root cila-iot/evaluation/datasets/auto_scenarios_sets \
-  --scenarios-root cila-iot/evaluation/evaluation_scenarios/auto_scenarios_sets
+python constraint-aware-iot-control/evaluation/cli/run_dataset_ops.py split \
+  --datasets-root constraint-aware-iot-control/evaluation/datasets/auto_scenarios_sets \
+  --scenarios-root constraint-aware-iot-control/evaluation/evaluation_scenarios/auto_scenarios_sets
 
 # CSV整形
-python cila-iot/evaluation/cli/run_dataset_ops.py normalize-csvs --root cila-iot/evaluation/outputs
+python constraint-aware-iot-control/evaluation/cli/run_dataset_ops.py normalize-csvs --root constraint-aware-iot-control/evaluation/outputs
 
 # 引用符正規化
-python cila-iot/evaluation/cli/run_dataset_ops.py normalize-quotes --root cila-iot/evaluation/datasets/auto_scenarios_sets
+python constraint-aware-iot-control/evaluation/cli/run_dataset_ops.py normalize-quotes --root constraint-aware-iot-control/evaluation/datasets/auto_scenarios_sets
 ```
 
 ## トラブルシューティング

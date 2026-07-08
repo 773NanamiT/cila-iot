@@ -1,8 +1,25 @@
+# Constraint-Aware LLM Agent
+
+A constraint-aware LLM agent for natural-language control of smart-home IoT
+environments. It reasons over hard, soft, and consistency constraints and
+generates intention-preserving alternative plans when a request cannot be
+executed as-is.
+
+> **Naming note.** *Constraint-Aware LLM Agent* is the name of the system, and
+> the repository is `constraint-aware-iot-control`. For backward compatibility,
+> the codebase intentionally keeps the project's original `cila` identifier at
+> the code level — e.g. the Python package `src/cila/`, the `CILAPipeline`
+> class, and the `CILA_*` environment variables are left unchanged. These are
+> code-internal names only; in all documentation, "Constraint-Aware LLM Agent"
+> is the canonical system name (formerly "CILA-IoT").
+
+---
+
 ## Key idea
 
 In a smart-home environment, controlling multiple heterogeneous devices from a
 single natural-language request can lead to safety, privacy, comfort, energy, and
-device-interaction problems. CILA-IoT organizes system constraints into three
+device-interaction problems. Constraint-Aware LLM Agent organizes system constraints into three
 layers and processes each with the reasoning method best suited to it:
 
 | Constraint type | What it governs | Policy on violation | Reasoning method |
@@ -41,7 +58,7 @@ See `CONSTRAINT_EVALUATION_METHOD.md` and `docs/` for the detailed design.
 ## Repository structure
 
 ```text
-cila-iot/
+constraint-aware-iot-control/
 ├── src/cila/                     # Framework implementation
 │   ├── agent/                    # 3-phase multi-agent pipeline (orchestration, understanding, reasoning)
 │   ├── constraints/              # hard / soft / consistency evaluators (program + LLM variants)
@@ -90,7 +107,7 @@ pip install -r requirements.txt
 
 ```bash
 git clone <your-repository-url>
-cd cila-iot
+cd constraint-aware-iot-control
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate

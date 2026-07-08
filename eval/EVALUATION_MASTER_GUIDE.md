@@ -1,11 +1,11 @@
-# CILA-IoT v5 Eval 統合マスターガイド
+# Constraint-Aware LLM Agent v5 Eval 統合マスターガイド
 
 この文書は、`eval` で実施している内容、評価方法、実行手順、出力物、比較実験、運用手順を1つに統合した総合ガイドです。
 
 ## 1. 目的と対象
 
 - 目的: 評価実験を再現可能に実行し、機械評価・LLM評価・手動レビューを一貫して管理する
-- 対象: `cila-iot/eval` 配下の評価運用
+- 対象: `constraint-aware-iot-control/eval` 配下の評価運用
 - 主な利用者: 実験実行者、分析担当、レポート作成担当
 
 ## 2. 評価の全体像
@@ -21,7 +21,7 @@
 
 ## 3. 最短実行
 
-作業ディレクトリ: `cila-iot/eval/scripts`
+作業ディレクトリ: `constraint-aware-iot-control/eval/scripts`
 
 ```bash
 python run_eval_with_detailed_logs.py --range s001-s030
@@ -317,4 +317,4 @@ python run_eval_with_detailed_logs.py --range s001-s030 --progress-style spinner
 ## 11. 補足
 
 - 一部ドキュメントに旧バージョン表記（例: v3/v4 パス）が含まれる場合があります。
-- 実運用時は常に `cila-iot` 配下の実ファイルを正として参照してください。
+- 実運用時は常に `constraint-aware-iot-control` 配下の実ファイルを正として参照してください。

@@ -1,7 +1,7 @@
 # 調整要求の解消性評価システム - 実装サマリー
 
 **実装日**: 2025-12-08  
-**対象バージョン**: cila-iot  
+**対象バージョン**: constraint-aware-iot-control  
 **評価観点**: 調整要求の**解消性 (Resolution)** に関するP/R/F1計算システム
 
 ---
@@ -288,7 +288,7 @@ echo -e "\n=== セット2 ===" && cat metrics_set2.json
 ## 実装フォルダ構成
 
 ```
-cila-iot/
+constraint-aware-iot-control/
 └── evaluation/
     └── cli/
         ├── generate_adjustment_resolution_evaluation_file.py  [新規]
@@ -368,4 +368,4 @@ evaluation/results/
 
 **完成日**: 2025-12-08  
 **ステータス**: ✅ 完成・テスト済み  
-**対象バージョン**: cila-iot
+**対象バージョン**: constraint-aware-iot-control
