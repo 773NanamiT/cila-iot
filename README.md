@@ -95,6 +95,13 @@ constraint-aware-iot-control/
 - An OpenAI API key (the experiments in the paper use `gpt-4.1-nano`; the
   framework also supports `gpt-4o-mini` and `gpt-4.1-mini`)
 
+> **Model backends.** Besides the OpenAI models above, the paper also reports
+> experiments run with **Llama** models via their API. All LLM calls go through
+> `src/cila/utils/llm_adapter.py`, which by default targets the OpenAI API; to
+> reproduce the Llama runs, adapt that adapter to call the corresponding Llama
+> API endpoint (e.g. an OpenAI-compatible server such as vLLM/Ollama, or Llama's
+> own API). The rest of the pipeline is model-agnostic.
+
 Python dependencies:
 
 ```bash
